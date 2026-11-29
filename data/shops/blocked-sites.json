@@ -66,18 +66,18 @@
  "amazon.co.uk": {
   "first_seen": "2026-10-30",
   "reasons": {
-   "HTTP 503": "2026-10-30"
+   "HTTP 503": "2026-11-29"
   },
-  "last_seen": "2026-10-30",
-  "example_url": "https://www.amazon.co.uk/wp-json/wc/store/v1/products?per_page=1"
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.amazon.co.uk/products.json?limit=1"
  },
  "amazon.com": {
   "first_seen": "2026-10-30",
   "reasons": {
-   "HTTP 503": "2026-10-30"
+   "HTTP 503": "2026-11-29"
   },
-  "last_seen": "2026-10-30",
-  "example_url": "https://www.amazon.com/deals/?_encoding=UTF8&amp;discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522refinementFilters%255C%2522%253A%257B%255C%2522departments%255C%2522%253A%255B%255C%252216333373011%255C%2522%255D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&amp;pd_rd_w=8jvKx&amp;content-id=amzn1.sym.ccd23603-7e16-488c-beb8-d20f7dabc9cc&amp;pf_rd_p=ccd23603-7e16-488c-beb8-d20f7dabc9cc&amp;pf_rd_r=6QT3G9W6V7V35FY8J4RE&amp;pd_rd_wg=ZLPct&amp;pd_rd_r=bf2d5b5f-433f-48ad-b001-d40f4724caa3&amp;ref_=pd_hp_d_r_atf_dealz_wd_dd_editorial/wp-json/wc/store/v1/products?per_page=1"
+  "last_seen": "2026-11-29",
+  "example_url": "http://amazon.com/wp-json/wc/store/v1/products?per_page=1"
  },
  "apps.alzfdn.org": {
   "first_seen": "2026-11-05",
@@ -90,10 +90,10 @@
  "asmodee.co.uk": {
   "first_seen": "2026-11-19",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://www.asmodee.co.uk/products.json?limit=250&page=2"
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.asmodee.co.uk/products.json?limit=250&page=1"
  },
  "assets.warhammer-community.com": {
   "first_seen": "2026-11-13",
@@ -130,9 +130,9 @@
  "bardlight.store": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://bardlight.store/products.json?limit=250&page=1"
  },
  "basunat.itch.io": {
@@ -226,9 +226,9 @@
  "bullypulpitgames.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "http://www.bullypulpitgames.com/products.json?limit=250&page=1"
  },
  "cambridge.org": {
@@ -375,6 +375,14 @@
   "last_seen": "2026-11-20",
   "example_url": "https://dangerfield.com.au/products.json?limit=250"
  },
+ "darkforestrpg.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://darkforestrpg.com/"
+ },
  "dashborg.link": {
   "first_seen": "2026-11-04",
   "reasons": {
@@ -455,6 +463,14 @@
   "last_seen": "2026-11-07",
   "example_url": "https://drbatwcab.cc.rs6.net/"
  },
+ "drivethrucards.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.drivethrucards.com/"
+ },
  "drivethrucomics.com": {
   "first_seen": "2026-11-27",
   "reasons": {
@@ -463,13 +479,21 @@
   "last_seen": "2026-11-27",
   "example_url": "https://www.drivethrucomics.com/"
  },
+ "drivethrufiction.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.drivethrufiction.com/"
+ },
  "drivethrurpg.com": {
   "first_seen": "2026-10-17",
   "reasons": {
-   "bot wall (known, never fetched)": "2026-11-28"
+   "bot wall (known, never fetched)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://www.drivethrurpg.com/product/594918/silk-onyx"
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.drivethrurpg.com/product/600538/tale-5-agrius-oreius-the-bear-born-cannibals-myths-legends"
  },
  "dungeonscrawl.com": {
   "first_seen": "2026-11-21",
@@ -530,10 +554,10 @@
  "enpublishingrpg.com": {
   "first_seen": "2026-11-08",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://enpublishingrpg.com/products.json?limit=250&page=2"
+  "last_seen": "2026-11-29",
+  "example_url": "https://enpublishingrpg.com/products.json?limit=250&page=1"
  },
  "entertainmentearth.com": {
   "first_seen": "2026-10-27",
@@ -562,10 +586,10 @@
  "exaltedfuneral.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://www.exaltedfuneral.com/products/monster-hunter-belldonna"
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.exaltedfuneral.com/products.json?limit=250&page=1"
  },
  "fanpro.com": {
   "first_seen": "2026-10-27",
@@ -642,26 +666,26 @@
  "froggodgames.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://www.froggodgames.com/products.json?limit=250&page=3"
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.froggodgames.com/products.json?limit=250&page=1"
  },
  "gallantknightgames.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://gallantknightgames.com/products.json?limit=250&page=1"
+  "last_seen": "2026-11-29",
+  "example_url": "https://gallantknightgames.com/products.json?limit=250&page=2"
  },
  "gama.org": {
   "first_seen": "2026-10-30",
   "reasons": {
-   "HTTP 403": "2026-11-11"
+   "HTTP 403": "2026-11-29"
   },
-  "last_seen": "2026-11-11",
-  "example_url": "https://www.gama.org/page/GSD"
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.gama.org/"
  },
  "game.mages.co.jp": {
   "first_seen": "2026-11-08",
@@ -690,9 +714,9 @@
  "gamesomnivorous.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://gamesomnivorous.com/products/brain-exploder"
  },
  "gardenshop.telegraph.co.uk": {
@@ -710,6 +734,14 @@
   },
   "last_seen": "2026-11-25",
   "example_url": "https://www.gatesofkrystalia.com/wp-json/wc/store/v1/products?per_page=1"
+ },
+ "geeknative.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.geeknative.com/shop/"
  },
  "giveusyourmoneypleasethankyou-wyrd.com": {
   "first_seen": "2026-11-26",
@@ -738,9 +770,9 @@
  "goodluckpress.co": {
   "first_seen": "2026-11-18",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://goodluckpress.co/products.json?limit=250&page=1"
  },
  "goodman-games.com": {
@@ -775,12 +807,20 @@
   "last_seen": "2026-11-28",
   "example_url": "https://gothic3classic.thqnordic.com/wp-json/wc/store/v1/products?per_page=1"
  },
+ "greenronin.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "robots.txt disallows us": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://greenronin.com/wp-json/wc/store/v1/products?per_page=1"
+ },
  "greenroninstore.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://greenroninstore.com/products.json?limit=250&page=1"
  },
  "ha.com": {
@@ -794,9 +834,9 @@
  "hammerdog-games.myshopify.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://hammerdog-games.myshopify.com/products.json?limit=250&page=1"
  },
  "heartofthedeernicorn.com": {
@@ -818,10 +858,10 @@
  "hitpointpress.com": {
   "first_seen": "2026-11-06",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://hitpointpress.com/products.json?limit=250&page=1"
+  "last_seen": "2026-11-29",
+  "example_url": "https://hitpointpress.com/products/bundle-animated-townsfolks-illusions-conditions-spellcraft"
  },
  "ico.org.uk": {
   "first_seen": "2026-11-17",
@@ -862,6 +902,14 @@
   },
   "last_seen": "2026-11-20",
   "example_url": "https://innocentgoblin.itch.io/year-of-queer"
+ },
+ "intotheam.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "http://intotheam.com/products.json?limit=1"
  },
  "ir.webtoon.com": {
   "first_seen": "2026-11-17",
@@ -978,17 +1026,17 @@
  "leisuregames.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://leisuregames.com/collections/reduced-price-1/products.json?limit=250&page=1"
  },
  "leyline.press": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://leyline.press/products.json?limit=250&page=1"
  },
  "link.amazon": {
@@ -1050,9 +1098,9 @@
  "magpiegames.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://magpiegames.com/products.json?limit=250&page=1"
  },
  "makerworld.com": {
@@ -1122,17 +1170,17 @@
  "modiphius.net": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://modiphius.net/products.json?limit=250&page=1"
+  "last_seen": "2026-11-29",
+  "example_url": "https://modiphius.net/products/paranoia-five-clones-from-alpha-complex-pdf"
  },
  "modiphius.us": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://modiphius.us/products.json?limit=250&page=1"
  },
  "momatoes.itch.io": {
@@ -1146,10 +1194,10 @@
  "mongoosepublishing.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://www.mongoosepublishing.com/products.json?limit=250&page=2"
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.mongoosepublishing.com/products.json?limit=250&page=1"
  },
  "monstercouch.com": {
   "first_seen": "2026-11-28",
@@ -1162,10 +1210,10 @@
  "monsterfightclub.com": {
   "first_seen": "2026-11-07",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://monsterfightclub.com/products.json?limit=250&page=1"
+  "last_seen": "2026-11-29",
+  "example_url": "https://monsterfightclub.com/products/welcome-to-night-city"
  },
  "motorcitycomiccon.com": {
   "first_seen": "2026-11-03",
@@ -1202,10 +1250,10 @@
  "myth.works": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://www.myth.works/products.json?limit=250&page=1"
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.myth.works/products.json?limit=250&page=2"
  },
  "nacongaming.com": {
   "first_seen": "2026-11-11",
@@ -1218,9 +1266,9 @@
  "necroticgnome.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://necroticgnome.com/products.json?limit=250&page=1"
  },
  "neon-rot.itch.io": {
@@ -1262,6 +1310,14 @@
   },
   "last_seen": "2026-10-27",
   "example_url": "https://newsroom.hasbro.com/"
+ },
+ "noctilux.co.uk": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://noctilux.co.uk/products.json?limit=1"
  },
  "noisybug.co.uk": {
   "first_seen": "2026-11-12",
@@ -1351,6 +1407,14 @@
   "last_seen": "2026-10-28",
   "example_url": "https://www.parcel2go.com/products.json?limit=1"
  },
+ "pathfinderinfinite.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.pathfinderinfinite.com/"
+ },
  "payhip.com": {
   "first_seen": "2026-11-12",
   "reasons": {
@@ -1418,9 +1482,9 @@
  "plusoneexp.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "http://plusoneexp.com/products.json?limit=250&page=1"
  },
  "pockettactics.com": {
@@ -1474,9 +1538,9 @@
  "possumcreekgames.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://possumcreekgames.com/products.json?limit=250&page=1"
  },
  "pricecharting.com": {
@@ -1518,6 +1582,14 @@
   },
   "last_seen": "2026-10-27",
   "example_url": "https://pubads.g.doubleclick.net/"
+ },
+ "rambunctiousgames.co.uk": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.rambunctiousgames.co.uk/wp-json/wc/store/v1/products?per_page=1"
  },
  "razer.com": {
   "first_seen": "2026-11-18",
@@ -1631,6 +1703,14 @@
   "last_seen": "2026-11-13",
   "example_url": "https://www.sega.com/"
  },
+ "shepstore.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://shepstore.com/products.json?limit=1"
+ },
  "shop.8bitdo.com": {
   "first_seen": "2026-11-22",
   "reasons": {
@@ -1642,17 +1722,17 @@
  "shop.arcdream.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://shop.arcdream.com/products.json?limit=250&page=1"
  },
  "shop.atlas-games.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://shop.atlas-games.com/products.json?limit=250&page=1"
  },
  "shop.critrole.co.uk": {
@@ -1666,10 +1746,10 @@
  "shop.critrole.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://shop.critrole.com/products/daggerheart-class-pack-kickstarter-bard"
+  "last_seen": "2026-11-29",
+  "example_url": "https://shop.critrole.com/products.json?limit=250&page=1"
  },
  "shop.critrole.eu": {
   "first_seen": "2026-11-12",
@@ -1706,9 +1786,9 @@
  "shop.limithron.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://shop.limithron.com/products.json?limit=250&page=1"
  },
  "shop.lostpages.co.uk": {
@@ -1722,25 +1802,25 @@
  "shop.mcdmproductions.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
-  "example_url": "https://shop.mcdmproductions.com/products.json?limit=250&page=1"
+  "last_seen": "2026-11-29",
+  "example_url": "https://shop.mcdmproductions.com/products.json?limit=250&page=2"
  },
  "shop.mottokrosh.com": {
   "first_seen": "2026-11-19",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://shop.mottokrosh.com/products.json?limit=250&page=2"
  },
  "shop.peginc.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://shop.peginc.com/products.json?limit=250&page=1"
  },
  "shop.rebellion.com": {
@@ -1770,9 +1850,9 @@
  "shop.slyflourish.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://shop.slyflourish.com/products.json?limit=250&page=1"
  },
  "shop.towerbridge.org.uk": {
@@ -1807,12 +1887,20 @@
   "last_seen": "2026-11-26",
   "example_url": "https://www.skimlinks.com/wp-json/wc/store/v1/products?per_page=1"
  },
+ "slowlorispress.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://slowlorispress.com/"
+ },
  "snowbrightstudio.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://snowbrightstudio.com/products.json?limit=250&page=1"
  },
  "soundcloud.com": {
@@ -1826,9 +1914,9 @@
  "spacepenguin.ink": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://spacepenguin.ink/products.json?limit=250&page=1"
  },
  "squishable.com": {
@@ -1866,9 +1954,9 @@
  "stillfleet.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "http://stillfleet.com/products.json?limit=250&page=1"
  },
  "store.asmodee.com": {
@@ -1890,9 +1978,9 @@
  "store.catalystgamelabs.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://store.catalystgamelabs.com/products.json?limit=250&page=1"
  },
  "store.epicgames.com": {
@@ -1938,9 +2026,9 @@
  "tabletopgaming.shop": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://tabletopgaming.shop/products.json?limit=250&page=1"
  },
  "tabletopsentinel.com": {
@@ -1954,9 +2042,9 @@
  "talsorianstore.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://talsorianstore.com/products.json?limit=250&page=1"
  },
  "tarabrunopr-dot-yamm-track.appspot.com": {
@@ -1995,9 +2083,9 @@
  "thearcanelibrary.com": {
   "first_seen": "2026-11-24",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://www.thearcanelibrary.com/products.json?limit=250&page=1"
  },
  "thechaosttrpg.com": {
@@ -2023,6 +2111,22 @@
   },
   "last_seen": "2026-11-17",
   "example_url": "https://www.thedigitalfix.com/"
+ },
+ "thedolentchronicle.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.thedolentchronicle.com/wp-json/wc/store/v1/products?per_page=1"
+ },
+ "themes.shopify.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "robots.txt disallows us": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://themes.shopify.com/products.json?limit=1"
  },
  "themetalcarrotdev.itch.io": {
   "first_seen": "2026-10-27",
@@ -2099,9 +2203,9 @@
  "tuesdayknightgames.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://www.tuesdayknightgames.com/products.json?limit=250&page=1"
  },
  "tvtropes.org": {
@@ -2171,9 +2275,9 @@
  "warehouse23.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-28"
+   "rate limit (HTTP 429 after retries)": "2026-11-29"
   },
-  "last_seen": "2026-11-28",
+  "last_seen": "2026-11-29",
   "example_url": "https://warehouse23.com/products.json?limit=250&page=1"
  },
  "wargamer.com": {
@@ -2183,6 +2287,14 @@
   },
   "last_seen": "2026-11-26",
   "example_url": "https://www.wargamer.com/wp-json/wc/store/v1/products?per_page=1"
+ },
+ "wargamevault.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.wargamevault.com/"
  },
  "warhammer-community.com": {
   "first_seen": "2026-11-05",
@@ -2215,6 +2327,22 @@
   },
   "last_seen": "2026-11-11",
   "example_url": "https://www.wittyfuneralhome.com/"
+ },
+ "worldanvil.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "HTTP 403": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.worldanvil.com/"
+ },
+ "wsj.com": {
+  "first_seen": "2026-11-29",
+  "reasons": {
+   "robots.txt disallows us": "2026-11-29"
+  },
+  "last_seen": "2026-11-29",
+  "example_url": "https://www.wsj.com/"
  },
  "xreal.com": {
   "first_seen": "2026-10-27",

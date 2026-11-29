@@ -72,11 +72,11 @@
   "result": "not a seller"
  },
  "amazon.co.uk": {
-  "date": "2026-10-30",
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "amazon.com": {
-  "date": "2026-10-30",
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "amazon.com.": {
@@ -215,6 +215,10 @@
   "date": "2026-11-26",
   "result": "not a seller"
  },
+ "blackarmada.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "blackmilkclothing.com": {
   "date": "2026-11-20",
   "result": "not a seller"
@@ -249,6 +253,10 @@
  },
  "boardgamewire.com": {
   "date": "2026-11-11",
+  "result": "not a seller"
+ },
+ "bommyknocker.bearblog.dev": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "bonkposting.online": {
@@ -327,6 +335,10 @@
   "date": "2026-10-30",
   "result": "not a seller"
  },
+ "cdispatch.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "cdn1.polaris.com": {
   "date": "2026-11-12",
   "result": "not a seller"
@@ -357,6 +369,10 @@
  },
  "clockworkworlds.com": {
   "date": "2026-11-25",
+  "result": "not a seller"
+ },
+ "collabs.shop": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "columbiagames.com": {
@@ -439,6 +455,10 @@
   "date": "2026-11-13",
   "result": "not a seller"
  },
+ "creativebloq.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "creativecommons.org": {
   "date": "2026-11-26",
   "result": "not a seller"
@@ -515,6 +535,10 @@
   "date": "2026-11-20",
   "result": "probe failed"
  },
+ "darkforestrpg.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "darkheresy.owlcat.games": {
   "date": "2026-11-12",
   "result": "not a seller"
@@ -588,7 +612,7 @@
   "result": "not a seller"
  },
  "dice.camp": {
-  "date": "2026-10-27",
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "dicebreaker.com": {
@@ -659,6 +683,10 @@
   "date": "2026-11-25",
   "result": "not a seller"
  },
+ "dragonsarereal.bearblog.dev": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "draugrdeathknight.com": {
   "date": "2026-11-14",
   "result": "not a seller"
@@ -671,8 +699,20 @@
   "date": "2026-11-20",
   "result": "not a seller"
  },
+ "drivethrucards.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "drivethrucomics.com": {
   "date": "2026-11-27",
+  "result": "not a seller"
+ },
+ "drivethrufiction.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
+ "dungeonantology.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "dungeonmecha.bearblog.dev": {
@@ -731,6 +771,10 @@
   "date": "2026-11-25",
   "result": "not a seller"
  },
+ "effektpublishing.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "elderscrolls.bethesda.net": {
   "date": "2026-11-13",
   "result": "not a seller"
@@ -744,7 +788,7 @@
   "result": "not a seller"
  },
  "elmc.at": {
-  "date": "2026-10-30",
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "email.overloadpr.com": {
@@ -803,6 +847,10 @@
   "date": "2026-11-15",
   "result": "not a seller"
  },
+ "falseparcels.bigcartel.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "fanaticscollect.com": {
   "date": "2026-11-14",
   "result": "not a seller"
@@ -826,6 +874,10 @@
  "fantasynpcs.com": {
   "date": "2026-10-17",
   "result": "not a shop"
+ },
+ "farhavens.ttrpg.uk": {
+  "date": "2026-11-29",
+  "result": "not a seller"
  },
  "fasthosts.co.uk": {
   "date": "2026-11-27",
@@ -928,7 +980,7 @@
   "result": "not a seller"
  },
  "gama.org": {
-  "date": "2026-10-30",
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "game.mages.co.jp": {
@@ -985,6 +1037,10 @@
  },
  "gear.tombraider.com": {
   "date": "2026-10-27",
+  "result": "not a seller"
+ },
+ "geeknative.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "geeksofdoom.com": {
@@ -1065,6 +1121,10 @@
  },
  "greenmangaming.com": {
   "date": "2026-11-17",
+  "result": "not a seller"
+ },
+ "greenronin.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "grimoiresoftheunseen.com": {
@@ -1172,7 +1232,7 @@
   "result": "not a seller"
  },
  "icv2.com": {
-  "date": "2026-10-27",
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "ign.com": {
@@ -1189,6 +1249,10 @@
  },
  "insideoutlibrary.com": {
   "date": "2026-10-30",
+  "result": "not a seller"
+ },
+ "intotheam.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "investor.games-workshop.com": {
@@ -1389,6 +1453,10 @@
  },
  "longtabletools.com": {
   "date": "2026-11-19",
+  "result": "not a seller"
+ },
+ "lostwatchergames.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "loungefly.com": {
@@ -1663,6 +1731,10 @@
   "date": "2026-11-13",
   "result": "not a seller"
  },
+ "noctilux.co.uk": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "noisybug.co.uk": {
   "date": "2026-11-12",
   "result": "not a seller"
@@ -1699,6 +1771,10 @@
   "date": "2026-11-03",
   "result": "not a seller"
  },
+ "originsgamefair.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "oudaily.com": {
   "date": "2026-10-30",
   "result": "not a seller"
@@ -1731,6 +1807,10 @@
   "date": "2026-10-31",
   "result": "not a seller"
  },
+ "pathfinderinfinite.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "paypal.com": {
   "date": "2026-11-11",
   "result": "not a seller"
@@ -1757,6 +1837,10 @@
  },
  "phantasypunk.com": {
   "date": "2026-10-31",
+  "result": "not a seller"
+ },
+ "phd20.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "pigames.net": {
@@ -1821,6 +1905,10 @@
  },
  "podfeet.com": {
   "date": "2026-11-08",
+  "result": "not a seller"
+ },
+ "pointlessmonument.blot.im": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "pokebeach.com": {
@@ -1915,8 +2003,12 @@
   "date": "2026-11-14",
   "result": "not a seller"
  },
+ "rambunctiousgames.co.uk": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "rascal.news": {
-  "date": "2026-10-27",
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "razer.com": {
@@ -2055,6 +2147,10 @@
   "date": "2026-11-27",
   "result": "not a seller"
  },
+ "scrollforinitiative.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "sealedstories.com": {
   "date": "2026-10-27",
   "result": "not a seller"
@@ -2089,6 +2185,10 @@
  },
  "sharkrobot.com": {
   "date": "2026-10-27",
+  "result": "not a seller"
+ },
+ "shepherdexpress.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "shippingazette.com": {
@@ -2135,6 +2235,10 @@
   "date": "2026-11-27",
   "result": "not a seller"
  },
+ "shop.swordfishislands.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "shopto.net": {
   "date": "2026-11-17",
   "result": "not a seller"
@@ -2173,6 +2277,10 @@
  },
  "sllswrd.games": {
   "date": "2026-11-26",
+  "result": "not a seller"
+ },
+ "slowlorispress.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "slyflourish.podbean.com": {
@@ -2327,6 +2435,10 @@
   "date": "2026-10-28",
   "result": "not a seller"
  },
+ "tabletopscotland.co.uk": {
+  "date": "2026-11-29",
+  "result": "added"
+ },
  "tabletopsentinel.com": {
   "date": "2026-10-31",
   "result": "not a seller"
@@ -2359,6 +2471,10 @@
   "date": "2026-11-19",
   "result": "not a seller"
  },
+ "tenfootpole.org": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "terribleminds.com": {
   "date": "2026-11-26",
   "result": "not a seller"
@@ -2368,8 +2484,8 @@
   "result": "not a seller"
  },
  "thealexandrian.net": {
-  "date": "2026-10-30",
-  "result": "added"
+  "date": "2026-11-29",
+  "result": "not a seller"
  },
  "theangrygm.com": {
   "date": "2026-11-15",
@@ -2393,6 +2509,10 @@
  },
  "thedigitalfix.com": {
   "date": "2026-11-17",
+  "result": "not a seller"
+ },
+ "thedolentchronicle.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "thegaminggang.com": {
@@ -2529,6 +2649,10 @@
  },
  "ttrp.gg": {
   "date": "2026-10-27",
+  "result": "not a seller"
+ },
+ "ttrpg-games.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "ttrpgfans.com": {
@@ -2679,6 +2803,10 @@
   "date": "2026-11-04",
   "result": "not a seller"
  },
+ "wargamevault.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "warhammer-community.com": {
   "date": "2026-11-05",
   "result": "not a seller"
@@ -2735,6 +2863,10 @@
   "date": "2026-11-14",
   "result": "not a seller"
  },
+ "worldanvil.com": {
+  "date": "2026-11-29",
+  "result": "not a seller"
+ },
  "worldbuilderblog.me": {
   "date": "2026-11-15",
   "result": "not a seller"
@@ -2753,6 +2885,10 @@
  },
  "wpn.wizards.com": {
   "date": "2026-10-30",
+  "result": "not a seller"
+ },
+ "wsj.com": {
+  "date": "2026-11-29",
   "result": "not a seller"
  },
  "wvlt.tv": {
