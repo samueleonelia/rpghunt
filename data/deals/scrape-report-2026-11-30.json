@@ -1,0 +1,756 @@
+{
+ "date": "2026-11-30",
+ "shops": [
+  {
+   "id": "arc-dream-publishing",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 122,
+   "deals": 0,
+   "errors": [],
+   "seconds": 2.5,
+   "pages": 1
+  },
+  {
+   "id": "asmodee-co",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 9886,
+   "deals": 0,
+   "errors": [],
+   "seconds": 71.5,
+   "pages": 40
+  },
+  {
+   "id": "atlas-games",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 808,
+   "deals": 342,
+   "errors": [],
+   "seconds": 9.3,
+   "pages": 4
+  },
+  {
+   "id": "bardlight",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 6,
+   "deals": 1,
+   "errors": [],
+   "seconds": 2.3,
+   "pages": 1
+  },
+  {
+   "id": "bullypulpitgames",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 34,
+   "deals": 0,
+   "errors": [],
+   "seconds": 3.0,
+   "pages": 1
+  },
+  {
+   "id": "bundle-of-holding",
+   "platform": "bundleofholding",
+   "status": "ok",
+   "items_read": null,
+   "deals": 3,
+   "errors": [],
+   "seconds": 18.5
+  },
+  {
+   "id": "catalyst-game-labs",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 1496,
+   "deals": 53,
+   "errors": [],
+   "seconds": 12.5,
+   "pages": 6
+  },
+  {
+   "id": "chaosium",
+   "platform": "generic",
+   "status": "ok",
+   "items_read": 62,
+   "deals": 1,
+   "errors": [],
+   "seconds": 141.0,
+   "sale_pages": 5,
+   "links_found": 62,
+   "failed_pages": 0
+  },
+  {
+   "id": "coolstuffinc",
+   "platform": "generic",
+   "status": "error",
+   "items_read": null,
+   "deals": 0,
+   "errors": [
+    "error: https://www.coolstuffinc.com/main_saleItems.php Timeout"
+   ],
+   "seconds": 123.1
+  },
+  {
+   "id": "creaturecuration",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 47,
+   "deals": 47,
+   "errors": [],
+   "seconds": 5.6,
+   "pages": 1,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "critical-kit",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 93,
+   "deals": 5,
+   "errors": [],
+   "seconds": 2.6,
+   "pages": 1
+  },
+  {
+   "id": "darrington-press",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 0,
+   "deals": 0,
+   "errors": [],
+   "seconds": 0.9,
+   "pages": 0,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "demiplane",
+   "platform": "generic",
+   "status": "ok",
+   "items_read": 0,
+   "deals": 0,
+   "errors": [],
+   "seconds": 0.0,
+   "no_sale_page": true
+  },
+  {
+   "id": "drivethrurpg",
+   "platform": "drivethrurpg",
+   "status": "ok",
+   "items_read": 5878,
+   "deals": 5715,
+   "errors": [],
+   "seconds": 269.3,
+   "pages": 118,
+   "community_content": 89,
+   "ai_flagged": 428
+  },
+  {
+   "id": "enpublishingrpg",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 1067,
+   "deals": 3,
+   "errors": [],
+   "seconds": 10.7,
+   "pages": 5
+  },
+  {
+   "id": "evil-hat",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 44,
+   "deals": 43,
+   "errors": [],
+   "seconds": 5.7,
+   "pages": 1,
+   "skipped_variant_only": 1
+  },
+  {
+   "id": "exalted-funeral",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 1485,
+   "deals": 848,
+   "errors": [],
+   "seconds": 13.2,
+   "pages": 6
+  },
+  {
+   "id": "fanatical",
+   "platform": "generic",
+   "status": "ok",
+   "items_read": 0,
+   "deals": 0,
+   "errors": [],
+   "seconds": 0.0,
+   "no_sale_page": true
+  },
+  {
+   "id": "frog-god-games",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 392,
+   "deals": 1,
+   "errors": [],
+   "seconds": 4.4,
+   "pages": 2
+  },
+  {
+   "id": "gallant-knight-games",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 95,
+   "deals": 0,
+   "errors": [],
+   "seconds": 2.2,
+   "pages": 1
+  },
+  {
+   "id": "gamenerdz",
+   "platform": "bigcommerce",
+   "status": "ok",
+   "items_read": 819,
+   "deals": 136,
+   "errors": [],
+   "seconds": 62.4,
+   "pages": 28,
+   "hidden_price": 577
+  },
+  {
+   "id": "games-omnivorous",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 34,
+   "deals": 2,
+   "errors": [],
+   "seconds": 2.2,
+   "pages": 1
+  },
+  {
+   "id": "gms-tabletop-games",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 6,
+   "deals": 6,
+   "errors": [],
+   "seconds": 3.8,
+   "pages": 1,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "goodluckpress",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 36,
+   "deals": 15,
+   "errors": [],
+   "seconds": 2.1,
+   "pages": 1
+  },
+  {
+   "id": "green-ronin-publishing",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 780,
+   "deals": 42,
+   "errors": [],
+   "seconds": 8.1,
+   "pages": 4
+  },
+  {
+   "id": "hammerdog-games-myshopify",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 42,
+   "deals": 0,
+   "errors": [],
+   "seconds": 2.2,
+   "pages": 1
+  },
+  {
+   "id": "hit-point-press",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 698,
+   "deals": 293,
+   "errors": [],
+   "seconds": 6.7,
+   "pages": 3
+  },
+  {
+   "id": "humble-bundle",
+   "platform": "humble",
+   "status": "ok",
+   "items_read": null,
+   "deals": 0,
+   "errors": [],
+   "seconds": 0.7
+  },
+  {
+   "id": "itch",
+   "platform": "generic",
+   "status": "ok",
+   "items_read": 2606,
+   "deals": 2516,
+   "errors": [],
+   "seconds": 1980.8,
+   "sale_pages": 1,
+   "links_found": 2606,
+   "failed_pages": 0,
+   "listing_errors": [
+    "dead: https://itch.io/physical-games/on-sale/tag-ttrpg?page=201 HTTP 404"
+   ]
+  },
+  {
+   "id": "kenzerco",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 22,
+   "deals": 22,
+   "errors": [],
+   "seconds": 5.9,
+   "pages": 1,
+   "skipped_variant_only": 0,
+   "break_alarm": "2026-11-30",
+   "alarm_average": 132.43
+  },
+  {
+   "id": "kobold-press",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 45,
+   "deals": 45,
+   "errors": [],
+   "seconds": 4.8,
+   "pages": 1,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "leisure-games",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 696,
+   "deals": 691,
+   "errors": [],
+   "seconds": 5.9,
+   "pages": 3
+  },
+  {
+   "id": "leyline-press",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 45,
+   "deals": 0,
+   "errors": [],
+   "seconds": 2.3,
+   "pages": 1
+  },
+  {
+   "id": "loot-the-room",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 9,
+   "deals": 9,
+   "errors": [],
+   "seconds": 8.0,
+   "pages": 1,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "magpie-games",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 170,
+   "deals": 5,
+   "errors": [],
+   "seconds": 2.2,
+   "pages": 1
+  },
+  {
+   "id": "massif-press",
+   "platform": "generic",
+   "status": "ok",
+   "items_read": 0,
+   "deals": 0,
+   "errors": [],
+   "seconds": 0.0,
+   "no_sale_page": true
+  },
+  {
+   "id": "mcdm-productions",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 55,
+   "deals": 14,
+   "errors": [],
+   "seconds": 2.2,
+   "pages": 1
+  },
+  {
+   "id": "modiphius",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 1810,
+   "deals": 973,
+   "errors": [],
+   "seconds": 16.1,
+   "pages": 8
+  },
+  {
+   "id": "modiphius-us",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 1691,
+   "deals": 955,
+   "errors": [],
+   "seconds": 14.7,
+   "pages": 7
+  },
+  {
+   "id": "mongoose-publishing",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 783,
+   "deals": 0,
+   "errors": [],
+   "seconds": 7.8,
+   "pages": 4
+  },
+  {
+   "id": "monkey-s-paw-games",
+   "platform": "itch",
+   "status": "ok",
+   "items_read": 0,
+   "deals": 0,
+   "errors": [],
+   "seconds": 0.0,
+   "pages_from_cache": 0
+  },
+  {
+   "id": "monsterfightclub",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 335,
+   "deals": 50,
+   "errors": [],
+   "seconds": 5.1,
+   "pages": 2
+  },
+  {
+   "id": "monte-cook-games",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 5,
+   "deals": 4,
+   "errors": [],
+   "seconds": 5.2,
+   "pages": 1,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "myth",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 65,
+   "deals": 0,
+   "errors": [],
+   "seconds": 2.2,
+   "pages": 1
+  },
+  {
+   "id": "necrotic-gnome",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 85,
+   "deals": 62,
+   "errors": [],
+   "seconds": 3.2,
+   "pages": 1
+  },
+  {
+   "id": "noble-knight-games",
+   "platform": "generic",
+   "status": "ok",
+   "items_read": 2,
+   "deals": 0,
+   "errors": [],
+   "seconds": 7.2,
+   "sale_pages": 1,
+   "links_found": 2,
+   "failed_pages": 0
+  },
+  {
+   "id": "paizo",
+   "platform": "generic",
+   "status": "ok",
+   "items_read": 1364,
+   "deals": 339,
+   "errors": [],
+   "seconds": 3225.7,
+   "sale_pages": 2,
+   "links_found": 1364,
+   "failed_pages": 0
+  },
+  {
+   "id": "palladium-books",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 16,
+   "deals": 16,
+   "errors": [],
+   "seconds": 9.8,
+   "pages": 1,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "paradigmconcepts",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 0,
+   "deals": 0,
+   "errors": [],
+   "seconds": 4.2,
+   "pages": 0,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "pinnacle-entertainment-group",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 1503,
+   "deals": 2,
+   "errors": [],
+   "seconds": 14.4,
+   "pages": 7
+  },
+  {
+   "id": "plusoneexp",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 257,
+   "deals": 14,
+   "errors": [],
+   "seconds": 4.6,
+   "pages": 2
+  },
+  {
+   "id": "possum-creek-games",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 13,
+   "deals": 1,
+   "errors": [],
+   "seconds": 2.1,
+   "pages": 1
+  },
+  {
+   "id": "r-talsorian-games",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 145,
+   "deals": 1,
+   "errors": [],
+   "seconds": 2.3,
+   "pages": 1
+  },
+  {
+   "id": "renegade-game-studios",
+   "platform": "generic",
+   "status": "ok",
+   "items_read": 102,
+   "deals": 102,
+   "errors": [],
+   "seconds": 234.8,
+   "sale_pages": 1,
+   "links_found": 102,
+   "failed_pages": 0
+  },
+  {
+   "id": "roll20-marketplace",
+   "platform": "generic",
+   "status": "ok",
+   "items_read": 0,
+   "deals": 0,
+   "errors": [],
+   "seconds": 0.0,
+   "no_sale_page": true
+  },
+  {
+   "id": "rowan-rook-and-decard",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 20,
+   "deals": 0,
+   "errors": [],
+   "seconds": 8.1,
+   "pages": 1,
+   "skipped_variant_only": 1
+  },
+  {
+   "id": "shadomain",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 7,
+   "deals": 7,
+   "errors": [],
+   "seconds": 4.7,
+   "pages": 1,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "shop-critrole",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 352,
+   "deals": 193,
+   "errors": [],
+   "seconds": 4.2,
+   "pages": 2
+  },
+  {
+   "id": "shop-limithron",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 221,
+   "deals": 205,
+   "errors": [],
+   "seconds": 3.3,
+   "pages": 1
+  },
+  {
+   "id": "shop-mottokrosh",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 9,
+   "deals": 1,
+   "errors": [],
+   "seconds": 2.2,
+   "pages": 1
+  },
+  {
+   "id": "shop-slyflourish",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 14,
+   "deals": 10,
+   "errors": [],
+   "seconds": 3.1,
+   "pages": 1
+  },
+  {
+   "id": "snowbrightstudio",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 15,
+   "deals": 0,
+   "errors": [],
+   "seconds": 2.2,
+   "pages": 1
+  },
+  {
+   "id": "spacepenguin",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 106,
+   "deals": 2,
+   "errors": [],
+   "seconds": 2.7,
+   "pages": 1
+  },
+  {
+   "id": "steve-jackson-games-warehouse-23",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 2750,
+   "deals": 26,
+   "errors": [],
+   "seconds": 21.2,
+   "pages": 11
+  },
+  {
+   "id": "stillfleet",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 63,
+   "deals": 2,
+   "errors": [],
+   "seconds": 2.6,
+   "pages": 1
+  },
+  {
+   "id": "tablecatgames",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 9,
+   "deals": 9,
+   "errors": [],
+   "seconds": 8.6,
+   "pages": 1,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "tabletopgaming",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 2760,
+   "deals": 2736,
+   "errors": [],
+   "seconds": 31.3,
+   "pages": 12
+  },
+  {
+   "id": "tabletopscotland-co",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 0,
+   "deals": 0,
+   "errors": [],
+   "seconds": 2.8,
+   "pages": 0,
+   "skipped_variant_only": 0
+  },
+  {
+   "id": "thearcanelibrary",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 64,
+   "deals": 7,
+   "errors": [],
+   "seconds": 3.3,
+   "pages": 1
+  },
+  {
+   "id": "tuesday-knight-games",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 417,
+   "deals": 16,
+   "errors": [],
+   "seconds": 4.4,
+   "pages": 2
+  },
+  {
+   "id": "vsdarkmaster",
+   "platform": "woocommerce",
+   "status": "ok",
+   "items_read": 2,
+   "deals": 2,
+   "errors": [],
+   "seconds": 7.0,
+   "pages": 1,
+   "skipped_variant_only": 0
+  }
+ ],
+ "totals": {
+  "shops": 71,
+  "ok": 70,
+  "blocked": 0,
+  "error": 1,
+  "deals_raw": 16593,
+  "deals_unique": 16458,
+  "break_alarms": 1
+ }
+}

@@ -490,9 +490,9 @@
  "drivethrurpg.com": {
   "first_seen": "2026-10-17",
   "reasons": {
-   "bot wall (known, never fetched)": "2026-11-29"
+   "bot wall (known, never fetched)": "2026-11-30"
   },
-  "last_seen": "2026-11-29",
+  "last_seen": "2026-11-30",
   "example_url": "https://www.drivethrurpg.com/product/600538/tale-5-agrius-oreius-the-bear-born-cannibals-myths-legends"
  },
  "dungeonscrawl.com": {
@@ -586,10 +586,10 @@
  "exaltedfuneral.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-11-30"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://www.exaltedfuneral.com/products.json?limit=250&page=1"
+  "last_seen": "2026-11-30",
+  "example_url": "https://www.exaltedfuneral.com/products/the-molt-character-sheet-tear-pad"
  },
  "fanpro.com": {
   "first_seen": "2026-10-27",
@@ -714,9 +714,9 @@
  "gamesomnivorous.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-11-30"
   },
-  "last_seen": "2026-11-29",
+  "last_seen": "2026-11-30",
   "example_url": "https://gamesomnivorous.com/products/brain-exploder"
  },
  "gardenshop.telegraph.co.uk": {
@@ -770,10 +770,10 @@
  "goodluckpress.co": {
   "first_seen": "2026-11-18",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-11-30"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://goodluckpress.co/products.json?limit=250&page=1"
+  "last_seen": "2026-11-30",
+  "example_url": "https://goodluckpress.co/products/spooky-bundle"
  },
  "goodman-games.com": {
   "first_seen": "2026-10-27",
@@ -818,10 +818,10 @@
  "greenroninstore.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-11-30"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://greenroninstore.com/products.json?limit=250&page=1"
+  "last_seen": "2026-11-30",
+  "example_url": "https://greenroninstore.com/products/dragon-age-faces-of-thedas-tallis-pdf"
  },
  "ha.com": {
   "first_seen": "2026-11-14",
@@ -858,10 +858,10 @@
  "hitpointpress.com": {
   "first_seen": "2026-11-06",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-11-30"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://hitpointpress.com/products/bundle-animated-townsfolks-illusions-conditions-spellcraft"
+  "last_seen": "2026-11-30",
+  "example_url": "https://hitpointpress.com/products/complete-set-of-animated-spells-level-0-5-things"
  },
  "ico.org.uk": {
   "first_seen": "2026-11-17",
@@ -1026,10 +1026,10 @@
  "leisuregames.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://leisuregames.com/collections/reduced-price-1/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://leisuregames.com/products/stormrift-genre-diversion"
  },
  "leyline.press": {
   "first_seen": "2026-11-10",
@@ -1170,18 +1170,18 @@
  "modiphius.net": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://modiphius.net/products/paranoia-five-clones-from-alpha-complex-pdf"
+  "last_seen": "2026-12-01",
+  "example_url": "https://modiphius.net/products/baby-bestiary-volume-one"
  },
  "modiphius.us": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://modiphius.us/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://modiphius.us/products/achtung-cthulhu-pdf-gaming-tiles"
  },
  "momatoes.itch.io": {
   "first_seen": "2026-11-05",
@@ -1210,10 +1210,10 @@
  "monsterfightclub.com": {
   "first_seen": "2026-11-07",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-11-30"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://monsterfightclub.com/products/welcome-to-night-city"
+  "last_seen": "2026-11-30",
+  "example_url": "https://monsterfightclub.com/products/snowy-ice-fields"
  },
  "motorcitycomiccon.com": {
   "first_seen": "2026-11-03",
@@ -1266,10 +1266,10 @@
  "necroticgnome.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://necroticgnome.com/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://necroticgnome.com/products/old-school-essentials-referees-screen-inserts"
  },
  "neon-rot.itch.io": {
   "first_seen": "2026-11-20",
@@ -1482,10 +1482,10 @@
  "plusoneexp.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "http://plusoneexp.com/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "http://plusoneexp.com/products/rillem"
  },
  "pockettactics.com": {
   "first_seen": "2026-11-11",
@@ -1730,10 +1730,10 @@
  "shop.atlas-games.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://shop.atlas-games.com/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://shop.atlas-games.com/products/arm5-realms-complete-digital-bundle-20-off"
  },
  "shop.critrole.co.uk": {
   "first_seen": "2026-11-12",
@@ -1746,10 +1746,10 @@
  "shop.critrole.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://shop.critrole.com/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://shop.critrole.com/products/daggerheart-class-pack-kickstarter-bard"
  },
  "shop.critrole.eu": {
   "first_seen": "2026-11-12",
@@ -1786,10 +1786,10 @@
  "shop.limithron.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://shop.limithron.com/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://shop.limithron.com/products/landing-page-kit-for-vtts"
  },
  "shop.lostpages.co.uk": {
   "first_seen": "2026-11-25",
@@ -1850,10 +1850,10 @@
  "shop.slyflourish.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://shop.slyflourish.com/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://shop.slyflourish.com/products/return-of-the-lazy-dungeon-master"
  },
  "shop.towerbridge.org.uk": {
   "first_seen": "2026-11-18",
@@ -1978,10 +1978,10 @@
  "store.catalystgamelabs.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-11-30"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://store.catalystgamelabs.com/products.json?limit=250&page=1"
+  "last_seen": "2026-11-30",
+  "example_url": "https://store.catalystgamelabs.com/products/battletech-masters-minions-the-starcorps-dossiers-pdf"
  },
  "store.epicgames.com": {
   "first_seen": "2026-10-27",
@@ -2026,10 +2026,10 @@
  "tabletopgaming.shop": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://tabletopgaming.shop/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://tabletopgaming.shop/products/stormlight-plot-decks-role-playing-game"
  },
  "tabletopsentinel.com": {
   "first_seen": "2026-10-31",
@@ -2083,10 +2083,10 @@
  "thearcanelibrary.com": {
   "first_seen": "2026-11-24",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://www.thearcanelibrary.com/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://www.thearcanelibrary.com/products/ultimate-bundle-combat-cards-full-set-5e"
  },
  "thechaosttrpg.com": {
   "first_seen": "2026-11-28",
@@ -2275,10 +2275,10 @@
  "warehouse23.com": {
   "first_seen": "2026-11-10",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-29"
+   "rate limit (HTTP 429 after retries)": "2026-12-01"
   },
-  "last_seen": "2026-11-29",
-  "example_url": "https://warehouse23.com/products.json?limit=250&page=1"
+  "last_seen": "2026-12-01",
+  "example_url": "https://warehouse23.com/products/decks-of-destiny-newness-box-a"
  },
  "wargamer.com": {
   "first_seen": "2026-10-27",
