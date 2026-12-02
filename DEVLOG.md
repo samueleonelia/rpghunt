@@ -480,3 +480,19 @@
 - Memory works: 10,397 of 10,695 deals unchanged (no cost); 129 of 205 agent jobs answered from memory.
 - LaunchAgent reinstalled with the user's OK (RunAtLoad): on load it ran the script, which skipped because today's run was already committed.
 - CLAUDE.md: the discovery decision named Wikidata; corrected to Wikipedia.
+
+## 2026-12-02: run not published, schedule now only from Claude Code
+
+**Status:** daily run paused by the user. Live site keeps the 30 Nov run (5,920 deals).
+
+**Done**
+- 2 Dec 07:30 run: 2,509 raw deals instead of ~16,000 (30 Nov). 33 of 71 shops (all Shopify) answered HTTP 429 on their first page; itch was down (HTTP 522); DriveThruRPG gave 1,137 deals instead of 5,715. Go-live refused (1,548 vs 5,920 live) and sent the "needs you" notification. Report cost alarm about $15.91 (agent estimate).
+- The 429s are not new: 28 to 40 shops "blocked" most days since ~20 Nov; 30 Nov was the only full read (then a 22-hour run, 1,383 agent jobs).
+- Schedule: the user had paused the Claude Code scheduled task `rpghunt-daily-run` (created 1 Dec; it only runs `launchctl kickstart`), but the Mac job still had its own 07:30 timer and start-up run (installed 28 Oct), so it ran anyway. Removed `StartCalendarInterval` and `RunAtLoad` from the plist (repo and `~/Library/LaunchAgents`), reloaded: loaded, 0 runs, no timer. Now the scheduled task is the only switch.
+
+**Decisions**
+- User: the daily run starts only from the Claude Code scheduled task, never from a Mac timer.
+- User: Shopify slow-down fix "not now".
+
+**Next**
+- Shopify one at a time with a pause, when the user says so; then resume the scheduled task.

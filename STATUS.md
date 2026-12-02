@@ -1,39 +1,42 @@
 # STATUS: RPG Hunt (rpgArchive)
 
-_Updated: 2026-10-27 · branch main_
+_Updated: 2026-12-02 · branch main_
 
 <!-- Rewrite this file in place. Never append. History belongs in DEVLOG.md. Keep under 60 lines. -->
 
 **What this is:** A daily list of tabletop RPG deals, collected and verified by AI agents, English products only for now.
 
-**Right now:** Live at https://samueleonelia.github.io/rpghunt/ with 2,175 checked deals (28 Oct run, 56 min, $2.35). Every day the run looks for new sellers by itself (news feeds and Wikipedia) and reads every itch.io sale page. First real run added 7 shops.
+**Right now:** Daily run PAUSED by the user (Claude Code scheduled task "RPG Hunt: giro giornaliero" is off; the Mac job has no timer of its own any more). Live site shows the 30 Nov run: 5,920 deals, getting older every day. The 2 Dec run was not published: half the shops were missing.
 
 ## Feature areas
 | Area | State | Note |
 |---|---|---|
-| Live site | ✅ working | paging, bot page; 2,175 deals |
-| Finding new sellers | ✅ working | 15 news feeds + Wikipedia RPG publishers/designers; 7 shops added on day 1; no daily cap |
-| Shop readers | ✅ working | 53 shops (Shopify, WooCommerce, itch, BigCommerce and others) |
-| itch.io (indie authors) | ✅ working | all sale pages, 1,807 deals (42 min); page cache; 4 games at a time |
+| Live site | ⚠️ stale | 5,920 deals from 30 Nov; ended sales stay up until the next published run |
+| Finding new sellers | ✅ working | 15 news feeds + Wikipedia RPG publishers/designers; 71 shops |
+| Shop readers | ❌ broken | about half the Shopify shops answer HTTP 429 ("slow down") on the first page, most days since ~20 Nov |
+| itch.io (indie authors) | ✅ working | all sale pages; on 2 Dec itch itself was down (HTTP 522) |
 | English-only rule | ✅ working | non-English titles dropped; non-English shops not added |
-| New-sale rule, Jev check, memory | ✅ working | only new or changed deals are paid for |
-| Browsing agent | ✅ working | runs from launchd |
-| Daily schedule | ✅ working | launchd 07:30, plus at start-up if the Mac was off (installed 28 Oct) |
+| New-sale rule, Jev check, memory | ✅ working | only new or changed deals are checked |
+| Browsing agent | ⚠️ slow | 30 Nov run: 1,383 jobs, 22 hours in all |
+| Go-live guard | ✅ working | refuses a site file far smaller than the live one (2 Dec: 1,548 vs 5,920) |
+| Daily schedule | ⏸ paused | only the Claude Code scheduled task starts the Mac job (`launchctl kickstart`) |
 | Sites that block us | ✅ working | `data/shops/blocked-sites.json`, never bypassed |
 | Deal alerts form | 🚧 building | Kit form; needs one real test signup |
 | Amazon deals | ❌ broken | needs Amazon API (Associates account) |
 | Custom domain | 🚧 building | rpghunt.com not bought |
 
 ## Next up
-1. Make itch faster (42 of the 56 minutes) without hitting its rate limit
-2. Stores on other platforms (BigCommerce, Squarespace, custom carts): found but not readable yet
-3. Remember answers to "Needs your check" (the same questions come back daily)
+1. Read Shopify shops one at a time with a pause (they share one rate limit), retry the slowed ones at the end (user said "not now" on 2 Dec)
+2. Daily report: say "Everything ran" only when it did, and split real spending (Jev) from estimated subscription use (agent)
+3. Make the run wait for the internet at start (29 Oct: no network, no retry)
 
 ## Known issues
-- "Sites that block us" lists news-post link targets that are not shops (ad trackers, newsrooms): noise.
-- 94 items in "Needs your check"; the same questions come back daily.
+- Shopify HTTP 429 on 28 to 40 shops a day; the run's deal count swings a lot (2.5k to 16k raw deals).
+- Cost alarm often over $5 (agent): the dollars are estimated use of the Max subscription, Jev is the only separate API.
+- "Needs your check" around 100 to 250 items a day; the same questions come back.
 - 5 shops read nothing daily (Demiplane, Fanatical, Massif Press, Roll20, Monkey's Paw).
-- Modiphius US is set to GBP (it sells in USD).
 
 ## Blocked on you
+- Turn the daily run back on (resume the scheduled task) when you want it
+- OK to fix the Shopify slow-down
 - Buy rpghunt.com; Amazon Associates and DriveThruRPG affiliate accounts
