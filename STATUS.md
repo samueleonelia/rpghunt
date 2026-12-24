@@ -13,7 +13,7 @@ _Updated: 2026-12-24_
 |---|---|---|
 | Live site | ⚠️ stale | 5,920 deals from 30 Nov; ended sales stay up until the next published run |
 | Finding new sellers | ✅ working | 15 news feeds + Wikipedia RPG publishers/designers; 71 shops |
-| Shop readers | ⚠️ in test | Shopify shops now read one at a time; all 41 answered on 24 Dec. One week of daily test reads next |
+| Shop readers | ⚠️ in test | Shopify shops now read one at a time; from a cloud machine all 41 answered on 24 Dec, from the Mac 9 of 10 refused. One week of daily test reads next |
 | itch.io (indie authors) | ⚠️ partial | worked from the Mac until 30 Nov; from a cloud machine it answers with a human check (24 Dec) |
 | English-only rule | ✅ working | non-English titles dropped; non-English shops not added |
 | New-sale rule, Jev check, memory | ✅ working | only new or changed deals are checked |
