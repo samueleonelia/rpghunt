@@ -508,6 +508,7 @@
 - Server errors (5xx, except 503) are tried again; HTTP 202 human checks count as a block.
 - Real read on 24 Dec from a cloud machine: all 41 Shopify shops answered with no HTTP 429 (3 with old http:// links needed a fix and a second read); DriveThruRPG 7,054 deals. itch.io and CoolStuffInc answered with a human check.
 - Test from the Mac the same day, 15 slow requests: 9 of 10 Shopify shops refused the very first request (HTTP 429, "local_rate_limited"), while itch.io and DriveThruRPG answered. So the connection matters as much as the speed: Shopify works from the cloud machine, itch.io from the Mac. CoolStuffInc shows a human check to both.
+- Two rounds (`scraper/rounds.py`): the cloud machine reads every shop, the Mac reads only what is left, then both are merged. First try the same evening: cloud 69 of 71 shops (all 41 Shopify, no HTTP 429), Mac itch.io with 3,107 deals in 55 minutes; 70 of 71 in all. CoolStuffInc refused both.
 
 **Next**
 - One week of daily test reads, then decide about the daily run and where it runs.
