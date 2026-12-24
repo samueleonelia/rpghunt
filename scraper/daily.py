@@ -311,6 +311,9 @@ def build_report(ctx, results, folder=REPORTS):
           f"- {len(scrape.get('shops', []))} shops read; {len(miss.get('misses', []))} sale links in the lead posts "
           f"were not found by our readers.",
           ("- Everything ran." if not failed else "- These steps failed: " + ", ".join(STAGE_LABEL[n] for n in failed) + ".")]
+    not_read = [r["id"] for r in scrape.get("shops", []) if r.get("status") in ("blocked", "error")]
+    if not_read:
+        L.append(f"- **{len(not_read)} shop(s) could not be read in full today: {', '.join(not_read)}.**")
     if stopped:
         L.append(f"- **{len(stopped)} shop(s) hit a safety limit and may be missing deals** (see below).")
     if not ctx.fake and day_cost > alarm_usd:
