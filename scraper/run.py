@@ -146,26 +146,12 @@ def _read_json(path, default):
     return json.loads(path.read_text()) if path.exists() else default
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser(prog="python -m scraper.run")
-    ap.add_argument("--date", default=datetime.date.today().isoformat())
-    ap.add_argument("--shop", action="append", default=[], help="shop id (repeatable)")
-    ap.add_argument("--platform", action="append", default=[], help="platform (repeatable)")
-    args = ap.parse_args(argv)
-
-    shops = load_shops()
-    todo = [s for s in shops if s.get("status") == "active"
-            and (not args.shop or s["id"] in args.shop)
-            and (not args.platform or s["platform"] in args.platform)]
-    if not todo:
-        print("no active shops match")
-        return 1
-
-    results = read_shops(todo)
+def save(results, date):
+    """Write the raw deals and the report for these shops ({shop id: (deals, row)}); other shops' rows stay."""
     ran = set(results)
     RAW.mkdir(parents=True, exist_ok=True)
-    raw_path = RAW / f"{args.date}-scraper.json"
-    report_path = REPORTS / f"scrape-report-{args.date}.json"
+    raw_path = RAW / f"{date}-scraper.json"
+    report_path = REPORTS / f"scrape-report-{date}.json"
 
     # keep what earlier partial runs wrote for shops not in this run
     kept_deals = [d for d in _read_json(raw_path, []) if d.get("shop_id") not in ran]
@@ -178,10 +164,10 @@ def main(argv=None):
             seen.add(key)
             all_deals.append(d)
     new_rows = [results[sid][1] for sid in ran]
-    flagged = alarm.apply(new_rows, args.date)      # break alarm: deals gone with no error
+    flagged = alarm.apply(new_rows, date)      # break alarm: deals gone with no error
     rows = sorted(kept_rows + new_rows, key=lambda r: r["id"])
     report = {
-        "date": args.date,
+        "date": date,
         "shops": rows,
         "totals": {
             "shops": len(rows),
@@ -203,7 +189,7 @@ def main(argv=None):
         if s["id"] in ran:
             _, row = results[s["id"]]
             got = row["status"] == "ok" and (row["deals"] or row["items_read"])
-            s["recipe_confirmed"] = args.date if got else None
+            s["recipe_confirmed"] = date if got else None
     save_shops(fresh)
 
     t = report["totals"]
@@ -212,6 +198,24 @@ def main(argv=None):
         print(f"  BREAK ALARM {sid}: {r['deals']} deals, recent average {r['alarm_average']}")
     print(f"{len(ran)} shops run: {t['ok']} ok, {t['blocked']} blocked, {t['error']} error; "
           f"{len(all_deals)} deals in {raw_path.relative_to(ROOT)}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python -m scraper.run")
+    ap.add_argument("--date", default=datetime.date.today().isoformat())
+    ap.add_argument("--shop", action="append", default=[], help="shop id (repeatable)")
+    ap.add_argument("--platform", action="append", default=[], help="platform (repeatable)")
+    args = ap.parse_args(argv)
+
+    shops = load_shops()
+    todo = [s for s in shops if s.get("status") == "active"
+            and (not args.shop or s["id"] in args.shop)
+            and (not args.platform or s["platform"] in args.platform)]
+    if not todo:
+        print("no active shops match")
+        return 1
+
+    save(read_shops(todo), args.date)
     return 0
 
 
