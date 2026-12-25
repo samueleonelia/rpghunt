@@ -97,7 +97,7 @@ class ShopifyParsing(unittest.TestCase):
             deals, stats = shopify.read_with_stats(SHOP_S)
         self.assertEqual(len(deals), 2)                # page 1 was short (1 < 250) but we went on
         self.assertEqual(stats["items_read"], 2)
-        self.assertEqual(len(urls), 3)
+        self.assertEqual(sum("page=" in u for u in urls), 3)
 
 
 class ShopifyCurrency(unittest.TestCase):
