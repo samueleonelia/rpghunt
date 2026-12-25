@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 
 from scraper import score
-from scraper.common import is_discount, make_deal, money, norm_url
+from scraper.common import FetchError, is_discount, make_deal, money, norm_url
 from scraper.detect import merge, shopify_currency
 from scraper.readers import shopify, woocommerce
 
@@ -90,12 +90,35 @@ class ShopifyParsing(unittest.TestCase):
 
         def fake(url):
             urls.append(url)
+            if "page=" not in url:          # the one product asked for its currency
+                return {}
             return {"products": pages[int(url.rsplit("page=", 1)[1])]}
         with mock.patch.object(shopify, "fetch_json", fake):
             deals, stats = shopify.read_with_stats(SHOP_S)
         self.assertEqual(len(deals), 2)                # page 1 was short (1 < 250) but we went on
         self.assertEqual(stats["items_read"], 2)
         self.assertEqual(len(urls), 3)
+
+
+class ShopifyCurrency(unittest.TestCase):
+    PRODUCT = {"id": 1, "title": "T", "handle": "t",
+               "variants": [{"price": "117.00", "compare_at_price": "161.00", "price_currency": "CAD"}]}
+
+    def read(self, product_page):
+        def fake(url):
+            if url.endswith("/products/t.json"):
+                if product_page is None:
+                    raise FetchError("dead", url)
+                return product_page
+            return {"products": [self.PRODUCT] if "page=1" in url else []}
+        with mock.patch.object(shopify, "fetch_json", fake):
+            return shopify.read({"id": "a", "name": "A", "store_url": "https://a.com/", "currency": "USD"})
+
+    def test_deals_carry_the_currency_the_shop_shows_us(self):
+        self.assertEqual(self.read({"product": self.PRODUCT})[0]["currency"], "CAD")
+
+    def test_saved_currency_when_the_shop_does_not_say(self):
+        self.assertEqual(self.read(None)[0]["currency"], "USD")
 
 
 class WooParsing(unittest.TestCase):

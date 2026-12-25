@@ -107,6 +107,17 @@ def parse_product_from_page(shop, product, origin=None):
     )
 
 
+def shown_currency(product_url):
+    """Currency of the prices this connection gets, from one product's own data; None when unreadable.
+    Some shops convert their prices to the visitor's country (Hit Point Press gives CAD), and the feed
+    itself does not name the currency."""
+    try:
+        variants = (fetch_json(product_url + ".json").get("product") or {}).get("variants") or [{}]
+    except (FetchError, ValueError):
+        return None
+    return variants[0].get("price_currency")
+
+
 def read_with_stats(shop):
     """-> (deals, stats). stats: items_read, pages. Raises FetchError if the first page fails;
     a later page that fails sets stats["incomplete"]."""
@@ -151,6 +162,10 @@ def read_with_stats(shop):
                         deals.append(deal)
         else:
             stopped.append(f"stopped at the {MAX_PAGES}-page safety limit on {feed}; more products may exist")
+    shown = shown_currency(deals[0]["url"]) if deals else None
+    for deal in deals:
+        if shown and deal["source"] == "shopify-api":
+            deal["currency"] = shown
     stats = {"items_read": items, "pages": pages}
     if stopped:
         stats["stopped_early"] = "; ".join(stopped)

@@ -63,6 +63,13 @@ class PageParsing(unittest.TestCase):
         self.assertEqual(r["price_now"], 40.0)
         self.assertFalse(generic.is_discount(r["price_now"], r["price_was"]))
 
+    def test_recipe_prices_keep_the_page_currency(self):
+        page = """<script type="application/ld+json">{"@type": "Product", "name": "Sodastone",
+            "offers": {"@type": "Offer", "price": "2.55", "priceCurrency": "GBP"}}</script>
+            <h1>Sodastone</h1><b class="was">£3.00</b><b class="now">£2.55</b>"""
+        r = generic.parse_page(page, "https://a.itch.io/sodastone", {"price_now": ".now", "price_was": ".was"})
+        self.assertEqual((r["price_now"], r["price_was"], r["currency"]), (2.55, 3.0, "GBP"))
+
     def test_recipe_selectors_override(self):
         html = '<html><body><span id="n">$9.00</span><span id="w">$12.00</span><s>$99.00</s></body></html>'
         r = generic.parse_page(html, "", {"price_now": "#n", "price_was": "#w"})

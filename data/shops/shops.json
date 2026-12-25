@@ -618,7 +618,7 @@
   "name": "CoolStuffInc",
   "store_url": "https://www.coolstuffinc.com/",
   "platform": "generic",
-  "status": "active",
+  "status": "paused",
   "currency": null,
   "recipe": {
    "sale_pages": [
@@ -628,7 +628,7 @@
   "recipe_confirmed": null,
   "added": "2026-10-17",
   "added_via": "seed list",
-  "notes": "sale page: https://www.coolstuffinc.com/main_saleItems.php",
+  "notes": "sale page: https://www.coolstuffinc.com/main_saleItems.php; paused 2026-12-25: the sale page is gone (404 in a real browser) and other visits get a human check",
   "everyday_discounts": true
  },
  {

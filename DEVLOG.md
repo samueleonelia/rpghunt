@@ -512,3 +512,10 @@
 
 **Next**
 - One week of daily test reads, then decide about the daily run and where it runs.
+
+## 2026-12-25: second reader compared with ours
+
+**Done**
+- Another tool (Grok Bot) read 14 stores on 24 Dec. Where both read a store, products and prices matched almost one to one. It reported no discounts at Exalted Funeral and Atlas Games, where the shops' own pages show them (we had 211 and 342).
+- It showed two currency mistakes of ours, now fixed: itch.io deals priced in EUR, GBP, CAD or AUD were labelled USD (104 on 24 Dec), and Hit Point Press gives CAD prices to our connection, also labelled USD.
+- CoolStuffInc paused: its sale page is gone (404 in a real browser).
