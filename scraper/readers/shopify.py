@@ -107,21 +107,34 @@ def parse_product_from_page(shop, product, origin=None):
     )
 
 
+def shown_currency(product_url):
+    """Currency of the prices this connection gets, from one product's own data; None when unreadable.
+    Some shops convert their prices to the visitor's country (Hit Point Press gives CAD), and the feed
+    itself does not name the currency."""
+    try:
+        variants = (fetch_json(product_url + ".json").get("product") or {}).get("variants") or [{}]
+    except (FetchError, ValueError):
+        return None
+    return variants[0].get("price_currency")
+
+
 def read_with_stats(shop):
-    """-> (deals, stats). stats: items_read, pages. Raises FetchError if the first page fails."""
+    """-> (deals, stats). stats: items_read, pages. Raises FetchError if the first page fails;
+    a later page that fails sets stats["incomplete"]."""
     origin = _origin(shop)
     deals, seen, items = [], set(), 0
     pages = 0
     recipe = shop.get("recipe") or {}
     page_check = bool(recipe.get("page_prices") and recipe.get("collections"))
-    checks, stopped = 0, []
+    checks, stopped, incomplete = 0, [], None
     for feed in feed_urls(shop):
         for page in range(1, MAX_PAGES + 1):
             try:
                 data = fetch_json(f"{feed}?limit={PAGE_LIMIT}&page={page}")
-            except FetchError:
+            except FetchError as e:
                 if page == 1 and not pages:
                     raise
+                incomplete = f"page {page} could not be read, later products are missing ({e})"
                 break
             products = data.get("products") or []
             if not products:  # only an empty page ends the read: pages can be short
@@ -149,9 +162,15 @@ def read_with_stats(shop):
                         deals.append(deal)
         else:
             stopped.append(f"stopped at the {MAX_PAGES}-page safety limit on {feed}; more products may exist")
+    shown = shown_currency(deals[0]["url"]) if deals else None
+    for deal in deals:
+        if shown and deal["source"] == "shopify-api":
+            deal["currency"] = shown
     stats = {"items_read": items, "pages": pages}
     if stopped:
         stats["stopped_early"] = "; ".join(stopped)
+    if incomplete:
+        stats["incomplete"] = incomplete
     if page_check:
         stats["page_price_checks"] = checks
     return deals, stats

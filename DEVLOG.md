@@ -496,3 +496,26 @@
 
 **Next**
 - Shopify one at a time with a pause, when the user says so; then resume the scheduled task.
+
+## 2026-12-24: slow Shopify reader
+
+**Status:** built and tested, not merged; the daily run is still paused and nothing was published.
+
+**Done**
+- All Shopify shops share one lane in `common.fetch()`: one request at a time, 2 s apart, whatever part of the code asks. Reason: on 2 Dec up to 8 shops were read at once and 33 were refused (HTTP 429). Speed is not the whole reason: see the Mac test below. A Shopify shop we did not know joins the lane after its first answer.
+- "Slow down" answers: we wait as long as the shop asks (`Retry-After`, at most 2 minutes). After 3 refused shops in a row the rest are not asked; refused and cut-short shops get two more rounds, after 5 and 15 minutes.
+- A shop whose later pages fail is now reported as an error and named in the daily report. Before, Shopify, WooCommerce and DriveThruRPG reads cut half way counted as "ok" (likely what happened to DriveThruRPG on 2 Dec: 1,137 deals instead of about 5,700).
+- Server errors (5xx, except 503) are tried again; HTTP 202 human checks count as a block.
+- Real read on 24 Dec from a cloud machine: all 41 Shopify shops answered with no HTTP 429 (3 with old http:// links needed a fix and a second read); DriveThruRPG 7,054 deals. itch.io and CoolStuffInc answered with a human check.
+- Test from the Mac the same day, 15 slow requests: 9 of 10 Shopify shops refused the very first request (HTTP 429, "local_rate_limited"), while itch.io and DriveThruRPG answered. So the connection matters as much as the speed: Shopify works from the cloud machine, itch.io from the Mac. CoolStuffInc shows a human check to both.
+- Two rounds (`scraper/rounds.py`): the cloud machine reads every shop, the Mac reads only what is left, then both are merged. First try the same evening: cloud 69 of 71 shops (all 41 Shopify, no HTTP 429), Mac itch.io with 3,107 deals in 55 minutes; 70 of 71 in all. CoolStuffInc refused both.
+
+**Next**
+- One week of daily test reads, then decide about the daily run and where it runs.
+
+## 2026-12-25: second reader compared with ours
+
+**Done**
+- Another tool (Grok Bot) read 14 stores on 24 Dec. Where both read a store, products and prices matched almost one to one. It reported no discounts at Exalted Funeral and Atlas Games, where the shops' own pages show them (we had 211 and 342).
+- It showed two currency mistakes of ours, now fixed: itch.io deals priced in EUR, GBP, CAD or AUD were labelled USD (104 on 24 Dec), and Hit Point Press gives CAD prices to our connection, also labelled USD.
+- CoolStuffInc paused: its sale page is gone (404 in a real browser).
