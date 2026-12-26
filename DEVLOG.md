@@ -519,3 +519,10 @@
 - Another tool (Grok Bot) read 14 stores on 24 Dec. Where both read a store, products and prices matched almost one to one. It reported no discounts at Exalted Funeral and Atlas Games, where the shops' own pages show them (we had 211 and 342).
 - It showed two currency mistakes of ours, now fixed: itch.io deals priced in EUR, GBP, CAD or AUD were labelled USD (104 on 24 Dec), and Hit Point Press gives CAD prices to our connection, also labelled USD.
 - CoolStuffInc paused: its sale page is gone (404 in a real browser).
+
+## 2026-12-26: the Mac reads its shops on request
+
+**Done**
+- `scripts/mac-round2.sh`: a small background job on the Mac (launchd, `com.samueleonelia.rpghunt-round2`). It starts when a request file (the date and the shop ids) arrives in `round2/in/`; it has no timer and only runs `scraper.run`. Before, the Mac round needed a session on the Mac, approved by hand.
+- Tried on the Mac: request sent from the cloud, Palladium Books read (16 deals, 9 seconds), result collected, no approval asked.
+- The job runs the code in its folder without asking anyone, so whoever can write there decides what it runs. Remove it with `bash scripts/mac-round2.sh remove`.
