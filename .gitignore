@@ -61,3 +61,6 @@ data/deals/agent-memory*.json
 data/deals/check-memory*.json
 data/deals/itch-pages.json
 !.env.example
+
+# Mac round two: requests, status and log
+round2/
