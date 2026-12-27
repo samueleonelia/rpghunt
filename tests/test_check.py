@@ -1,7 +1,9 @@
 import copy
+import json
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
 from scraper import check
 from scraper.common import FetchError
@@ -194,6 +196,19 @@ class Memory(Base):
         (r,), _ = self.run_check([feed_deal(shop_id="publisher", price_now=12.0)], jev, memory=mem)
         self.assertEqual((r["decision"], r["stage"]), ("drop", "A"))
         self.assertEqual(jev.usage["requests"], 1)
+
+    def test_a_wrong_key_stops_the_check_and_saves_nothing(self):
+        class Refused(FakeJev):
+            def ask(self, state, questions):
+                self._add(errors=1)
+                raise JevError("status=401")
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = pathlib.Path(tmp)
+            (folder / "2026-12-27-scraper.json").write_text(json.dumps([feed_deal()]))
+            with mock.patch.multiple(check, RAW=folder, REPORTS=folder, ROOT=folder, Jev=Refused,
+                                     load_env_key=lambda: True, History=mock.MagicMock()):
+                self.assertEqual(check.main(["--date", "2026-12-27"]), 3)
+            self.assertEqual([p.name for p in folder.iterdir()], ["2026-12-27-scraper.json"])
 
     def test_failures_are_not_remembered(self):
         mem = {}

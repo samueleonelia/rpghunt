@@ -526,3 +526,14 @@
 - `scripts/mac-round2.sh`: a small background job on the Mac (launchd, `com.samueleonelia.rpghunt-round2`). It starts when a request file (the date and the shop ids) arrives in `round2/in/`; it has no timer and only runs `scraper.run`. Before, the Mac round needed a session on the Mac, approved by hand.
 - Tried on the Mac: request sent from the cloud, Palladium Books read (16 deals, 9 seconds), result collected, no approval asked.
 - The job runs the code in its folder without asking anyone, so whoever can write there decides what it runs. Remove it with `bash scripts/mac-round2.sh remove`.
+
+## 2026-12-27: the site updates after each night read (prepared, off)
+
+**Done**
+- Decision (user): the site is updated every day, each time the night read runs.
+- `scripts/cloud-day.sh`: after the night read it restores what is not in git (earlier verdicts, price history, picture cache), checks the new deals, builds the site file and, with `--go-live`, publishes it. The existing guards still apply: branch `main`, no failed step, at least half of the live deal count.
+- On the cloud machine the browsing agent starts no new jobs (22 hours of jobs on 30 Nov). What Jev cannot settle stays off the site and is listed in the daily report; answers it already gave are reused.
+- When Jev answers nothing at all (wrong key, service down) the check now fails, so nothing is published or remembered.
+
+**Next**
+- Jev key on the cloud machine, first check, preview approved by the user, then daily.
