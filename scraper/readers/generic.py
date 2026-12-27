@@ -340,6 +340,9 @@ def parse_page(html, url="", recipe=None):
         ends, hint = sale_end(ld["valid_until"])
         if hint:
             hints["ends"] = hint
+    image = _meta(sel, "og:image")
+    if (image or "").startswith("http"):
+        hints["image"] = image          # the site's picture; saves a second visit to the page
     return {"title": _title(sel, ld), "price_now": now, "price_was": was, "currency": currency,
             "ends": ends, "source": source, "hints": hints}
 

@@ -17,6 +17,7 @@ are imported, not copied.
 """
 import argparse
 import ast
+import collections
 import concurrent.futures
 import datetime
 import json
@@ -36,6 +37,7 @@ DEALS = ROOT / "data" / "deals"
 META_CACHE = DEALS / "page-meta-cache.json"
 CACHE_DAYS = 14                 # a page with an image is trusted this long
 CACHE_DAYS_EMPTY = 2            # a page without one is tried again sooner
+BLOCKS_BEFORE_SKIP = 3          # a site that refused this many pages in a row is not asked again in this run
 IMAGE_BUDGET_SECONDS = 900      # stop opening pages after this long; the rest get their picture on the next run
 LAST_STATS = {}                 # numbers of the last main() run (scraper.daily reads them for its report)
 SITE_KEYS = ("type", "title", "game", "shop", "url", "price_now", "price_was", "currency", "discount_pct",
@@ -98,7 +100,8 @@ def page_meta(url, load=None):
 
 def metas_for(urls, date, cache_path=META_CACHE, load=None, workers=WORKERS, budget=None, clock=time.monotonic):
     """-> ({url: meta}, stats). One request per uncached URL, parallel across shops. URLs come in priority
-    order; once `budget` seconds are used the rest are skipped (not cached, so the next run does them)."""
+    order; once `budget` seconds are used the rest are skipped (not cached, so the next run does them).
+    A page that cannot be opened keeps the picture we saw earlier, however old."""
     cache = _load_cache(cache_path) if cache_path else {}
     today = datetime.date.fromisoformat(date)
     out, todo, stats = {}, [], {"cached": 0, "fetched": 0, "failed": 0, "skipped_for_time": 0}
@@ -112,15 +115,25 @@ def metas_for(urls, date, cache_path=META_CACHE, load=None, workers=WORKERS, bud
                 continue
         todo.append(u)
     start = clock()
+    blocks = collections.Counter()
 
     def one(u):
+        site = ".".join(urllib.parse.urlsplit(u).netloc.split(".")[-2:])      # every seller on itch.io is one site
+        if blocks[site] >= BLOCKS_BEFORE_SKIP:
+            return {"image": None, "rating": None, "error": "blocked"}
         if budget is not None and clock() - start > budget:
             return {"image": None, "rating": None, "error": "time budget"}
-        return page_meta(u, load)
+        m = page_meta(u, load)
+        if m["error"] == "blocked":
+            blocks[site] += 1
+        elif not m["error"]:
+            blocks[site] = 0
+        return m
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         for u, m in zip(todo, pool.map(one, todo)):
-            out[u] = m
+            before = cache.get(norm_url(u)) or {}
+            out[u] = {**m, "image": before.get("image"), "rating": before.get("rating")} if m["error"] else m
             if m["error"] == "time budget":
                 stats["skipped_for_time"] += 1
                 continue
