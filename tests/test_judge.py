@@ -71,7 +71,9 @@ class Decisions(unittest.TestCase):
 
     def test_free_counts_as_a_giveaway_only_on_itch(self):
         free = dict(type="free", price_now=0.0)
-        self.assertEqual(self.decide(feed_deal(**free), 0.95), "needs_agent")
+        memory = {norm_url(feed_deal()["url"]): {"price_now": 0.0, "currency": "USD", "decision": "publish", "date": DATE,
+                                                 "last_seen": DATE, "reasons": ["ok"], "check": {}}}
+        self.assertEqual(self.decide(feed_deal(**free), 0.95, memory), "needs_agent")      # whatever we said before
         self.assertEqual(self.decide(feed_deal(shop_id="itch", source="recipe", **free), 0.95), "publish")
 
     def test_the_verdict_is_remembered_until_the_price_changes(self):

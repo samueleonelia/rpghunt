@@ -111,7 +111,10 @@ def judge_deals(deals, date, answers, history, memory, leads=None, rpg_only=()):
     for d in deals:
         why = check.code_check(d, date)
         lead = leads.get(check.lead_key(d["url"])) if check.everyday_shop(d) else None
-        m = None if why else check.recall(memory, d, lead)
+        # A price of 0 in other shops' data is often a free sample next to the paid book (Stonetop, 2026-12-27):
+        # never published without a look, not even on an older verdict.
+        doubtful_free = d.get("type") == "free" and not check.everyday_shop(d) and d.get("shop_id") not in LIMITED_FREE_SHOPS
+        m = None if why or doubtful_free else check.recall(memory, d, lead)
         if why:
             results.append({"decision": "drop", "stage": "code", "reasons": [why], "check": {}})
             continue
@@ -126,7 +129,7 @@ def judge_deals(deals, date, answers, history, memory, leads=None, rpg_only=()):
             res = {"decision": "needs_agent", "stage": "A", "reasons": ["no_page: not judged"], "check": {}}
         else:
             offer = None
-            if check.everyday_shop(d) or (d.get("type") == "free" and d.get("shop_id") in LIMITED_FREE_SHOPS):
+            if check.everyday_shop(d) or (d.get("type") == "free" and not doubtful_free):
                 offer = {"offer_kind": {"choice": "promotion", "confidence": 1.0}}
             seen = dict(d, source="shopify-api") if check.is_page_sourced(d) else d     # price read tonight
             decision, reasons, chk = check.decide(seen, p, offer, None, history.facts(d, date), lead=lead)
