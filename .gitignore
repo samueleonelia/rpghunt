@@ -64,3 +64,6 @@ data/deals/itch-pages.json
 
 # Mac round two: requests, status and log
 round2/
+
+# Lists and answers of the Claude check
+data/deals/judge/

@@ -25,34 +25,43 @@ class CloudDay(unittest.TestCase):
         (self.repo / f"data/deals/raw/{DAY}-scraper.json").write_text("[]")
         (self.repo / f"data/deals/scrape-report-{DAY}.json").write_text("{}")
         self.python = self.dir / "python"
-        self.python.write_text('#!/bin/bash\necho "$@" > args.txt\ncp data/deals/check-memory.json seen.txt\n'
+        self.python.write_text('#!/bin/bash\necho "$@" >> args.txt\ncp data/deals/check-memory.json seen.txt\n'
                                'echo new > data/deals/check-memory.json\nexit ${CODE:-0}\n')
         self.python.chmod(0o755)
 
-    def run_script(self, *args, code="0"):
+    def run_script(self, step, *args, code="0"):
         env = dict(os.environ, PYTHON=str(self.python), CODE=code)
-        return subprocess.run(["bash", str(self.repo / "scripts/cloud-day.sh"), DAY, str(self.state), *args],
+        return subprocess.run(["bash", str(self.repo / "scripts/cloud-day.sh"), step, DAY, str(self.state), *args],
                               env=env, capture_output=True, text=True).returncode
 
     def saved(self):
         return subprocess.run(["tar", "xzOf", str(self.state / "state.tar.gz"), "data/deals/check-memory.json"],
                               capture_output=True, text=True).stdout.strip()
 
-    def test_restores_runs_and_keeps_the_state(self):
-        self.assertEqual(self.run_script(), 0)
-        self.assertEqual((self.repo / "seen.txt").read_text(), "old")
+    def test_prepare_restores_the_state_and_writes_the_lists(self):
+        self.assertEqual(self.run_script("prepare"), 0)
+        self.assertEqual((self.repo / "seen.txt").read_text().strip(), "new")     # restored, then used in turn
+        self.assertEqual([l.split()[1] for l in (self.repo / "args.txt").read_text().splitlines()],
+                         ["scraper.discover", "scraper.missed", "scraper.judge"])
+        self.assertEqual(self.saved(), "old")          # nothing kept before the check is done
+
+    def test_finish_checks_and_keeps_the_state(self):
+        self.run_script("prepare")
+        (self.repo / "args.txt").unlink()
+        self.assertEqual(self.run_script("finish"), 0)
         self.assertEqual((self.repo / "args.txt").read_text().split(),
-                         ["-m", "scraper.daily", "--date", DAY, "--skip-run", "--max-agent-jobs", "0"])
+                         ["-m", "scraper.daily", "--date", DAY, "--claude-check", "--max-agent-jobs", "0"])
         self.assertEqual(self.saved(), "new")
         self.assertTrue((self.state / f"state-before-{DAY}.tar.gz").exists())
 
     def test_publishes_only_when_asked_and_passes_a_failure_on(self):
-        self.assertEqual(self.run_script("--go-live", code="1"), 1)
+        self.run_script("prepare")
+        self.assertEqual(self.run_script("finish", "--go-live", code="1"), 1)
         self.assertIn("--go-live", (self.repo / "args.txt").read_text())
 
-    def test_no_state_or_no_read_means_no_run(self):
+    def test_no_state_means_no_run(self):
         (self.state / "state.tar.gz").unlink()
-        self.assertEqual(self.run_script(), 1)
+        self.assertEqual(self.run_script("prepare"), 1)
         self.assertFalse((self.repo / "args.txt").exists())
 
 

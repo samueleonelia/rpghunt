@@ -17,6 +17,8 @@ A stage that fails is written down in the report and the day goes on with the ne
             published). From the next run only new or changed deals are checked.
 --preview   test run: read the shops and list what a real run would pay for (new-deals-<date>.json);
             no Jev, no agent, nothing published, memory unchanged.
+--claude-check  the day in two halves, for a machine without the Jev key: the shops, discover and misses are
+            done, and Claude has answered the lists of scraper.judge. Goes on from the check.
 --go-live   after a clean day, copy the site file to docs/data/deals.json, commit the day's files
             and push (GitHub Pages republishes). Refused when a step failed, when not on `main`, or
             when the deal count collapses (under half of what is live). The scheduled run uses it.
@@ -33,7 +35,7 @@ import subprocess
 import time
 import types
 
-from scraper import check, discover, escalate, missed, publish
+from scraper import check, discover, escalate, judge, missed, publish
 from scraper import run as run_mod
 from scraper import common
 from scraper.common import ROOT
@@ -45,7 +47,7 @@ GOLIVE_MIN_SHARE = 0.5   # go-live refuses a site file with fewer deals than thi
 GOLIVE_MIN_LIVE = 20     # ...but only once the live site has at least this many deals
 STAGE_ORDER = ["run", "discover", "missed", "check", "escalate", "publish", "golive"]
 STAGE_LABEL = {"run": "Read the shops", "discover": "Find leads and new shops", "missed": "Look for misses",
-               "check": "Jev check", "escalate": "Browsing agent", "publish": "Build the site file",
+               "check": "Check the deals", "escalate": "Browsing agent", "publish": "Build the site file",
                "golive": "Put the deals on the site"}
 REASON_LABEL = {
     "shop_blocked": "the shop blocks robots (cannot be checked automatically)",
@@ -65,13 +67,20 @@ def _rc(rc, what):
     return {"status": "ok"} if rc in (0, None) else {"status": "error", "note": f"{what} stopped with code {rc}"}
 
 
+DONE_BEFORE = {"status": "skipped", "note": "done in the first half of the day"}
+
+
 def stage_run(ctx):
+    if getattr(ctx, "claude_check", False):
+        return dict(DONE_BEFORE)
     if ctx.skip_run:
         return {"status": "skipped", "note": "--skip-run: today's raw file is reused"}
     return _rc(run_mod.main(["--date", ctx.date]), "the shop run")
 
 
 def stage_discover(ctx):
+    if getattr(ctx, "claude_check", False):
+        return dict(DONE_BEFORE)
     doc = discover.run(ctx.date, save_new_shops=not ctx.fake)
     note = (f"{doc['counts']['leads']} leads, {doc['counts']['new_shops_added']} new shops"
             + ("" if not ctx.fake else " (fake run: new shops not saved)"))
@@ -86,12 +95,16 @@ def stage_discover(ctx):
 
 
 def stage_missed(ctx):
+    if getattr(ctx, "claude_check", False):
+        return dict(DONE_BEFORE)
     doc = missed.run(ctx.date)
     c = doc["counts"]
     return {"status": "ok", "note": f"{c['misses']} misses, {c['candidates']} became candidate deals"}
 
 
 def stage_check(ctx):
+    if getattr(ctx, "claude_check", False):
+        return _rc(judge.main(["check", "--date", ctx.date]), "Claude's check")
     if getattr(ctx, "baseline", False):
         return _rc(check.main(["--date", ctx.date, "--baseline"]), "the baseline")
     if getattr(ctx, "preview", False):
@@ -331,7 +344,8 @@ def build_report(ctx, results, folder=REPORTS):
              f"(the rest were checked in the last 30 days), {lc.get('new_shops_added', 0)} new shops added.")
     mc = miss.get("counts", {})
     L.append(f"3. **Misses:** {mc.get('misses', 0)} leads were not in today's run; {mc.get('candidates', 0)} turned into candidate deals.")
-    L.append(f"4. **Jev check:** {cc.get('deals_in', 0)} deals in, {cc.get('reused_from_memory', 0)} unchanged since an earlier run "
+    checker = "Claude" if chk.get("mode") == "claude" else "Jev"
+    L.append(f"4. **{checker} check:** {cc.get('deals_in', 0)} deals in, {cc.get('reused_from_memory', 0)} unchanged since an earlier run "
              f"(verdict reused, no cost), {cc.get('dropped_by_code', 0)} dropped by plain rules "
              f"(not a discount, ended), {cc.get('rpg_dropped_stage_a', 0)} dropped as not RPG, {cc.get('published', 0)} passed, "
              f"{cc.get('needs_agent', 0)} sent to the agent, {cc.get('wait', 0)} waiting for price history.")
@@ -461,6 +475,8 @@ def main(argv=None):
                     help="first day only: save every deal as already seen; no Jev, no agent, nothing published")
     ap.add_argument("--preview", action="store_true",
                     help="test run: read the shops and list the new deals; no Jev, no agent, nothing published")
+    ap.add_argument("--claude-check", action="store_true",
+                    help="second half of the day: go on from the check, with Claude's answers instead of Jev")
     ap.add_argument("--go-live", action="store_true",
                     help="after a clean day: copy the deals to the live site file, commit and push")
     ap.add_argument("--notify", action="store_true", help="Mac notification at the end (alerts or a summary)")
@@ -470,7 +486,7 @@ def main(argv=None):
                     help=f"warn in the report when the day costs more than this many dollars (default {COST_ALARM_USD}); nothing is stopped")
     args = ap.parse_args(argv)
     ctx = types.SimpleNamespace(date=args.date, fake=args.fake, skip_run=args.skip_run, baseline=args.baseline,
-                                preview=args.preview, go_live=args.go_live,
+                                preview=args.preview, go_live=args.go_live, claude_check=args.claude_check,
                                 max_agent_jobs=args.max_agent_jobs, cost_alarm=args.cost_alarm)
     results, path = run_day(ctx)
     total = round(sum(r["seconds"] for r in results.values()), 1)
