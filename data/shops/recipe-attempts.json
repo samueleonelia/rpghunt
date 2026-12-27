@@ -15,12 +15,16 @@
   "date": "2026-11-26",
   "outcome": "rejected"
  },
+ "creaturecuration": {
+  "date": "2026-12-02",
+  "outcome": "accepted"
+ },
  "demiplane": {
   "date": "2026-11-26",
   "outcome": "rejected"
  },
  "drivethrurpg": {
-  "date": "2026-11-03",
+  "date": "2026-12-02",
   "outcome": "rejected"
  },
  "exalted-funeral": {
@@ -44,8 +48,8 @@
   "outcome": "rejected"
  },
  "itch": {
-  "date": "2026-11-05",
-  "outcome": "rejected"
+  "date": "2026-12-02",
+  "outcome": "accepted"
  },
  "kenzerco": {
   "date": "2026-11-30",

@@ -415,6 +415,22 @@
   "last_seen": "2026-10-30",
   "example_url": "https://diceexploder.com/products.json?limit=1"
  },
+ "diekugames.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://diekugames.itch.io/kringle"
+ },
+ "digitalphoenix-ug.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://digitalphoenix-ug.itch.io/sol-invictus-3-journey-to-the-underwater-ruins"
+ },
  "direct.playstation.com": {
   "first_seen": "2026-11-12",
   "reasons": {
@@ -543,6 +559,14 @@
   "last_seen": "2026-10-27",
   "example_url": "https://elancharan.itch.io/jamma"
  },
+ "elbuentocino.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://elbuentocino.itch.io/occult-barcelona"
+ },
  "emplqatab.cc.rs6.net": {
   "first_seen": "2026-11-06",
   "reasons": {
@@ -550,6 +574,14 @@
   },
   "last_seen": "2026-11-06",
   "example_url": "https://emplqatab.cc.rs6.net/"
+ },
+ "en.wikipedia.org": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "rate limit (HTTP 429 after retries)": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://en.wikipedia.org/wiki/Fiery_Dragon_Productions"
  },
  "enpublishingrpg.com": {
   "first_seen": "2026-11-08",
@@ -655,6 +687,14 @@
   "last_seen": "2026-11-26",
   "example_url": "https://www.fox16.com/"
  },
+ "fracturedgems.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://fracturedgems.itch.io/a-very-20-sided-christmas"
+ },
  "freeleaguepublishing.com": {
   "first_seen": "2026-10-27",
   "reasons": {
@@ -662,6 +702,14 @@
   },
   "last_seen": "2026-11-26",
   "example_url": "https://freeleaguepublishing.com/"
+ },
+ "friedspin.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://friedspin.itch.io/hireling-quirks-40"
  },
  "froggodgames.com": {
   "first_seen": "2026-11-10",
@@ -750,6 +798,14 @@
   },
   "last_seen": "2026-11-26",
   "example_url": "https://giveusyourmoneypleasethankyou-wyrd.com/products.json?limit=1"
+ },
+ "gizogin.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://gizogin.itch.io/stormwild-islands-gamemasters-guide"
  },
  "go.skimresources.com": {
   "first_seen": "2026-10-27",
@@ -922,9 +978,10 @@
  "itch.io": {
   "first_seen": "2026-11-05",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-21"
+   "rate limit (HTTP 429 after retries)": "2026-11-21",
+   "HTTP 403": "2026-12-27"
   },
-  "last_seen": "2026-11-21",
+  "last_seen": "2026-12-27",
   "example_url": "https://itch.io/physical-games/on-sale/tag-ttrpg"
  },
  "itsnotgames.com": {
@@ -942,6 +999,14 @@
   },
   "last_seen": "2026-11-26",
   "example_url": "https://izuye1-h6.myshopify.com/products/swordsea"
+ },
+ "joyjoi-games.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://joyjoi-games.itch.io/how-i-learned-to-stop-worrying-and-love-the-rip"
  },
  "juliathedm.com": {
   "first_seen": "2026-11-27",
@@ -1094,6 +1159,14 @@
   },
   "last_seen": "2026-11-01",
   "example_url": "https://www.luccacomicsandgames.com/products.json?limit=1"
+ },
+ "macmakesgames.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://macmakesgames.itch.io/elkhearts-curse"
  },
  "magpiegames.com": {
   "first_seen": "2026-11-10",
@@ -1263,6 +1336,14 @@
   "last_seen": "2026-11-11",
   "example_url": "https://www.nacongaming.com/products.json?limit=1"
  },
+ "natewhittington.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://natewhittington.itch.io/starlit-spire"
+ },
  "necroticgnome.com": {
   "first_seen": "2026-11-10",
   "reasons": {
@@ -1382,6 +1463,14 @@
   },
   "last_seen": "2026-10-30",
   "example_url": "https://www.oudaily.com/products.json?limit=1"
+ },
+ "paperback-games.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://paperback-games.itch.io/a-walk-through-the-fog"
  },
  "paradigmconcepts.com": {
   "first_seen": "2026-11-06",
@@ -1591,6 +1680,14 @@
   "last_seen": "2026-11-29",
   "example_url": "https://www.rambunctiousgames.co.uk/wp-json/wc/store/v1/products?per_page=1"
  },
+ "randomprojects.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://randomprojects.itch.io/longroadhome"
+ },
  "razer.com": {
   "first_seen": "2026-11-18",
   "reasons": {
@@ -1702,6 +1799,14 @@
   },
   "last_seen": "2026-11-13",
   "example_url": "https://www.sega.com/"
+ },
+ "shadowchild-games.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://shadowchild-games.itch.io/the-gift-of-shadows"
  },
  "shepstore.com": {
   "first_seen": "2026-11-29",
@@ -1895,6 +2000,14 @@
   "last_seen": "2026-11-29",
   "example_url": "https://slowlorispress.com/"
  },
+ "slugpplgames.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://slugpplgames.itch.io/pinebrook-lake"
+ },
  "snowbrightstudio.com": {
   "first_seen": "2026-11-10",
   "reasons": {
@@ -2014,6 +2127,14 @@
   },
   "last_seen": "2026-11-10",
   "example_url": "https://www.storytellersvault.com/"
+ },
+ "supamanager.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://supamanager.itch.io/askingworkplaceqs"
  },
  "tabletopbookshelf.com": {
   "first_seen": "2026-11-12",
@@ -2135,6 +2256,14 @@
   },
   "last_seen": "2026-11-05",
   "example_url": "https://themetalcarrotdev.itch.io/shrine-of-shrines"
+ },
+ "thistle-games.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://thistle-games.itch.io/fatal-destination"
  },
  "threadless.com": {
   "first_seen": "2026-11-27",
@@ -2320,6 +2449,14 @@
   "last_seen": "2026-10-30",
   "example_url": "https://www.wired.com/products.json?limit=1"
  },
+ "wiredangel.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://wiredangel.itch.io/levelonerealms"
+ },
  "wittyfuneralhome.com": {
   "first_seen": "2026-11-11",
   "reasons": {
@@ -2367,5 +2504,21 @@
   },
   "last_seen": "2026-11-25",
   "example_url": "https://yugioh.fandom.com/"
+ },
+ "zeta2391.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://zeta2391.itch.io/the-heist"
+ },
+ "zonware.itch.io": {
+  "first_seen": "2026-12-27",
+  "reasons": {
+   "HTTP 403": "2026-12-27"
+  },
+  "last_seen": "2026-12-27",
+  "example_url": "https://zonware.itch.io/happy99"
  }
 }
