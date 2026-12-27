@@ -143,7 +143,7 @@ function topNine() {
   const top = deals.filter((d) => d.discount_pct).sort(byDiscount).slice(0, 9);
   return el("section", { class: "wrap top9" },
     el("div", { class: "section-head centered" },
-      el("h2", {}, "Top 9 deals"),
+      el("h2", {}, "Top 9 catches of the day"),
       el("p", {}, "The biggest discounts today.")),
     el("ol", { class: "top9-list" }, ...top.map((d, i) => {
       const thumb = el("div", { class: "top9-thumb" });

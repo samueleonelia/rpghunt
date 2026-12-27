@@ -30,6 +30,7 @@ Today's RPG deals in one place, refreshed every day and verified. What exists no
 - Every link is opened by a script before it is published; links that fail are dropped.
 - DriveThruRPG and Palladium block automated visitors; DriveThruRPG may need its affiliate program or another feed.
 - Links are plain for now; affiliate links (Amazon Associates, DriveThruRPG) come later and need accounts only the owner can create.
+- Wording: hunt theme (user, 2026-12-27). Visitors are "hunters", deals are hunted, tracked down or caught. Buttons, prices and section names stay plain.
 - Name: **TTRPG Hunt** (user, 2026-12-27). No domain chosen or bought for it yet. Before that it was RPG Hunt (rpghunt.com). On 2026-10-16 rpghunt.com/.net/.io were unregistered and no site or brand named "RPG Hunt" was found. "rpgpromo" was rejected: rpgpromo.com is an active indie RPG promotion site.
 - Undecided: refresh frequency (daily is the goal) and where the scheduled agents run.
 
