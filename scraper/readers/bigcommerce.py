@@ -75,10 +75,10 @@ def read_with_stats(shop):
         sep = "&" if "?" in base else "?"
         try:
             html = fetch(f"{base}{sep}page={page}").body.decode("utf-8", "ignore")
-        except FetchError:
+        except FetchError as e:
             if page == 1:
                 raise
-            stats["stopped_early"] = f"page {page} could not be read; later pages were skipped"
+            stats["incomplete"] = f"page {page} could not be read, later products are missing ({e})"
             break
         batch = line_items(html)
         if batch is None:

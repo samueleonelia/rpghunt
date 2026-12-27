@@ -58,13 +58,14 @@ def read_with_stats(shop):
     """-> (deals, stats). stats: items_read, pages, skipped_variant_only."""
     base = shop["recipe"]["api_base"].rstrip("/")
     deals, seen, items, skipped, pages = [], set(), 0, 0, 0
-    stopped = None
+    stopped = incomplete = None
     for page in range(1, MAX_PAGES + 1):
         try:
             data = fetch_json(f"{base}/products?on_sale=true&per_page={PER_PAGE}&page={page}")
-        except FetchError:
+        except FetchError as e:
             if page == 1:
                 raise
+            incomplete = f"page {page} could not be read, later products are missing ({e})"
             break
         if not isinstance(data, list) or not data:
             break
@@ -82,6 +83,8 @@ def read_with_stats(shop):
     else:
         stopped = f"stopped at the {MAX_PAGES}-page safety limit; more sale pages may exist"
     stats = {"items_read": items, "pages": pages, "skipped_variant_only": skipped}
+    if incomplete:
+        stats["incomplete"] = incomplete
     if stopped:
         stats["stopped_early"] = stopped
     return deals, stats

@@ -307,6 +307,7 @@ def parse_page(html, url="", recipe=None):
         was = _first_amount(visible(sel, recipe["price_was"])) if recipe.get("price_was") else None
         if now is not None and was is not None:
             source = "recipe"
+            currency = ld["currency"] if ld else None    # itch.io sellers price in USD, EUR, GBP...
     if source is None:
         now, was = (None, None)
         if ld:
@@ -339,6 +340,9 @@ def parse_page(html, url="", recipe=None):
         ends, hint = sale_end(ld["valid_until"])
         if hint:
             hints["ends"] = hint
+    image = _meta(sel, "og:image")
+    if (image or "").startswith("http"):
+        hints["image"] = image          # the site's picture; saves a second visit to the page
     return {"title": _title(sel, ld), "price_now": now, "price_was": was, "currency": currency,
             "ends": ends, "source": source, "hints": hints}
 

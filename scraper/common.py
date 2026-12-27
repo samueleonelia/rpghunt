@@ -32,7 +32,12 @@ UA = "RPGHuntBot/1.0 (+https://samueleonelia.github.io/rpghunt/bot.html)"
 # try to pass. Its data comes from api.drivethrurpg.com only (scraper/readers/drivethrurpg.py).
 NEVER_FETCH = {"www.drivethrurpg.com", "drivethrurpg.com"}
 DELAY = 1.5          # seconds between two requests to the same site
-BLOCKED = {401, 403, 406, 503}
+# Shopify counts our requests across ALL its shops together, so every Shopify shop shares one lane: one
+# request at a time, SHOPIFY_DELAY apart (24 Dec 2026: 41 shops, 199 pages, no refusal; 8 at once: HTTP 429).
+SHOPIFY = "shopify"
+SHOPIFY_DELAY = 2.0
+MAX_RETRY_AFTER = 120   # longest wait we accept from a "slow down" answer before trying again
+BLOCKED = {202, 401, 403, 406, 503}   # 202: a "prove you are human" page instead of the shop (CoolStuffInc)
 # A bot-wall page served with HTTP 200 (Amazon robot check, Cloudflare challenge), judged by its <title>.
 BOT_WALL_TITLES = ("robot check", "just a moment", "attention required", "are you a robot",
                    "access denied", "verify you are human")
@@ -80,14 +85,65 @@ def bot_wall_title(body):
     return title if any(t in title for t in BOT_WALL_TITLES) else None
 
 
-# One lock and one clock per site, so a site never gets two requests at once
-# and always gets DELAY seconds of rest. Different sites run in parallel.
-_host_locks, _host_last, _robots = {}, {}, {}
+# One lock and one clock per lane, so a lane never gets two requests at once and always gets its rest.
+# A lane is one site, or all Shopify shops together. Different lanes run in parallel.
+_lane_locks, _lane_last, _robots = {}, {}, {}
 _guard = threading.Lock()
+_shopify_hosts = None
 
 
 def _host(url):
     return urllib.parse.urlsplit(url).netloc.lower()
+
+
+def _known_shopify():
+    """Hosts of the Shopify shops in shops.json (read once), plus those fetch() recognised since."""
+    global _shopify_hosts
+    with _guard:
+        if _shopify_hosts is None:
+            _shopify_hosts = {_host(s["store_url"]).removeprefix("www.") for s in load_shops()
+                              if s.get("platform") == SHOPIFY}
+        return _shopify_hosts
+
+
+def _lane(host):
+    """-> (lane name, seconds of rest between two requests in it)."""
+    if host.endswith(".myshopify.com") or host.removeprefix("www.") in _known_shopify():
+        return SHOPIFY, SHOPIFY_DELAY
+    return host, DELAY
+
+
+def _header(resp, name):
+    return next((v for k, v in (getattr(resp, "headers", None) or {}).items() if k.lower() == name), None)
+
+
+def _get(url):
+    """One request in its lane: waits for its turn and its rest."""
+    host = _host(url)
+    lane, delay = _lane(host)
+    if lane == SHOPIFY and url.startswith("http://"):   # every Shopify shop has https; some saved links are older
+        url = "https://" + url[len("http://"):]
+    with _guard:
+        lock = _lane_locks.setdefault(lane, threading.Lock())
+    with lock:
+        wait = delay - (time.monotonic() - _lane_last.get(lane, float("-inf")))
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            resp = Fetcher.get(url, **_OPTS)
+        finally:
+            _lane_last[lane] = time.monotonic()
+        if lane != SHOPIFY and str(_header(resp, "powered-by") or "").lower() == SHOPIFY:
+            _known_shopify().add(host.removeprefix("www."))   # a shop we did not know: same lane from now on
+        if resp.status == 429 and lane == SHOPIFY:            # the whole lane rests, not only this shop
+            time.sleep(_retry_after(resp, 15))
+        return resp
+
+
+def _retry_after(resp, default):
+    """Seconds the site asks us to wait (its Retry-After), between `default` and MAX_RETRY_AFTER."""
+    asked = str(_header(resp, "retry-after") or "")
+    return min(max(int(asked) if asked.isdigit() else 0, default), MAX_RETRY_AFTER)
 
 
 _robots_locks = {}
@@ -107,7 +163,7 @@ def _allowed_locked(url, host):
     if rp is None:
         rp = urllib.robotparser.RobotFileParser()
         try:
-            r = Fetcher.get(f"https://{host}/robots.txt", **_OPTS)
+            r = _get(f"https://{host}/robots.txt")
             rp.parse(r.body.decode("utf-8", "ignore").splitlines() if r.status == 200 else [])
         except Exception:
             rp.parse([])  # no robots.txt readable: nothing is disallowed
@@ -119,7 +175,8 @@ def _allowed_locked(url, host):
 def fetch(url, tries=3):
     """GET a page politely. Returns a Scrapling Response (.status, .body, .json(), .css()).
 
-    Respects robots.txt, waits DELAY between requests to one site, backs off on HTTP 429.
+    Respects robots.txt, rests between requests to one site (all Shopify shops count as one site),
+    backs off on HTTP 429 and tries again on a server error (5xx).
     Raises FetchError when the page is blocked, gone, or disallowed.
     """
     host = _host(url)
@@ -129,36 +186,35 @@ def fetch(url, tries=3):
     if not _allowed(url):
         note_block(url, "robots.txt disallows us")
         raise FetchError("robots", url, "disallowed by robots.txt")
-    with _guard:
-        lock = _host_locks.setdefault(host, threading.Lock())
-    with lock:
-        for attempt in range(tries):
-            wait = DELAY - (time.monotonic() - _host_last.get(host, 0))
-            if wait > 0:
-                time.sleep(wait)
-            try:
-                resp = Fetcher.get(url, **_OPTS)
-            except Exception as e:
-                _host_last[host] = time.monotonic()
-                if attempt == tries - 1:
-                    raise FetchError("error", url, type(e).__name__)
-                continue
-            _host_last[host] = time.monotonic()
-            if resp.status == 429:
-                time.sleep(15 * (attempt + 1))
-                continue
-            if resp.status in BLOCKED:
-                note_block(url, f"HTTP {resp.status}")
-                raise FetchError("blocked", url, f"HTTP {resp.status}")
-            if resp.status >= 400:
-                raise FetchError("dead", url, f"HTTP {resp.status}")
-            wall = bot_wall_title(resp.body)
-            if wall:
-                note_block(url, f"bot wall page ({wall[:40]})")
-                raise FetchError("blocked", url, f"bot wall page: {wall[:60]}")
-            return resp
-        note_block(url, "rate limit (HTTP 429 after retries)")
-        raise FetchError("blocked", url, "HTTP 429 after retries")
+    for attempt in range(tries):
+        last = attempt == tries - 1
+        try:
+            resp = _get(url)
+        except Exception as e:
+            if last:
+                raise FetchError("error", url, type(e).__name__)
+            continue
+        if resp.status == 429:
+            if not last and _lane(host)[0] != SHOPIFY:      # the Shopify lane has already rested in _get()
+                time.sleep(_retry_after(resp, 15 * (attempt + 1)))
+            continue
+        if resp.status in BLOCKED:
+            note_block(url, f"HTTP {resp.status}")
+            raise FetchError("blocked", url, f"HTTP {resp.status}")
+        if resp.status >= 500:
+            if last:
+                raise FetchError("error", url, f"HTTP {resp.status}")
+            time.sleep(5)
+            continue
+        if resp.status >= 400:
+            raise FetchError("dead", url, f"HTTP {resp.status}")
+        wall = bot_wall_title(resp.body)
+        if wall:
+            note_block(url, f"bot wall page ({wall[:40]})")
+            raise FetchError("blocked", url, f"bot wall page: {wall[:60]}")
+        return resp
+    note_block(url, "rate limit (HTTP 429 after retries)")
+    raise FetchError("blocked", url, "HTTP 429 after retries")
 
 
 def fetch_json(url):

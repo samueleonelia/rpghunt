@@ -48,6 +48,16 @@ class HistoryTests(unittest.TestCase):
         self.h.record(today, "2026-10-22")
         self.assertFalse(self.h.facts(today[0], "2026-10-22")["new_on_sale"])
 
+    def test_after_a_partial_read_the_last_full_one_decides(self):
+        old = [deal(5.0, url=f"https://s.example/p/t{i}") for i in range(10)]
+        new, partial = deal(5.0, url="https://s.example/p/new"), deal(5.0, url="https://s.example/p/partial")
+        self.h.record(old, "2026-11-30")
+        self.h.record([old[0], partial], "2026-12-02")                             # cut half way
+        self.h.record(old + [new, partial], "2026-12-27")
+        f = {k: self.h.facts(d, "2026-12-27") for k, d in (("old", old[5]), ("new", new), ("partial", partial))}
+        self.assertEqual({k: v["new_on_sale"] for k, v in f.items()}, {"old": False, "new": True, "partial": False})
+        self.assertEqual(f["new"]["last_run"], "2026-11-30")
+
     def test_usual_price_tie_takes_the_lower(self):
         self.h.record([deal(20.0)], "2026-10-10")
         self.h.record([deal(15.0)], "2026-10-11")

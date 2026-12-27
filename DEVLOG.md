@@ -496,3 +496,49 @@
 
 **Next**
 - Shopify one at a time with a pause, when the user says so; then resume the scheduled task.
+
+## 2026-12-24: slow Shopify reader
+
+**Status:** built and tested, not merged; the daily run is still paused and nothing was published.
+
+**Done**
+- All Shopify shops share one lane in `common.fetch()`: one request at a time, 2 s apart, whatever part of the code asks. Reason: on 2 Dec up to 8 shops were read at once and 33 were refused (HTTP 429). Speed is not the whole reason: see the Mac test below. A Shopify shop we did not know joins the lane after its first answer.
+- "Slow down" answers: we wait as long as the shop asks (`Retry-After`, at most 2 minutes). After 3 refused shops in a row the rest are not asked; refused and cut-short shops get two more rounds, after 5 and 15 minutes.
+- A shop whose later pages fail is now reported as an error and named in the daily report. Before, Shopify, WooCommerce and DriveThruRPG reads cut half way counted as "ok" (likely what happened to DriveThruRPG on 2 Dec: 1,137 deals instead of about 5,700).
+- Server errors (5xx, except 503) are tried again; HTTP 202 human checks count as a block.
+- Real read on 24 Dec from a cloud machine: all 41 Shopify shops answered with no HTTP 429 (3 with old http:// links needed a fix and a second read); DriveThruRPG 7,054 deals. itch.io and CoolStuffInc answered with a human check.
+- Test from the Mac the same day, 15 slow requests: 9 of 10 Shopify shops refused the very first request (HTTP 429, "local_rate_limited"), while itch.io and DriveThruRPG answered. So the connection matters as much as the speed: Shopify works from the cloud machine, itch.io from the Mac. CoolStuffInc shows a human check to both.
+- Two rounds (`scraper/rounds.py`): the cloud machine reads every shop, the Mac reads only what is left, then both are merged. First try the same evening: cloud 69 of 71 shops (all 41 Shopify, no HTTP 429), Mac itch.io with 3,107 deals in 55 minutes; 70 of 71 in all. CoolStuffInc refused both.
+
+**Next**
+- One week of daily test reads, then decide about the daily run and where it runs.
+
+## 2026-12-25: second reader compared with ours
+
+**Done**
+- Another tool (Grok Bot) read 14 stores on 24 Dec. Where both read a store, products and prices matched almost one to one. It reported no discounts at Exalted Funeral and Atlas Games, where the shops' own pages show them (we had 211 and 342).
+- It showed two currency mistakes of ours, now fixed: itch.io deals priced in EUR, GBP, CAD or AUD were labelled USD (104 on 24 Dec), and Hit Point Press gives CAD prices to our connection, also labelled USD.
+- CoolStuffInc paused: its sale page is gone (404 in a real browser).
+
+## 2026-12-26: the Mac reads its shops on request
+
+**Done**
+- `scripts/mac-round2.sh`: a small background job on the Mac (launchd, `com.samueleonelia.rpghunt-round2`). It starts when a request file (the date and the shop ids) arrives in `round2/in/`; it has no timer and only runs `scraper.run`. Before, the Mac round needed a session on the Mac, approved by hand.
+- Tried on the Mac: request sent from the cloud, Palladium Books read (16 deals, 9 seconds), result collected, no approval asked.
+- The job runs the code in its folder without asking anyone, so whoever can write there decides what it runs. Remove it with `bash scripts/mac-round2.sh remove`.
+
+## 2026-12-27: the site updates after each night read (prepared, off)
+
+**Done**
+- Decision (user): the site is updated every day, each time the night read runs.
+- The user asked for Claude (Sonnet) to do the check instead of Jev, so no Jev key is needed: `scraper/judge.py` lists the products nobody has judged yet, Sonnet agents answer "is this a tabletop RPG product?" following `agents/judge-brief.md`, code decides the rest as before. Compared with Jev on 400 deals it had judged: 348 of 358 clear cases the same, 4 extra "yes".
+- Pages are not opened a second time; the price our reader took that night counts. In the remembered November verdicts the second look never contradicted the reader.
+- `scripts/cloud-day.sh prepare` / `finish`: restores what is not in git (earlier verdicts, price history, picture cache), looks for new shops, checks, builds the site file and, with `--go-live`, publishes it. The existing guards still apply: branch `main`, no failed step, at least half of the live deal count.
+- The browsing agent starts no new jobs there (22 hours of jobs on 30 Nov). Unclear deals stay off the site and are in the daily report; answers it already gave are reused.
+- "New on sale" now compares with the last read that was not partial. The cut-short read of 2 Dec made 2,300 new deals wait.
+- Free prices outside itch.io and the everyday-discount shops are never published: Stonetop ($120) looked free because of a free preview file.
+- First result, 27 Dec: 7,179 deals (5,920 live). 56 of 56 sampled prices matched the shops.
+
+**Open**
+- About 1,000 itch.io deals have no picture: itch.io refuses the cloud machine. The reader now keeps the picture itself, once the Mac's copy of the code is updated.
+- The search for new shops takes over 20 minutes (Wikipedia slows us down) and has not run to its end from the cloud yet.

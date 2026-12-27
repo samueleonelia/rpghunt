@@ -114,13 +114,15 @@ def parse_product(shop, item, publishers=None):
 def read_with_stats(shop):
     """-> (deals, stats). stats: items_read, pages, community, ai. Raises FetchError if page 1 fails."""
     deals, seen, items, pages = [], set(), 0, 0
+    incomplete = None
     url = f"{API}?onSale=1&pageSize={PAGE_SIZE}&page=1"
     while url and pages < MAX_PAGES:
         try:
             page = fetch_json(url)
-        except FetchError:
+        except FetchError as e:
             if not pages:
                 raise
+            incomplete = f"page {pages + 1} could not be read, later products are missing ({e})"
             break
         data = page.get("data") or []
         if not data:          # only an empty page ends the read: pages can be short
@@ -143,6 +145,8 @@ def read_with_stats(shop):
     stats = {"items_read": items, "pages": pages,
              "community_content": sum(d["hints"]["is_community_content"] for d in deals),
              "ai_flagged": sum(d["hints"]["is_ai"] for d in deals)}
+    if incomplete:
+        stats["incomplete"] = incomplete
     if url and pages >= MAX_PAGES:
         stats["stopped_early"] = f"stopped at the {MAX_PAGES}-page safety limit; more sale pages exist"
     return deals, stats

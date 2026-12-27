@@ -137,6 +137,23 @@ class Budget(unittest.TestCase):
         self.assertEqual(len(json.loads(cache.read_text())), st["fetched"])
 
 
+class RefusedPages(unittest.TestCase):
+    def test_a_refusing_site_is_left_alone_and_old_pictures_stay(self):
+        cache = pathlib.Path(tempfile.mkdtemp()) / "c.json"
+        urls = [f"https://seller{i}.itch.io/game" for i in range(6)]
+        cache.write_text(json.dumps({f"seller{i}.itch.io/game": {"date": "2025-01-01", "image": f"https://cdn/{i}.jpg",
+                                                                "rating": None} for i in (0, 5)}))
+        calls = []
+
+        def load(u):
+            calls.append(u)
+            raise FetchError("blocked", u)
+        out, st = publish.metas_for(urls, DATE, cache, load, workers=1)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual([out[u]["image"] for u in urls], ["https://cdn/0.jpg", None, None, None, None, "https://cdn/5.jpg"])
+        self.assertEqual(json.loads(cache.read_text())["seller0.itch.io/game"]["date"], "2025-01-01")
+
+
 class Guard(unittest.TestCase):
     def run_main(self, deals, argv):
         tmp = pathlib.Path(tempfile.mkdtemp())

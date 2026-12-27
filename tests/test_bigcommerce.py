@@ -58,7 +58,7 @@ class BigCommerce(unittest.TestCase):
 
     def test_a_failed_later_page_is_reported(self):
         _, stats = self.read({1: page([item(1, "A", 1.0, 2.0)]), 2: FetchError("blocked", "u", "HTTP 403")})
-        self.assertIn("could not be read", stats["stopped_early"])
+        self.assertIn("could not be read", stats["incomplete"])
 
 
 if __name__ == "__main__":

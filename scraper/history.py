@@ -6,10 +6,11 @@ so it is idempotent). facts(deal, today) tells the checker what we saw BEFORE to
   days_seen     how many earlier days this URL was recorded
   lowest_before lowest price_now on those days (None when never seen)
   usual_price   the most common price_now on those days; on a tie the lowest (None when never seen)
-  last_run      the shop's most recent earlier read (None on its first day)
-  new_on_sale   True when the shop was read on last_run and this URL was not among its deals then,
-                so its discount started since (a new sale). False when the last read looks partial
-                (under half as many deals as today), so a broken read cannot fake new sales.
+  last_run      the shop's most recent earlier read that was not partial (a read with under half as many
+                deals as today); the most recent one when all were partial; None on its first day
+  new_on_sale   True when this URL was not among the shop's deals on last_run, nor in a partial read
+                after it, so its discount started since (a new sale). False when there is no full
+                earlier read to compare with, so a broken read cannot fake new sales.
 Only days before `today` count for the price facts.
 """
 import collections
@@ -87,10 +88,11 @@ class History:
         all_rows = self._load(deal["shop_id"]).get(deal["url"], [])
         sizes = self._run_sizes(deal["shop_id"])
         earlier = [d for d in sizes if d < today]
-        last_run = max(earlier) if earlier else None
-        trusted = last_run is not None and (not sizes.get(today) or sizes[last_run] >= PARTIAL_SHARE * sizes[today])
+        # A broken read cannot tell what left the sale: compare with the last read that was not partial.
+        full = [d for d in earlier if not sizes.get(today) or sizes[d] >= PARTIAL_SHARE * sizes[today]]
+        last_run = max(full or earlier, default=None)
         run = {"last_run": last_run,
-               "new_on_sale": bool(trusted and all(r[0] != last_run for r in all_rows))}
+               "new_on_sale": bool(full and not any(last_run <= r[0] < today for r in all_rows))}
         rows = [r for r in all_rows if r[0] < today and r[1] is not None]
         if not rows:
             return {"days_seen": 0, "lowest_before": None, "usual_price": None, **run}

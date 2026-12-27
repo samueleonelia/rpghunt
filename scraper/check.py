@@ -757,6 +757,9 @@ def main(argv=None):
     memory_path = REPORTS / f"check-memory{suffix}.json"
     memory = json.loads(memory_path.read_text()) if memory_path.exists() else {}
     results, stats = check_deals(deals, args.date, jev, history, leads=load_trusted_leads(args.date), memory=memory)
+    if jev.usage["errors"] and not jev.usage["requests"]:     # wrong key or service down: not a real check
+        print(f"Jev answered none of {jev.usage['errors']} questions (key or service problem); nothing saved")
+        return 3
     if not args.limit:                      # a partial check must not make the full run forget deals
         memory = prune(memory, args.date)
     memory_path.write_text(json.dumps(memory, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
