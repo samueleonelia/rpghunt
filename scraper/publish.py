@@ -44,7 +44,9 @@ IMAGE_BUDGET_SECONDS = 900      # stop opening pages after this long; the rest g
 LAST_STATS = {}                 # numbers of the last main() run (scraper.daily reads them for its report)
 SITE_KEYS = ("type", "title", "game", "shop", "url", "price_now", "price_was", "currency", "discount_pct",
              "format", "ends", "summary", "confidence", "notes", "verified", "price_seen", "image", "rating",
-             "game_id", "id", "reviews")
+             "game_id", "id", "reviews", "saved_usd")
+# US dollars for one unit, only to compare savings (European Central Bank, 24 Dec 2026).
+USD_RATES = {"USD": 1, "EUR": 1.0695, "GBP": 1.2775, "CAD": 0.6962, "AUD": 0.6517}
 WORKERS = 8
 
 
@@ -213,6 +215,17 @@ def shop_summary(d):
     return cut + "…"
 
 
+def saved_usd(d):
+    """Money saved in US dollars: it ranks the top deals. None keeps a deal out of the ranking: unknown price
+    or currency, sold out, or a trade price for shops ("Wholesale")."""
+    now, was, rate = d.get("price_now"), d.get("price_was"), USD_RATES.get(d.get("currency"))
+    if now is None or not was or was <= now or not rate:
+        return None
+    if (d.get("hints") or {}).get("available") is False or re.search(r"\bwholesale\b", d["title"], re.I):
+        return None
+    return round((was - now) * rate, 2)
+
+
 def site_deal(d, games, catalog, reviews, meta):
     """One checked scraper deal -> one entry in the site's deals file (exactly SITE_KEYS)."""
     chk = d.get("check") or {}
@@ -239,6 +252,7 @@ def site_deal(d, games, catalog, reviews, meta):
         "id": slugify(f"{shop} {title}")[:80],
     }
     out["reviews"] = reviews.get(out["id"], [])
+    out["saved_usd"] = saved_usd(d)
     return {k: out[k] for k in SITE_KEYS}
 
 

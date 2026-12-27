@@ -127,7 +127,7 @@ function rowDeals(key) {
   return deals.filter((d) => d.type === key).sort(byDiscount);
 }
 
-function priceRow(d) {
+function priceRow(d, badge = d.discount_pct ? `-${d.discount_pct}%` : null) {
   const now = money(d.price_now, d.currency);
   const was = now && d.price_was && d.price_was !== d.price_now ? money(d.price_was, d.currency) : null;
   // Some sales are "40% off everything" with no single price: show the discount in the price slot.
@@ -135,16 +135,16 @@ function priceRow(d) {
   return el("div", { class: "deal-price" },
     el("span", { class: "now" }, lead),
     was ? el("span", { class: "was" }, was) : null,
-    now && d.discount_pct ? el("span", { class: "off" }, `-${d.discount_pct}%`) : null);
+    now && badge ? el("span", { class: "off" }, badge) : null);
 }
 
-// Ranked list of the 9 biggest discounts, like a top-sellers board.
+// Ranked list of the 9 deals that save the most money (saved_usd: the saving in US dollars), like a top-sellers board.
 function topNine() {
-  const top = deals.filter((d) => d.discount_pct).sort(byDiscount).slice(0, 9);
+  const top = deals.filter((d) => d.saved_usd).sort((a, b) => b.saved_usd - a.saved_usd).slice(0, 9);
   return el("section", { class: "wrap top9" },
     el("div", { class: "section-head centered" },
       el("h2", {}, "Top 9 catches of the day"),
-      el("p", {}, "The biggest discounts today.")),
+      el("p", {}, "The deals that save you the most money today.")),
     el("ol", { class: "top9-list" }, ...top.map((d, i) => {
       const thumb = el("div", { class: "top9-thumb" });
       const img = el("img", { src: d.image, alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
@@ -161,7 +161,7 @@ function topNine() {
           el("h3", {}, el("a", { href: d.url, target: "_blank", rel: "noopener" }, d.title)),
           d.summary ? el("p", { class: "desc" }, d.summary) : null,
           ratingLine(d),
-          priceRow(d),
+          priceRow(d, `Save ${money(Math.round((d.price_was - d.price_now) * 100) / 100, d.currency)}`),
           el("p", { class: "deal-source" }, siteName(d.url))));
     })));
 }

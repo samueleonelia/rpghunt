@@ -68,6 +68,7 @@ def parse_product(shop, product, origin=None):
         "tags": product.get("tags") or [],
         "vendor": product.get("vendor") or None,
         "variant": None if vtitle in (None, "Default Title") else vtitle,
+        "available": variant.get("available"),   # False = sold out
         "description": _plain_text(product.get("body_html"))[:300] or None,
         "image": _https(((product.get("images") or [{}])[0] or {}).get("src")),
     }

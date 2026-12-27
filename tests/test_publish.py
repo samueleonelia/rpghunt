@@ -154,6 +154,21 @@ class RefusedPages(unittest.TestCase):
         self.assertEqual(json.loads(cache.read_text())["seller0.itch.io/game"]["date"], "2025-01-01")
 
 
+class MoneySaved(unittest.TestCase):
+    def test_a_small_discount_on_a_big_price_beats_a_free_cheap_one(self):
+        free = publish.saved_usd(checked(price_now=0.0, price_was=3.0, currency="EUR"))
+        big = publish.saved_usd(checked(price_now=270.0, price_was=300.0, currency="EUR"))
+        self.assertGreater(big, free)
+
+    def test_currencies_are_compared_in_dollars(self):
+        self.assertEqual(publish.saved_usd(checked(price_now=10.0, price_was=20.0, currency="GBP")), 12.78)
+
+    def test_offers_a_visitor_cannot_use_are_not_ranked(self):
+        for kw in ({"hints": {"available": False}}, {"title": "Core Book (Wholesale)"}, {"currency": "XYZ"},
+                   {"currency": None}, {"price_was": None}):
+            self.assertIsNone(publish.saved_usd(checked(**{"price_now": 1.0, "price_was": 9.0, "currency": "USD", **kw})), kw)
+
+
 class NoPicture(unittest.TestCase):
     def test_deals_without_a_picture_are_not_published(self):
         tmp = pathlib.Path(tempfile.mkdtemp())

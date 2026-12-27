@@ -545,3 +545,4 @@
 - Later on 27 Dec: put online, the email form removed, and deals without a picture hidden (996, all itch.io): 6,183 deals live.
 - The site is now called TTRPG Hunt (page titles, logo, bot page, daily report). Repo, web address and bot name unchanged.
 - The page wording now uses the hunt theme ("Hunt down today's best tabletop RPG deals", "Welcome, hunters").
+- The top 9 is ranked by money saved. The shop reader now also notes when a Shopify product is sold out; sold-out and wholesale offers are kept out of the top 9 (they are still in the lists).
