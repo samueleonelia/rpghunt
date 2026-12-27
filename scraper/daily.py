@@ -129,7 +129,8 @@ def stage_publish(ctx):
     res = _rc(publish.main(["--date", ctx.date] + (["--fake"] if ctx.fake else [])), "publish")
     st = publish.LAST_STATS
     if st:
-        res["note"] = (f"{st['published']} deals; pages opened {st['fetched']}, from cache {st['cached']}"
+        res["no_picture"] = st["no_picture"]
+        res["note"] = (f"{st['published']} deals; {st['no_picture']} hidden, no picture; pages opened {st['fetched']}, from cache {st['cached']}"
                        + (f", {st['skipped_for_time']} left for the next run" if st["skipped_for_time"] else ""))
     return res
 
@@ -354,7 +355,7 @@ def build_report(ctx, results, folder=REPORTS):
              f"{ec.get('reused_from_memory', 0)} answered from memory (same link and price, no cost), "
              f"{ec.get('published_by_agent', 0)} deals it published.")
     L.append(f"6. **Site file:** {len(deals)} deals "
-             f"({sum(1 for d in deals if d.get('image'))} with a picture, {sum(1 for d in deals if d.get('game_id'))} linked to the game list).")
+             f"({(results.get('publish') or {}).get('no_picture', 0)} more hidden because they have no picture; {sum(1 for d in deals if d.get('game_id'))} linked to the game list).")
 
     L += ["", "## Published by type", ""]
     L.append(", ".join(f"{t}: {n}" for t, n in sorted(by_type.items(), key=lambda kv: -kv[1])) or "Nothing published.")

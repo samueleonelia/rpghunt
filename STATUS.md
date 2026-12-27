@@ -6,15 +6,15 @@ _Updated: 2026-12-27_
 
 **What this is:** A daily list of tabletop RPG deals, collected and verified by AI agents, English products only for now.
 
-**Right now:** Live site shows the 27 Dec read: 7,179 deals. Nightly updates start 28 Dec at 03:13 Rome (cloud machine, itch.io through the Mac job). The old Mac run "RPG Hunt: giro giornaliero" stays off.
+**Right now:** Live site shows the 27 Dec read: 6,183 deals. Nightly updates start 28 Dec at 03:13 Rome (cloud machine, itch.io through the Mac job). The old Mac run "RPG Hunt: giro giornaliero" stays off.
 
 ## Feature areas
 | Area | State | Note |
 |---|---|---|
-| Live site | ✅ working | 7,179 deals from 27 Dec |
+| Live site | ✅ working | 6,183 deals from 27 Dec |
 | Finding new sellers | ✅ working | 15 news feeds + Wikipedia RPG publishers/designers; 71 shops |
 | Shop readers | ✅ working | 27 Dec: 70 of 70 shops, Shopify read one at a time from the cloud machine |
-| itch.io (indie authors) | ✅ working | refuses the cloud machine; read each night by the Mac job (`scripts/mac-round2.sh`). About 1,000 deals have no picture |
+| itch.io (indie authors) | ✅ working | refuses the cloud machine; read each night by the Mac job (`scripts/mac-round2.sh`). About 1,000 deals have no picture, so they are not shown |
 | English-only rule | ✅ working | non-English titles dropped; non-English shops not added |
 | New-sale rule, Claude check, memory | ✅ working | only new or changed deals are checked, by Sonnet agents (`agents/judge-brief.md`) |
 | Browsing agent | ⏸ no new jobs | unclear deals stay off the site; answers it already gave are reused |

@@ -154,6 +154,22 @@ class RefusedPages(unittest.TestCase):
         self.assertEqual(json.loads(cache.read_text())["seller0.itch.io/game"]["date"], "2025-01-01")
 
 
+class NoPicture(unittest.TestCase):
+    def test_deals_without_a_picture_are_not_published(self):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        a = checked(url="https://a.example/p/1", title="With a picture")
+        b = checked(url="https://a.example/p/2", title="Without a picture")
+        (tmp / f"{DATE}-checked.json").write_text(json.dumps([a, b]))
+        metas = {a["url"]: {"image": "https://cdn/1.jpg", "rating": None}, b["url"]: {"image": None, "rating": None}}
+        stats = {"cached": 0, "fetched": 2, "failed": 0, "skipped_for_time": 0}
+        with mock.patch.object(publish, "RAW", tmp), mock.patch.object(publish, "DEALS", tmp), \
+             mock.patch.object(publish, "metas_for", return_value=(metas, stats)):
+            self.assertEqual(publish.main(["--date", DATE]), 0)
+        site = json.loads((tmp / f"site-preview-{DATE}.json").read_text())
+        self.assertEqual([d["title"] for d in site["deals"]], ["With a picture"])
+        self.assertEqual(publish.LAST_STATS["no_picture"], 1)
+
+
 class Guard(unittest.TestCase):
     def run_main(self, deals, argv):
         tmp = pathlib.Path(tempfile.mkdtemp())

@@ -7,6 +7,7 @@ straight to the shop and to the game's page in a catalog of RPGs behind it.
 Product truth lives in `PRODUCT.md` (written by Impeccable init).
 
 ## Decisions
+- 2026-12-27: **Deals without a picture are not shown on the site** (user). `scraper/publish.py` leaves them out and counts them in the daily report; they come back once a picture is found.
 - 2026-12-27: **The site is updated every night after the shops are read** (03:13 Rome, cloud machine; itch.io through the Mac job), with `scripts/cloud-day.sh`. This replaces the 2 Dec rule below; the old Mac run stays off (user).
 - 2026-12-27: **Claude Sonnet checks the deals, not Jev** (`scraper/judge.py`, `agents/judge-brief.md`) (user).
 - 2026-12-27: no email signup form for now (user).

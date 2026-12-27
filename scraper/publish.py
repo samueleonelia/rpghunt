@@ -11,6 +11,8 @@ Output  --out, default data/deals/site-preview-<date>.json   same shape as docs/
 Writing to docs/data/deals.json only happens with an explicit `--out docs/data/deals.json`. Anything built
 with the fake Jev or the fake agent (--fake, or deals marked fake_jev / fake_agent) can only be written to a
 file whose name ends in -FAKE.json.
+A deal without a picture is left out of the site file; it comes back by itself on the first run that finds one.
+(--no-images skips the pictures and this rule.)
 Image and rating come from each deal's own page (one polite request through scraper.common.fetch(); answers
 are cached in data/deals/page-meta-cache.json for 14 days). The helper functions of scripts/build_deals.py
 are imported, not copied.
@@ -254,6 +256,11 @@ def build(date, checked, games, reviews, metas):
     return {"date": date, "deals": out}
 
 
+def split_by_picture(deals):
+    """-> (shown, hidden): a deal without a picture is not shown on the site."""
+    return [d for d in deals if d.get("image")], [d for d in deals if not d.get("image")]
+
+
 # ---------------------------------------------------------------- guard rails
 
 def is_fake_input(deals):
@@ -302,6 +309,9 @@ def main(argv=None):
         need = [d["url"] for d in deals if not (d.get("hints") or {}).get("image")]
         metas, stats = metas_for(need, args.date, budget=args.image_budget)
     doc = build(args.date, deals, games, reviews, metas)
+    hidden = []
+    if not args.no_images:
+        doc["deals"], hidden = split_by_picture(doc["deals"])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1))
 
@@ -312,12 +322,12 @@ def main(argv=None):
     print(f"{len(checked)} checked deals, {len(deals)} after duplicates, {len(n)} published to "
           f"{out_path.relative_to(ROOT) if out_path.is_relative_to(ROOT) else out_path}")
     print("by type:", by_type, "| linked to catalog:", sum(1 for d in n if d["game_id"]),
-          "| with image:", sum(1 for d in n if d["image"]), "| with rating:", sum(1 for d in n if d["rating"]),
+          "| hidden, no picture:", len(hidden), "| with rating:", sum(1 for d in n if d["rating"]),
           "| with reviews:", sum(1 for d in n if d["reviews"]))
     print(f"pages: {stats['fetched']} opened ({stats['failed']} failed), {stats['cached']} from cache"
           + (f", {stats['skipped_for_time']} left for the next run (time budget)" if stats["skipped_for_time"] else ""))
     LAST_STATS.clear()
-    LAST_STATS.update(stats, published=len(n))
+    LAST_STATS.update(stats, published=len(n), no_picture=len(hidden))
     return 0
 
 

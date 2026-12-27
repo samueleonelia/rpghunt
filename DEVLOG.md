@@ -542,3 +542,4 @@
 **Open**
 - About 1,000 itch.io deals have no picture: itch.io refuses the cloud machine. The reader now keeps the picture itself, once the Mac's copy of the code is updated.
 - The search for new shops takes over 20 minutes (Wikipedia slows us down) and has not run to its end from the cloud yet.
+- Later on 27 Dec: put online, the email form removed, and deals without a picture hidden (996, all itch.io): 6,183 deals live.

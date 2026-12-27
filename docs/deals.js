@@ -92,15 +92,11 @@ function ratingLine(d) {
 
 function cover(d) {
   const box = el("div", { class: "deal-cover" });
-  const fallback = () => box.replaceChildren(el("div", { class: "fallback" }, d.game || d.title), kind);
   const kind = el("span", { class: "deal-kind" }, TYPE_LABEL[d.type] || d.type);
-  if (d.image) {
-    const img = el("img", { src: d.image, alt: `Cover of ${d.title}`, loading: "lazy", referrerpolicy: "no-referrer" });
-    img.addEventListener("error", fallback);
-    box.append(img, kind);
-  } else {
-    fallback();
-  }
+  const img = el("img", { src: d.image, alt: `Cover of ${d.title}`, loading: "lazy", referrerpolicy: "no-referrer" });
+  // A deal without a picture is not shown: the site file leaves those out, and a picture that no longer loads takes its card away.
+  img.addEventListener("error", () => box.closest(".deal")?.remove());
+  box.append(img, kind);
   return box;
 }
 
@@ -151,7 +147,13 @@ function topNine() {
       el("p", {}, "The biggest discounts today.")),
     el("ol", { class: "top9-list" }, ...top.map((d, i) => {
       const thumb = el("div", { class: "top9-thumb" });
-      if (d.image) thumb.append(el("img", { src: d.image, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }));
+      const img = el("img", { src: d.image, alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+      img.addEventListener("error", () => {
+        const list = thumb.closest(".top9-list");
+        thumb.closest("li").remove();
+        list.querySelectorAll(".rank").forEach((r, n) => (r.textContent = String(n + 1)));
+      });
+      thumb.append(img);
       return el("li", {},
         el("span", { class: "rank", "aria-hidden": "true" }, String(i + 1)),
         thumb,
