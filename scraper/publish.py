@@ -215,13 +215,18 @@ def shop_summary(d):
     return cut + "…"
 
 
+def not_for_sale(d):
+    """-> why a visitor cannot buy this offer ("sold out", "wholesale"), or None. Only Shopify shops tell us
+    when something is sold out."""
+    if (d.get("hints") or {}).get("available") is False:
+        return "sold out"
+    return "wholesale" if re.search(r"\bwholesale\b", d["title"], re.I) else None
+
+
 def saved_usd(d):
-    """Money saved in US dollars: it ranks the top deals. None keeps a deal out of the ranking: unknown price
-    or currency, sold out, or a trade price for shops ("Wholesale")."""
+    """Money saved in US dollars: it ranks the top deals. None (not ranked) when the price or currency is unknown."""
     now, was, rate = d.get("price_now"), d.get("price_was"), USD_RATES.get(d.get("currency"))
     if now is None or not was or was <= now or not rate:
-        return None
-    if (d.get("hints") or {}).get("available") is False or re.search(r"\bwholesale\b", d["title"], re.I):
         return None
     return round((was - now) * rate, 2)
 
@@ -313,7 +318,8 @@ def main(argv=None):
 
     games = json.loads(old.GAMES.read_text())
     reviews = json.loads(old.REVIEWS.read_text()) if old.REVIEWS.exists() else {}
-    deals = dedupe(checked)
+    deals = dedupe([d for d in checked if not not_for_sale(d)])
+    refused = collections.Counter(filter(None, map(not_for_sale, checked)))
     deals.sort(key=lambda d: (d["type"] != "free", -(d.get("discount_pct") or 0)))     # best deals get their picture first
     stats = {"cached": 0, "fetched": 0, "failed": 0, "skipped_for_time": 0}
     metas = {}
@@ -336,12 +342,14 @@ def main(argv=None):
     print(f"{len(checked)} checked deals, {len(deals)} after duplicates, {len(n)} published to "
           f"{out_path.relative_to(ROOT) if out_path.is_relative_to(ROOT) else out_path}")
     print("by type:", by_type, "| linked to catalog:", sum(1 for d in n if d["game_id"]),
-          "| hidden, no picture:", len(hidden), "| with rating:", sum(1 for d in n if d["rating"]),
+          "| hidden, no picture:", len(hidden),
+          "| left out, sold out:", refused["sold out"], "wholesale:", refused["wholesale"], "| with rating:", sum(1 for d in n if d["rating"]),
           "| with reviews:", sum(1 for d in n if d["reviews"]))
     print(f"pages: {stats['fetched']} opened ({stats['failed']} failed), {stats['cached']} from cache"
           + (f", {stats['skipped_for_time']} left for the next run (time budget)" if stats["skipped_for_time"] else ""))
     LAST_STATS.clear()
-    LAST_STATS.update(stats, published=len(n), no_picture=len(hidden))
+    LAST_STATS.update(stats, published=len(n), no_picture=len(hidden),
+                      sold_out=refused["sold out"], wholesale=refused["wholesale"])
     return 0
 
 

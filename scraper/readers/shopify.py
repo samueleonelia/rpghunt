@@ -40,12 +40,14 @@ def feed_urls(shop):
 
 
 def best_discount_variant(product):
-    """The on-sale variant with the lowest current price, as (variant, price, was); None if none."""
-    best = None
+    """The on-sale variant with the lowest current price, as (variant, price, was); None if none.
+    One that can be bought comes before a sold-out one."""
+    best = best_key = None
     for v in product.get("variants") or []:
         now, was = money(v.get("price")), money(v.get("compare_at_price"))
-        if is_discount(now, was) and (best is None or now < best[1]):
-            best = (v, now, was)
+        key = (v.get("available") is False, now)
+        if is_discount(now, was) and (best is None or key < best_key):
+            best, best_key = (v, now, was), key
     return best
 
 

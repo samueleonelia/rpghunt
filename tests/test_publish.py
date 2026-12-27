@@ -6,6 +6,7 @@ from unittest import mock
 
 from scraper import publish
 from scraper.common import FetchError
+from scraper.readers import shopify
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REAL = json.loads((ROOT / "docs" / "data" / "deals.json").read_text())      # read only
@@ -163,10 +164,29 @@ class MoneySaved(unittest.TestCase):
     def test_currencies_are_compared_in_dollars(self):
         self.assertEqual(publish.saved_usd(checked(price_now=10.0, price_was=20.0, currency="GBP")), 12.78)
 
-    def test_offers_a_visitor_cannot_use_are_not_ranked(self):
-        for kw in ({"hints": {"available": False}}, {"title": "Core Book (Wholesale)"}, {"currency": "XYZ"},
-                   {"currency": None}, {"price_was": None}):
+    def test_unknown_price_or_currency_is_not_ranked(self):
+        for kw in ({"currency": "XYZ"}, {"currency": None}, {"price_was": None}):
             self.assertIsNone(publish.saved_usd(checked(**{"price_now": 1.0, "price_was": 9.0, "currency": "USD", **kw})), kw)
+
+
+class NotForSale(unittest.TestCase):
+    def test_sold_out_and_wholesale_offers_are_left_out(self):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        deals = [checked(url="https://a.example/1", title="Sold out", hints={"available": False}),
+                 checked(url="https://a.example/2", title="Core Book (Wholesale)"),
+                 checked(url="https://a.example/3", title="In stock", hints={"available": True}),
+                 checked(url="https://a.example/4", title="Stock unknown", hints={})]
+        (tmp / f"{DATE}-checked.json").write_text(json.dumps(deals))
+        with mock.patch.object(publish, "RAW", tmp), mock.patch.object(publish, "DEALS", tmp):
+            self.assertEqual(publish.main(["--date", DATE, "--no-images"]), 0)
+        site = json.loads((tmp / f"site-preview-{DATE}.json").read_text())
+        self.assertEqual({d["title"] for d in site["deals"]}, {"In stock", "Stock unknown"})
+        self.assertEqual((publish.LAST_STATS["sold_out"], publish.LAST_STATS["wholesale"]), (1, 1))
+
+    def test_the_reader_prefers_a_variant_that_can_be_bought(self):
+        product = {"variants": [{"price": "5", "compare_at_price": "10", "available": False},
+                                {"price": "8", "compare_at_price": "16", "available": True}]}
+        self.assertEqual(shopify.best_discount_variant(product)[1], 8.0)
 
 
 class NoPicture(unittest.TestCase):
