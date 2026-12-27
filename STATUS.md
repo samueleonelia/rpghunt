@@ -1,17 +1,17 @@
 # STATUS: RPG Hunt (rpgArchive)
 
-_Updated: 2026-12-24_
+_Updated: 2026-12-27_
 
 <!-- Rewrite this file in place. Never append. History belongs in DEVLOG.md. Keep under 60 lines. -->
 
 **What this is:** A daily list of tabletop RPG deals, collected and verified by AI agents, English products only for now.
 
-**Right now:** Daily run PAUSED by the user (Claude Code scheduled task "RPG Hunt: giro giornaliero" is off; the Mac job has no timer of its own any more). Live site shows the 30 Nov run: 5,920 deals, getting older every day. The 2 Dec run was not published: half the shops were missing.
+**Right now:** Live site shows the 27 Dec read: 7,179 deals. Nightly updates start 28 Dec at 03:13 Rome (cloud machine, itch.io through the Mac job). The old Mac run "RPG Hunt: giro giornaliero" stays off.
 
 ## Feature areas
 | Area | State | Note |
 |---|---|---|
-| Live site | ⚠️ stale | 5,920 deals from 30 Nov; ended sales stay up until the next published run |
+| Live site | ✅ working | 7,179 deals from 27 Dec |
 | Finding new sellers | ✅ working | 15 news feeds + Wikipedia RPG publishers/designers; 71 shops |
 | Shop readers | ✅ working | 27 Dec: 70 of 70 shops, Shopify read one at a time from the cloud machine |
 | itch.io (indie authors) | ✅ working | refuses the cloud machine; read each night by the Mac job (`scripts/mac-round2.sh`). About 1,000 deals have no picture |

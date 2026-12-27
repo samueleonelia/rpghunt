@@ -7,6 +7,9 @@ straight to the shop and to the game's page in a catalog of RPGs behind it.
 Product truth lives in `PRODUCT.md` (written by Impeccable init).
 
 ## Decisions
+- 2026-12-27: **The site is updated every night after the shops are read** (03:13 Rome, cloud machine; itch.io through the Mac job), with `scripts/cloud-day.sh`. This replaces the 2 Dec rule below; the old Mac run stays off (user).
+- 2026-12-27: **Claude Sonnet checks the deals, not Jev** (`scraper/judge.py`, `agents/judge-brief.md`) (user).
+- 2026-12-27: no email signup form for now (user).
 - 2026-12-02: **The daily run starts only from the Claude Code scheduled task** "RPG Hunt: giro giornaliero" (`rpghunt-daily-run`, `launchctl kickstart`). The Mac launchd job has no timer of its own; pausing the task stops the run (user).
 - 2026-10-27: **No set list of shops.** Every day the run looks for new sellers by itself (`scraper/discover.py`):
   English RPG news feeds and English Wikipedia's RPG publisher/designer categories (Wikidata's robots.txt blocks bots), listed in `data/shops/lead-feeds.json`.
