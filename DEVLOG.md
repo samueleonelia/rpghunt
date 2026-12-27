@@ -531,9 +531,14 @@
 
 **Done**
 - Decision (user): the site is updated every day, each time the night read runs.
-- `scripts/cloud-day.sh`: after the night read it restores what is not in git (earlier verdicts, price history, picture cache), checks the new deals, builds the site file and, with `--go-live`, publishes it. The existing guards still apply: branch `main`, no failed step, at least half of the live deal count.
-- On the cloud machine the browsing agent starts no new jobs (22 hours of jobs on 30 Nov). What Jev cannot settle stays off the site and is listed in the daily report; answers it already gave are reused.
-- When Jev answers nothing at all (wrong key, service down) the check now fails, so nothing is published or remembered.
+- The user asked for Claude (Sonnet) to do the check instead of Jev, so no Jev key is needed: `scraper/judge.py` lists the products nobody has judged yet, Sonnet agents answer "is this a tabletop RPG product?" following `agents/judge-brief.md`, code decides the rest as before. Compared with Jev on 400 deals it had judged: 348 of 358 clear cases the same, 4 extra "yes".
+- Pages are not opened a second time; the price our reader took that night counts. In the remembered November verdicts the second look never contradicted the reader.
+- `scripts/cloud-day.sh prepare` / `finish`: restores what is not in git (earlier verdicts, price history, picture cache), looks for new shops, checks, builds the site file and, with `--go-live`, publishes it. The existing guards still apply: branch `main`, no failed step, at least half of the live deal count.
+- The browsing agent starts no new jobs there (22 hours of jobs on 30 Nov). Unclear deals stay off the site and are in the daily report; answers it already gave are reused.
+- "New on sale" now compares with the last read that was not partial. The cut-short read of 2 Dec made 2,300 new deals wait.
+- Free prices outside itch.io and the everyday-discount shops are never published: Stonetop ($120) looked free because of a free preview file.
+- First result, 27 Dec: 7,179 deals (5,920 live). 56 of 56 sampled prices matched the shops.
 
-**Next**
-- Jev key on the cloud machine, first check, preview approved by the user, then daily.
+**Open**
+- About 1,000 itch.io deals have no picture: itch.io refuses the cloud machine. The reader now keeps the picture itself, once the Mac's copy of the code is updated.
+- The search for new shops takes over 20 minutes (Wikipedia slows us down) and has not run to its end from the cloud yet.
