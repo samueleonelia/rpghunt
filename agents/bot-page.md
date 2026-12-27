@@ -7,7 +7,7 @@ Published as `docs/bot.html` on 2026-10-22. Contact route: a GitHub issue on the
 
 ## Who we are
 
-RPGHuntBot belongs to RPG Hunt (https://samueleonelia.github.io/rpghunt/), a free, non-commercial daily list of tabletop RPG deals: sales, bundles, discounted books and free giveaways. Every deal on our site links straight to the shop that sells it. We send shoppers to you; we do not resell anything.
+RPGHuntBot belongs to TTRPG Hunt (https://samueleonelia.github.io/rpghunt/), a free, non-commercial daily list of tabletop RPG deals: sales, bundles, discounted books and free giveaways. Every deal on our site links straight to the shop that sells it. We send shoppers to you; we do not resell anything.
 
 Our bot's name in your logs is:
 

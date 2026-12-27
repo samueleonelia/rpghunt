@@ -1,6 +1,6 @@
 # Reviews brief: find independent reviews for deals
 
-RPG Hunt shows, next to each deal, what other people think of the product.
+TTRPG Hunt shows, next to each deal, what other people think of the product.
 You find **independent reviews** and summarize each verdict in one line, in
 your own words. We link to the review; we never copy its text.
 

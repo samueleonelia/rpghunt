@@ -1,4 +1,4 @@
-// RPG Hunt: loads data/deals.json and renders the home page (top deals, rows by
+// TTRPG Hunt: loads data/deals.json and renders the home page (top deals, rows by
 // type) or a results grid (search, "View all", nav).
 
 const TYPE_LABEL = { bundle: "Bundle", free: "Free", sale: "Digital sale", physical: "Print deal" };

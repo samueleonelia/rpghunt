@@ -13,6 +13,6 @@ if git log --since=midnight --format=%s | grep -q "^Daily run $(date +%F):"; the
   echo "=== $(date '+%Y-%m-%d %H:%M') already ran today, skipped ==="
   exit 0
 fi
-echo "=== $(date '+%Y-%m-%d %H:%M') RPG Hunt daily run ==="
+echo "=== $(date '+%Y-%m-%d %H:%M') TTRPG Hunt daily run ==="
 .venv/bin/python -m scraper.daily --go-live --notify 2>&1 | grep -v " INFO: Fetched"
 echo "=== exit ${pipestatus[1]} ==="

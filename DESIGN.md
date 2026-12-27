@@ -1,5 +1,5 @@
 ---
-name: RPG Hunt
+name: TTRPG Hunt
 description: Today's tabletop RPG deals, checked every day.
 colors:
   hunt-ochre: "#e6af3e"
@@ -130,13 +130,13 @@ components:
     padding: "14px 16px"
 ---
 
-# Design System: RPG Hunt
+# Design System: TTRPG Hunt
 
 ## Overview
 
 **Creative North Star: "The Evening Deal Board"**
 
-RPG Hunt is a deal board read after dark: warm near-black surfaces, parchment-colored text, and one ochre accent that marks only what earns a click (the discount, the buy button, the selected filter, the stars). It is browsed in the evening, between sessions, often on a phone, so the page is always dark and dense enough to scan in seconds.
+TTRPG Hunt is a deal board read after dark: warm near-black surfaces, parchment-colored text, and one ochre accent that marks only what earns a click (the discount, the buy button, the selected filter, the stars). It is browsed in the evening, between sessions, often on a phone, so the page is always dark and dense enough to scan in seconds.
 
 The structure is a marketplace front page in the AppSumo mould: a thin ochre announcement bar, a sticky header with a pill search, a centered headline, a short trust row, a ranked Top 9 list, then rows of four deal cards each with a View all button. Every deal card has the same layout and always shows a cover image, so the eye learns one card and reads the rest.
 
@@ -188,7 +188,7 @@ A warm, low-chroma umber dark palette with a single ochre accent and two small s
 - **Headline** (800, 1.6rem, width 90%): section titles ("Top 9 deals", row titles, results).
 - **Price** (800, 1.6rem, 1, width 85%): the current price on a deal card; 1.15rem in the Top 9 list.
 - **Rank** (800, 5.2rem, 1, width 75%): Top 9 position numerals behind the thumbnail.
-- **Brand** (800, 1.6rem, width 112%): the "RPG Hunt" wordmark, "Hunt" in ochre.
+- **Brand** (800, 1.6rem, width 112%): the "TTRPG Hunt" wordmark, "Hunt" in ochre.
 - **Title** (700, 1.15rem, 1.25): card titles, balanced wrap; 1.02rem in the Top 9 list.
 - **Body** (400, 1rem, 1.5): running text; hero subline at 1.05rem, max 56ch. Card summaries at 0.93rem, clamped to 3 lines (2 in Top 9).
 - **Label** (400, 0.78 to 0.9rem): buttons (0.82rem), meta, rating line (0.85rem), shop domain (0.78rem), nav (0.92rem).

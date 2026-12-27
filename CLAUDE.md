@@ -1,4 +1,4 @@
-# RPG Hunt (folder: rpgArchive)
+# TTRPG Hunt (folder: rpgArchive)
 
 ## What this is
 A daily list of tabletop RPG deals (sales, bundles, discounted books, free
@@ -17,7 +17,8 @@ Product truth lives in `PRODUCT.md` (written by Impeccable init).
   A new site is added when it is a web store selling English tabletop RPGs. Add sources there, not shops by hand.
 - 2026-10-27: **English products only, for now** (user). Non-English titles are dropped by a plain rule (`check.not_english`).
 - 2026-10-16: pivot from pure archive to deals site, archive kept as the catalog behind the deals. English first, Italian later.
-- 2026-10-16: name is **RPG Hunt**, domain rpghunt.com (free when checked, not bought yet). "rpgpromo" rejected: rpgpromo.com is an active indie RPG promo site.
+- 2026-12-27: **the name is TTRPG Hunt** (user), replacing RPG Hunt. Repo, web address and the bot name `RPGHuntBot` stay as they are.
+- 2026-10-16: (old name) RPG Hunt, domain rpghunt.com (free when checked, not bought yet). "rpgpromo" rejected: rpgpromo.com is an active indie RPG promo site.
 - 2026-10-15: catalog scope is every RPG worldwide; agents fill it and auto-update on a schedule.
 - Links: plain links now, Amazon affiliate later (needs an Amazon Associates account).
 - First version: plain HTML/CSS/JS site reading a JSON file, hosted on GitHub Pages.

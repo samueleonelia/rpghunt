@@ -195,7 +195,7 @@ class Report(unittest.TestCase):
 
     def test_empty_day_does_not_crash(self):
         text = daily.build_report(ctx(), {}, pathlib.Path(tempfile.mkdtemp()))
-        self.assertIn("RPG Hunt daily report", text)
+        self.assertIn("TTRPG Hunt daily report", text)
 
 
 if __name__ == "__main__":

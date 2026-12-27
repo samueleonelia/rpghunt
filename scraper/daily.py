@@ -290,7 +290,7 @@ def build_report(ctx, results, folder=REPORTS):
     stopped = [r for r in scrape.get("shops", []) if r.get("stopped_early")]
     L = []
 
-    L.append(f"# RPG Hunt daily report, {date}")
+    L.append(f"# TTRPG Hunt daily report, {date}")
     al = alerts(ctx, results, folder)
     if al:
         L += ["", "## Alerts", ""] + [f"- **{a}**" for a in al]
@@ -506,7 +506,7 @@ def main(argv=None):
             al.append(f"Not published: {pushed[1]}")
         live = len(_read(LIVE).get("deals", [])) if pushed and pushed[0] else None
         summary = f"{live} deals live" if live is not None else "run finished, site not updated"
-        notify("RPG Hunt: needs you" if al else "RPG Hunt", " ".join(al) if al else f"Daily run done: {summary}.")
+        notify("TTRPG Hunt: needs you" if al else "TTRPG Hunt", " ".join(al) if al else f"Daily run done: {summary}.")
     return 0 if all(r["status"] != "error" for r in results.values()) else 1
 
 

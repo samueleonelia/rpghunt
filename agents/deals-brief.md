@@ -1,6 +1,6 @@
 # Deals brief: find today's tabletop RPG deals
 
-You find tabletop RPG deals that are **active today** for RPG Hunt, a daily
+You find tabletop RPG deals that are **active today** for TTRPG Hunt, a daily
 deals site for players and game masters. Only tabletop RPGs (rulebooks,
 adventures, supplements, bundles, RPG VTT modules). No video games, no board
 games, no dice or accessories.

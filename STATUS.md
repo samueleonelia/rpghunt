@@ -1,4 +1,4 @@
-# STATUS: RPG Hunt (rpgArchive)
+# STATUS: TTRPG Hunt (rpgArchive)
 
 _Updated: 2026-12-27_
 
@@ -23,7 +23,7 @@ _Updated: 2026-12-27_
 | Sites that block us | ✅ working | `data/shops/blocked-sites.json`, never bypassed |
 | Deal alerts form | ⏸ removed for now | bring it back by reverting the commit "Remove the email signup form"; the Kit form still needs one real test signup |
 | Amazon deals | ❌ broken | needs Amazon API (Associates account) |
-| Custom domain | 🚧 building | rpghunt.com not bought |
+| Custom domain | 🚧 building | none bought; the site is called TTRPG Hunt since 27 Dec, so rpghunt.com no longer matches |
 
 ## Next up
 1. Watch the first nightly updates; on 31 Dec decide whether to keep the Mac job
@@ -38,4 +38,4 @@ _Updated: 2026-12-27_
 
 ## Blocked on you
 - Turn the daily run back on (resume the scheduled task) when you want it
-- Buy rpghunt.com; Amazon Associates and DriveThruRPG affiliate accounts
+- Choose and buy a domain for TTRPG Hunt; Amazon Associates and DriveThruRPG affiliate accounts
