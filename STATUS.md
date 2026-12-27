@@ -13,20 +13,20 @@ _Updated: 2026-12-24_
 |---|---|---|
 | Live site | ⚠️ stale | 5,920 deals from 30 Nov; ended sales stay up until the next published run |
 | Finding new sellers | ✅ working | 15 news feeds + Wikipedia RPG publishers/designers; 71 shops |
-| Shop readers | ⚠️ in test | Shopify shops now read one at a time; from a cloud machine all 41 answered on 24 Dec, from the Mac 9 of 10 refused. One week of daily test reads next |
-| itch.io (indie authors) | ⚠️ partial | worked from the Mac until 30 Nov; from a cloud machine it answers with a human check (24 Dec) |
+| Shop readers | ✅ working | 27 Dec: 70 of 70 shops, Shopify read one at a time from the cloud machine |
+| itch.io (indie authors) | ✅ working | refuses the cloud machine; read each night by the Mac job (`scripts/mac-round2.sh`). About 1,000 deals have no picture |
 | English-only rule | ✅ working | non-English titles dropped; non-English shops not added |
-| New-sale rule, Jev check, memory | ✅ working | only new or changed deals are checked |
-| Browsing agent | ⚠️ slow | 30 Nov run: 1,383 jobs, 22 hours in all |
+| New-sale rule, Claude check, memory | ✅ working | only new or changed deals are checked, by Sonnet agents (`agents/judge-brief.md`) |
+| Browsing agent | ⏸ no new jobs | unclear deals stay off the site; answers it already gave are reused |
 | Go-live guard | ✅ working | refuses a site file far smaller than the live one (2 Dec: 1,548 vs 5,920) |
-| Daily schedule | ⏸ paused | only the Claude Code scheduled task starts the Mac job (`launchctl kickstart`) |
+| Daily schedule | 🚧 starts 28 Dec | nightly at 03:13 Rome from the cloud machine (`scripts/cloud-day.sh`), itch.io from the Mac |
 | Sites that block us | ✅ working | `data/shops/blocked-sites.json`, never bypassed |
-| Deal alerts form | 🚧 building | Kit form; needs one real test signup |
+| Deal alerts form | ⏸ removed for now | bring it back by reverting the commit "Remove the email signup form"; the Kit form still needs one real test signup |
 | Amazon deals | ❌ broken | needs Amazon API (Associates account) |
 | Custom domain | 🚧 building | rpghunt.com not bought |
 
 ## Next up
-1. One week of daily test reads with the slow Shopify reader, nothing published; then decide about the daily run
+1. Watch the first nightly updates; on 31 Dec decide whether to keep the Mac job
 2. Daily report: say "Everything ran" only when it did, and split real spending (Jev) from estimated subscription use (agent)
 3. Make the run wait for the internet at start (29 Oct: no network, no retry)
 

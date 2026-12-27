@@ -274,33 +274,6 @@ async function init() {
   renderHome();
   $("#back").addEventListener("click", showHome);
   $("#more").addEventListener("click", showMore);
-  // Deal alerts: Kit form 10082554 (public form id, no key). If the background request fails,
-  // the form posts normally and Kit shows its own confirmation page.
-  $("#signup")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const email = $("#signup-email");
-    const note = $("#signup-note");
-    const button = form.querySelector("button");
-    if (!email.checkValidity()) {
-      note.textContent = "Please enter a valid email address.";
-      email.focus();
-      return;
-    }
-    button.disabled = true;
-    note.textContent = "Signing you up…";
-    try {
-      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok || (body.status && body.status !== "success")) throw new Error(body.status || res.status);
-      form.reset();
-      note.textContent = "Almost done: check your inbox and confirm your email to get deal alerts.";
-    } catch {
-      form.submit();
-    } finally {
-      button.disabled = false;
-    }
-  });
   $("#q").addEventListener("input", (e) => (e.target.value.trim() ? showResults(null, e.target.value.trim()) : showHome()));
 }
 

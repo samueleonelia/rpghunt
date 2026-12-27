@@ -170,18 +170,12 @@ input, select { caret-color: var(--accent); }
 .top9-body .desc { min-height: calc(2 * 1.5em); }
 .top9-body .rating { min-height: 1.5em; }
 
-/* Hero as a card with the deal-alerts sign-up (AppSumo-style). */
+/* Hero as a card (AppSumo-style). */
 .hero-card { max-width: 600px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 32px 28px; }
 .hero-card h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
-.signup { display: grid; gap: 10px; margin: 22px 0 0; }
-.signup input { border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; padding: 12px 14px; border-radius: 8px; }
-.signup input:focus { outline: none; border-color: var(--accent); }
-.signup input::placeholder { color: var(--muted); opacity: 1; }
-.signup button { padding: 12px; font: inherit; font-weight: 700; border-radius: 8px; cursor: pointer; }
-.hero .signup-note { margin-top: 10px; font-size: .82rem; }
 @media (max-width: 520px) { .hero-card { padding: 28px 18px 22px; } }
 
-/* Hero band: a faded, tilted wall of today's deal covers behind the sign-up card. */
+/* Hero band: a faded, tilted wall of today's deal covers behind the hero card. */
 .hero-wall { position: relative; overflow: hidden; padding: 64px 0 28px; }
 .hero-wall .inner { position: relative; z-index: 2; }
 .hero-wall .wall { position: absolute; inset: -20px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; opacity: .28; transform: rotate(-4deg) scale(1.08); }
