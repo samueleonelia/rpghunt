@@ -1,6 +1,6 @@
 {
  "wikipedia-rpg-designers": {
-  "date": "2026-11-26",
+  "date": "2026-12-28",
   "sites": [
    {
     "label": "Genevieve Cogman",
@@ -137,7 +137,7 @@
   ]
  },
  "wikipedia-rpg-publishers": {
-  "date": "2026-11-26",
+  "date": "2026-12-28",
   "sites": [
    {
     "label": "2 Dés Sans Faces",
@@ -172,6 +172,10 @@
     "site": "http://cakebreadandwalton.co.uk/"
    },
    {
+    "label": "Chaosium",
+    "site": "http://www.chaosium.com/"
+   },
+   {
     "label": "Columbia Games",
     "site": "http://www.columbiagames.com"
    },
@@ -186,6 +190,10 @@
    {
     "label": "Cubicle 7",
     "site": "http://www.cubicle7games.com"
+   },
+   {
+    "label": "Darrington Press",
+    "site": "https://darringtonpress.com/"
    },
    {
     "label": "Decipher, Inc.",
@@ -206,6 +214,10 @@
    {
     "label": "Fantasy Flight Games",
     "site": "http://fantasyflightgames.com"
+   },
+   {
+    "label": "Fantasy Games Unlimited",
+    "site": "http://www.fantasygamesunlimited.net"
    },
    {
     "label": "Fantasy Productions",
@@ -234,6 +246,10 @@
    {
     "label": "Goodman Games",
     "site": "http://www.goodman-games.com/"
+   },
+   {
+    "label": "Green Ronin Publishing",
+    "site": "http://greenronin.com"
    },
    {
     "label": "Grey Ghost Press",
@@ -296,12 +312,24 @@
     "site": "http://www.theonyxpath.com/"
    },
    {
+    "label": "Paizo",
+    "site": "http://paizo.com"
+   },
+   {
     "label": "Palladium Books",
     "site": "http://palladiumbooks.com"
    },
    {
     "label": "Paradigm Concepts",
     "site": "http://www.paradigmconcepts.com/"
+   },
+   {
+    "label": "Pelgrane Press",
+    "site": "http://pelgranepress.com/"
+   },
+   {
+    "label": "Polyhedra Games",
+    "site": "http://www.polyhedragames.com/"
    },
    {
     "label": "Precis Intermedia Gaming",
@@ -342,6 +370,10 @@
    {
     "label": "White Wolf Publishing",
     "site": "http://www.white-wolf.com/"
+   },
+   {
+    "label": "Wildside Press",
+    "site": "http://www.wildsidepress.com"
    },
    {
     "label": "Wizards of the Coast",

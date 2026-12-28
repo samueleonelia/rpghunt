@@ -167,6 +167,14 @@
   "last_seen": "2026-11-20",
   "example_url": "https://big-idea-forge.itch.io/wizards-apprentice-final-exam"
  },
+ "bill-bridges.com": {
+  "first_seen": "2026-12-28",
+  "reasons": {
+   "HTTP 503": "2026-12-28"
+  },
+  "last_seen": "2026-12-28",
+  "example_url": "http://bill-bridges.com/products.json?limit=1"
+ },
  "blackmilkclothing.com": {
   "first_seen": "2026-11-20",
   "reasons": {
@@ -295,6 +303,14 @@
   "last_seen": "2026-11-03",
   "example_url": "https://www.comicsbeat.com/"
  },
+ "couplestherapy.games": {
+  "first_seen": "2026-12-28",
+  "reasons": {
+   "HTTP 403": "2026-12-28"
+  },
+  "last_seen": "2026-12-28",
+  "example_url": "https://couplestherapy.games/wp-json/wc/store/v1/products?per_page=1"
+ },
  "courtlistener.com": {
   "first_seen": "2026-11-26",
   "reasons": {
@@ -391,6 +407,14 @@
   "last_seen": "2026-11-04",
   "example_url": "https://dashborg.link/"
  },
+ "delegaterobbell.com": {
+  "first_seen": "2026-12-28",
+  "reasons": {
+   "HTTP 403": "2026-12-28"
+  },
+  "last_seen": "2026-12-28",
+  "example_url": "http://delegaterobbell.com/"
+ },
  "deviantart.com": {
   "first_seen": "2026-10-31",
   "reasons": {
@@ -458,10 +482,26 @@
  "dmsguild.com": {
   "first_seen": "2026-10-17",
   "reasons": {
-   "HTTP 403": "2026-10-17"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-10-17",
-  "example_url": "https://www.dmsguild.com/"
+  "last_seen": "2026-12-28",
+  "example_url": "https://www.dmsguild.com/en/product/582737/guide-to-the-dalelands?affiliate_id=70406"
+ },
+ "donperrin.com": {
+  "first_seen": "2026-12-28",
+  "reasons": {
+   "HTTP 202": "2026-12-28"
+  },
+  "last_seen": "2026-12-28",
+  "example_url": "http://donperrin.com/products.json?limit=1"
+ },
+ "doylestownbookshop.com": {
+  "first_seen": "2026-12-28",
+  "reasons": {
+   "HTTP 403": "2026-12-28"
+  },
+  "last_seen": "2026-12-28",
+  "example_url": "https://doylestownbookshop.com/search?type=author&amp;q=Wendig%2C%20Chuck"
  },
  "dracoya.com": {
   "first_seen": "2026-11-28",
@@ -506,10 +546,10 @@
  "drivethrurpg.com": {
   "first_seen": "2026-10-17",
   "reasons": {
-   "bot wall (known, never fetched)": "2026-11-30"
+   "bot wall (known, never fetched)": "2026-12-28"
   },
-  "last_seen": "2026-11-30",
-  "example_url": "https://www.drivethrurpg.com/product/600538/tale-5-agrius-oreius-the-bear-born-cannibals-myths-legends"
+  "last_seen": "2026-12-28",
+  "example_url": "https://www.drivethrurpg.com/en/product/600328/old-school-essentials-quick-start"
  },
  "dungeonscrawl.com": {
   "first_seen": "2026-11-21",
@@ -594,9 +634,9 @@
  "entertainmentearth.com": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "HTTP 403": "2026-11-26"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://www.entertainmentearth.com/"
  },
  "etsy.com": {
@@ -626,9 +666,9 @@
  "fanpro.com": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "HTTP 403": "2026-11-26"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "http://www.fanpro.com/"
  },
  "filmmusic.io": {
@@ -654,6 +694,14 @@
   },
   "last_seen": "2026-10-30",
   "example_url": "https://forbiddenplanet.com/"
+ },
+ "forgottenrealms.fandom.com": {
+  "first_seen": "2026-12-28",
+  "reasons": {
+   "HTTP 403": "2026-12-28"
+  },
+  "last_seen": "2026-12-28",
+  "example_url": "https://forgottenrealms.fandom.com/"
  },
  "fortyseven-dot-yamm-track.appspot.com": {
   "first_seen": "2026-11-18",
@@ -698,9 +746,9 @@
  "freeleaguepublishing.com": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "HTTP 403": "2026-11-26"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://freeleaguepublishing.com/"
  },
  "friedspin.itch.io": {
@@ -834,9 +882,9 @@
  "goodman-games.com": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "HTTP 403": "2026-11-26"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://goodman-games.com/"
  },
  "gormanshop.com.au": {
@@ -979,9 +1027,9 @@
   "first_seen": "2026-11-05",
   "reasons": {
    "rate limit (HTTP 429 after retries)": "2026-11-21",
-   "HTTP 403": "2026-12-27"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-28",
   "example_url": "https://itch.io/physical-games/on-sale/tag-ttrpg"
  },
  "itsnotgames.com": {
@@ -1211,10 +1259,11 @@
  "mindstormlabs.com": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "HTTP 406": "2026-10-27"
+   "HTTP 406": "2026-10-27",
+   "HTTP 503": "2026-12-28"
   },
-  "last_seen": "2026-10-27",
-  "example_url": "http://www.mindstormlabs.com/products.json?limit=1"
+  "last_seen": "2026-12-28",
+  "example_url": "http://www.mindstormlabs.com/"
  },
  "miniaturemarket.com": {
   "first_seen": "2026-10-17",
@@ -1299,17 +1348,17 @@
  "mutualdocs.com": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "robots.txt disallows us": "2026-11-26"
+   "robots.txt disallows us": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://mutualdocs.com/"
  },
  "mymagazinesub.co.uk": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "HTTP 403": "2026-11-26"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://www.mymagazinesub.co.uk/"
  },
  "myminifactory.com": {
@@ -1432,6 +1481,14 @@
   "last_seen": "2026-11-25",
   "example_url": "https://www.npr.org/products.json?limit=1"
  },
+ "omniversal-battlefield.fandom.com": {
+  "first_seen": "2026-12-28",
+  "reasons": {
+   "HTTP 403": "2026-12-28"
+  },
+  "last_seen": "2026-12-28",
+  "example_url": "https://omniversal-battlefield.fandom.com/"
+ },
  "onebookshelf.com": {
   "first_seen": "2026-10-27",
   "reasons": {
@@ -1467,9 +1524,9 @@
  "paperback-games.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-27"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-28",
   "example_url": "https://paperback-games.itch.io/a-walk-through-the-fog"
  },
  "paradigmconcepts.com": {
@@ -1483,9 +1540,9 @@
  "paramountplus.qflm.net": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "robots.txt disallows us": "2026-11-26"
+   "robots.txt disallows us": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://paramountplus.qflm.net/"
  },
  "parcel2go.com": {
@@ -1683,9 +1740,9 @@
  "randomprojects.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-27"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-28",
   "example_url": "https://randomprojects.itch.io/longroadhome"
  },
  "razer.com": {
@@ -2003,9 +2060,9 @@
  "slugpplgames.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-27"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-28",
   "example_url": "https://slugpplgames.itch.io/pinebrook-lake"
  },
  "snowbrightstudio.com": {
@@ -2059,9 +2116,9 @@
  "steelseries.prf.hn": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "HTTP 403": "2026-11-26"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://steelseries.prf.hn/products.json?limit=1"
  },
  "stillfleet.com": {
@@ -2095,6 +2152,14 @@
   },
   "last_seen": "2026-11-30",
   "example_url": "https://store.catalystgamelabs.com/products/battletech-masters-minions-the-starcorps-dossiers-pdf"
+ },
+ "store.edenstudios.net": {
+  "first_seen": "2026-12-28",
+  "reasons": {
+   "HTTP 503": "2026-12-28"
+  },
+  "last_seen": "2026-12-28",
+  "example_url": "http://store.edenstudios.net/mm5/merchant.mvc?Store_Code=ES&amp;Screen=CTGY&amp;Category_Code=AM"
  },
  "store.epicgames.com": {
   "first_seen": "2026-10-27",
@@ -2155,9 +2220,9 @@
  "tabletopsentinel.com": {
   "first_seen": "2026-10-31",
   "reasons": {
-   "HTTP 403": "2026-10-31"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-10-31",
+  "last_seen": "2026-12-28",
   "example_url": "https://www.tabletopsentinel.com/products.json?limit=1"
  },
  "talsorianstore.com": {
@@ -2187,9 +2252,9 @@
  "teepublic.com": {
   "first_seen": "2026-11-15",
   "reasons": {
-   "HTTP 403": "2026-11-15"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-11-15",
+  "last_seen": "2026-12-28",
   "example_url": "https://www.teepublic.com/user/rpgbot"
  },
  "telegraph.co.uk": {
@@ -2260,9 +2325,9 @@
  "thistle-games.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-27"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-28",
   "example_url": "https://thistle-games.itch.io/fatal-destination"
  },
  "threadless.com": {
@@ -2276,9 +2341,9 @@
  "threads.com": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "robots.txt disallows us": "2026-11-26"
+   "robots.txt disallows us": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://www.threads.com/"
  },
  "timelineltdcom.godaddysites.com": {
@@ -2324,9 +2389,9 @@
  "ttgm.mymagazinesub.co.uk": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "HTTP 403": "2026-11-26"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://ttgm.mymagazinesub.co.uk/"
  },
  "tuesdayknightgames.com": {
@@ -2412,9 +2477,9 @@
  "wargamer.com": {
   "first_seen": "2026-10-27",
   "reasons": {
-   "robots.txt disallows us": "2026-11-26"
+   "robots.txt disallows us": "2026-12-28"
   },
-  "last_seen": "2026-11-26",
+  "last_seen": "2026-12-28",
   "example_url": "https://www.wargamer.com/wp-json/wc/store/v1/products?per_page=1"
  },
  "wargamevault.com": {
@@ -2436,9 +2501,9 @@
  "warners.mymagazinesub.co.uk": {
   "first_seen": "2026-11-06",
   "reasons": {
-   "HTTP 403": "2026-11-06"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-11-06",
+  "last_seen": "2026-12-28",
   "example_url": "https://warners.mymagazinesub.co.uk/"
  },
  "wired.com": {
@@ -2452,9 +2517,9 @@
  "wiredangel.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-27"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-28",
   "example_url": "https://wiredangel.itch.io/levelonerealms"
  },
  "wittyfuneralhome.com": {
@@ -2516,9 +2581,9 @@
  "zonware.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-27"
+   "HTTP 403": "2026-12-28"
   },
-  "last_seen": "2026-12-27",
+  "last_seen": "2026-12-28",
   "example_url": "https://zonware.itch.io/happy99"
  }
 }
