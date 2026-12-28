@@ -35,7 +35,7 @@ import subprocess
 import time
 import types
 
-from scraper import check, discover, escalate, judge, missed, publish
+from scraper import best, check, discover, escalate, judge, missed, publish
 from scraper import run as run_mod
 from scraper import common
 from scraper.common import ROOT
@@ -129,7 +129,7 @@ def stage_publish(ctx):
     res = _rc(publish.main(["--date", ctx.date] + (["--fake"] if ctx.fake else [])), "publish")
     st = publish.LAST_STATS
     if st:
-        res.update({k: st[k] for k in ("no_picture", "sold_out", "wholesale")})
+        res.update({k: st[k] for k in ("no_picture", "sold_out", "wholesale", "passed_over")})
         res["note"] = (f"{st['published']} deals; {st['no_picture']} hidden, no picture; pages opened {st['fetched']}, from cache {st['cached']}"
                        + (f", {st['skipped_for_time']} left for the next run" if st["skipped_for_time"] else ""))
     return res
@@ -148,7 +148,7 @@ def golive_refusal(ctx, results, site, live, branch):
         return "these steps failed: " + ", ".join(STAGE_LABEL[n] for n in failed)
     if branch != "main":
         return f"the project is on branch '{branch}', not main"
-    new, old = len(site.get("deals", [])), len(live.get("deals", []))
+    new, old = len(site.get("deals", [])), min(len(live.get("deals", [])), best.BEST)
     if not new:
         return "the site file has no deals"
     if old >= GOLIVE_MIN_LIVE and new < GOLIVE_MIN_SHARE * old:
@@ -358,6 +358,9 @@ def build_report(ctx, results, folder=REPORTS):
              f"({(results.get('publish') or {}).get('no_picture', 0)} more hidden because they have no picture, "
              f"{(results.get('publish') or {}).get('sold_out', 0)} left out as sold out, "
              f"{(results.get('publish') or {}).get('wholesale', 0)} as wholesale; {sum(1 for d in deals if d.get('game_id'))} linked to the game list).")
+    over = (results.get("publish") or {}).get("passed_over") or {}
+    if over:
+        L.append("   Passed over while picking the best: " + "; ".join(f"{k}: {n}" for k, n in over.items()) + ".")
 
     L += ["", "## Published by type", ""]
     L.append(", ".join(f"{t}: {n}" for t, n in sorted(by_type.items(), key=lambda kv: -kv[1])) or "Nothing published.")

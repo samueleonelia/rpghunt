@@ -4,6 +4,7 @@
 const TYPE_LABEL = { bundle: "Bundle", free: "Free", sale: "Digital sale", physical: "Print deal" };
 // Home page rows, in order. "ending" is every deal with an end date, soonest first.
 const ROWS = [
+  { key: "all", title: "All deals", home: false },   // its own button under the top 9, not a row
   { key: "ending", title: "Ending soon" },
   { key: "bundle", title: "Bundles" },
   { key: "free", title: "Free right now" },
@@ -119,19 +120,23 @@ function card(d) {
   );
 }
 
-const byDiscount = (a, b) => (b.type === "free") - (a.type === "free") || (b.discount_pct || 0) - (a.discount_pct || 0);
-const byEnd = (a, b) => a.ends.localeCompare(b.ends) || byDiscount(a, b);
+// saved_usd is the money saved in US dollars.
+const bySaving = (a, b) => (b.saved_usd || 0) - (a.saved_usd || 0);
+const byEnd = (a, b) => a.ends.localeCompare(b.ends) || bySaving(a, b);
+const saving = (d) => `Save ${d.approx ? "about " : ""}${money(d.saved_usd, "USD")}`;
 
 function rowDeals(key) {
+  if (key === "all") return [...deals].sort(bySaving);
   if (key === "ending") return deals.filter((d) => d.ends).sort(byEnd);
-  return deals.filter((d) => d.type === key).sort(byDiscount);
+  return deals.filter((d) => d.type === key).sort(bySaving);
 }
 
 function priceRow(d, badge = d.discount_pct ? `-${d.discount_pct}%` : null) {
   const now = money(d.price_now, d.currency);
   const was = now && d.price_was && d.price_was !== d.price_now ? money(d.price_was, d.currency) : null;
   // Some sales are "40% off everything" with no single price: show the discount in the price slot.
-  const lead = now || (d.discount_pct ? `${d.discount_pct}% off` : "See price");
+  // approx: converted from the shop's own currency.
+  const lead = (now && d.approx ? `about ${now}` : now) || (d.discount_pct ? `${d.discount_pct}% off` : "See price");
   return el("div", { class: "deal-price" },
     el("span", { class: "now" }, lead),
     was ? el("span", { class: "was" }, was) : null,
@@ -140,7 +145,9 @@ function priceRow(d, badge = d.discount_pct ? `-${d.discount_pct}%` : null) {
 
 // Ranked list of the 9 deals that save the most money (saved_usd: the saving in US dollars), like a top-sellers board.
 function topNine() {
-  const top = deals.filter((d) => d.saved_usd).sort((a, b) => b.saved_usd - a.saved_usd).slice(0, 9);
+  const top = deals.filter((d) => d.saved_usd).sort(bySaving).slice(0, 9);
+  const all = el("button", { type: "button", class: "btn" }, `See all ${deals.length} deals →`);
+  all.addEventListener("click", () => showResults("all"));
   return el("section", { class: "wrap top9" },
     el("div", { class: "section-head centered" },
       el("h2", {}, "Top 9 catches of the day"),
@@ -161,9 +168,10 @@ function topNine() {
           el("h3", {}, el("a", { href: d.url, target: "_blank", rel: "noopener" }, d.title)),
           d.summary ? el("p", { class: "desc" }, d.summary) : null,
           ratingLine(d),
-          priceRow(d, `Save ${money(Math.round((d.price_was - d.price_now) * 100) / 100, d.currency)}`),
+          priceRow(d, saving(d)),
           el("p", { class: "deal-source" }, siteName(d.url))));
-    })));
+    })),
+    el("div", { class: "more-row" }, all));
 }
 
 function row(def) {
@@ -177,11 +185,11 @@ function row(def) {
 }
 
 function renderHome() {
-  $("#sections").replaceChildren(topNine(), ...ROWS.map(row).filter(Boolean));
+  $("#sections").replaceChildren(topNine(), ...ROWS.filter((r) => r.home !== false).map(row).filter(Boolean));
 }
 
 let current = null;
-// Results grid: 24 cards at a time, "Show more" adds the next 24 (best discounts first).
+// Results grid: 24 cards at a time, "Show more" adds the next 24 (biggest savings first).
 const PAGE = 24;
 let shown = [];
 
@@ -205,7 +213,7 @@ function showResults(key, query = "") {
   let title;
   if (query) {
     const q = query.toLowerCase();
-    list = deals.filter((d) => [d.title, d.game, d.shop, d.summary].filter(Boolean).join(" ").toLowerCase().includes(q)).sort(byDiscount);
+    list = deals.filter((d) => [d.title, d.game, d.shop, d.summary].filter(Boolean).join(" ").toLowerCase().includes(q)).sort(bySaving);
     title = `Results for "${query}"`;
   } else {
     list = rowDeals(key);
@@ -251,12 +259,13 @@ function renderWall() {
 
 // Thin bar on top: the deal that ends soonest.
 function renderAnnounce() {
-  const d = rowDeals("ending")[0];
+  // The deal that ends first (the biggest saving, when several end that day); without end dates, the biggest saving.
+  const d = rowDeals("ending")[0] || rowDeals("all")[0];
   if (!d) return;
-  const ends = endsText(d.ends);
+  const lead = d.ends ? endsText(d.ends)[0] : "Best catch today";
   const bar = $("#announce");
   bar.replaceChildren(el("div", { class: "wrap" },
-    el("span", {}, `${ends[0]}: ${d.title}${d.discount_pct ? `, ${d.discount_pct}% off` : ""}`),
+    el("span", {}, `${lead}: ${d.title}. ${saving(d)}`),
     el("a", { href: d.url, target: "_blank", rel: "noopener" }, "Get it")));
   bar.hidden = false;
 }

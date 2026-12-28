@@ -551,3 +551,6 @@
 
 - First nightly update from the cloud machine with `--go-live`: 5,819 deals. The Mac was offline all night, so the itch.io deals are the ones read on 27 Dec (ended ones removed), merged by hand (`carried_from` in the scrape report). What to do on such nights in general is still open.
 - 144 offers left the site as sold out (132) or wholesale (12). The search for new shops ran to its end from the cloud (25 minutes).
+- Later the same day the user asked for only the 100 best deals. `scraper/best.py` walks down from the biggest saving and stops at 100. First list: savings from $641.61 down to about $20. Passed over on the way: no US delivery (modiphius.net, tabletopgaming.shop, Leisure Games), other editions, sold out since the night, limits.
+- Shopify shops say where they deliver (`/meta.json`) and what a US visitor pays (`?country=US`), so Hit Point Press and Modiphius US now show real US dollar prices instead of CAD and GBP.
+- DriveThruRPG and itch.io pages refuse robots, so those pages are not opened: their deals must have been in the shop's own data in the last 24 hours. itch.io deals are mostly small, so a night without the Mac hardly changes the 100.

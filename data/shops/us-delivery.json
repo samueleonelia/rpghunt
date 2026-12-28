@@ -1,0 +1,110 @@
+{
+ "kobold-press": {
+  "ships": true,
+  "via": "shipping page",
+  "source": "https://koboldpress.com/shipping-and-returns/",
+  "checked": "2026-12-28"
+ },
+ "paizo": {
+  "ships": true,
+  "via": "shipping page",
+  "source": "https://store.paizo.com/shipping-returns/",
+  "checked": "2026-12-28"
+ },
+ "atlas-games": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://shop.atlas-games.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "monsterfightclub": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://monsterfightclub.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "modiphius-us": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://modiphius.us/meta.json",
+  "checked": "2026-12-28"
+ },
+ "modiphius": {
+  "ships": false,
+  "via": "meta.json",
+  "source": "https://modiphius.net/meta.json",
+  "checked": "2026-12-28"
+ },
+ "hit-point-press": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://hitpointpress.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "steve-jackson-games-warehouse-23": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://warehouse23.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "mcdm-productions": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://shop.mcdmproductions.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "goodluckpress": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://goodluckpress.co/meta.json",
+  "checked": "2026-12-28"
+ },
+ "catalyst-game-labs": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://store.catalystgamelabs.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "exalted-funeral": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://www.exaltedfuneral.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "tabletopgaming": {
+  "ships": false,
+  "via": "meta.json",
+  "source": "https://tabletopgaming.shop/meta.json",
+  "checked": "2026-12-28"
+ },
+ "enpublishingrpg": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://enpublishingrpg.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "green-ronin-publishing": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://greenroninstore.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "pinnacle-entertainment-group": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://shop.peginc.com/meta.json",
+  "checked": "2026-12-28"
+ },
+ "spacepenguin": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://spacepenguin.ink/meta.json",
+  "checked": "2026-12-28"
+ },
+ "shop-critrole": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://shop.critrole.com/meta.json",
+  "checked": "2026-12-28"
+ }
+}

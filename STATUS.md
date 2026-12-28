@@ -6,19 +6,19 @@ _Updated: 2026-12-28_
 
 **What this is:** A daily list of tabletop RPG deals, collected and verified by AI agents, English products only for now.
 
-**Right now:** Live site shows the 28 Dec read: 5,819 deals (itch.io from 27 Dec, the Mac was offline). Nightly updates at 03:13 Rome (cloud machine, itch.io through the Mac job). The old Mac run "RPG Hunt: giro giornaliero" stays off.
+**Right now:** Live site shows the 100 best deals (28 Dec read), picked by `scraper/best.py`. Nightly updates at 03:13 Rome (cloud machine, itch.io through the Mac job). The old Mac run "RPG Hunt: giro giornaliero" stays off.
 
 ## Feature areas
 | Area | State | Note |
 |---|---|---|
-| Live site | ✅ working | 5,819 deals from 28 Dec |
+| Live site | ✅ working | the 100 best deals, for US buyers, in US dollars |
 | Finding new sellers | ✅ working | 15 news feeds + Wikipedia RPG publishers/designers; 71 shops |
 | Shop readers | ✅ working | 27 Dec: 70 of 70 shops, Shopify read one at a time from the cloud machine |
 | itch.io (indie authors) | ✅ working | refuses the cloud machine; read each night by the Mac job (`scripts/mac-round2.sh`). About 1,000 deals have no picture, so they are not shown |
 | English-only rule | ✅ working | non-English titles dropped; non-English shops not added |
 | New-sale rule, Claude check, memory | ✅ working | only new or changed deals are checked, by Sonnet agents (`agents/judge-brief.md`) |
 | Browsing agent | ⏸ no new jobs | unclear deals stay off the site; answers it already gave are reused |
-| Go-live guard | ✅ working | refuses a site file far smaller than the live one (2 Dec: 1,548 vs 5,920) |
+| Go-live guard | ✅ working | refuses a failed run or fewer than 50 deals |
 | Daily schedule | ✅ working | nightly at 03:13 Rome from the cloud machine (`scripts/cloud-day.sh`), itch.io from the Mac |
 | Sites that block us | ✅ working | `data/shops/blocked-sites.json`, never bypassed |
 | Deal alerts form | ⏸ removed for now | bring it back by reverting the commit "Remove the email signup form"; the Kit form still needs one real test signup |

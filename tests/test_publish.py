@@ -198,7 +198,9 @@ class NoPicture(unittest.TestCase):
         metas = {a["url"]: {"image": "https://cdn/1.jpg", "rating": None}, b["url"]: {"image": None, "rating": None}}
         stats = {"cached": 0, "fetched": 2, "failed": 0, "skipped_for_time": 0}
         with mock.patch.object(publish, "RAW", tmp), mock.patch.object(publish, "DEALS", tmp), \
-             mock.patch.object(publish, "metas_for", return_value=(metas, stats)):
+             mock.patch.object(publish, "metas_for", return_value=(metas, stats)), \
+             mock.patch.object(publish.best, "pick", side_effect=lambda deals, *a, **k: (deals, {})), \
+             mock.patch.object(publish.best, "US_DELIVERY", tmp / "us.json"):
             self.assertEqual(publish.main(["--date", DATE]), 0)
         site = json.loads((tmp / f"site-preview-{DATE}.json").read_text())
         self.assertEqual([d["title"] for d in site["deals"]], ["With a picture"])

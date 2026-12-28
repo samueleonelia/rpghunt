@@ -12,7 +12,7 @@ Writing to docs/data/deals.json only happens with an explicit `--out docs/data/d
 with the fake Jev or the fake agent (--fake, or deals marked fake_jev / fake_agent) can only be written to a
 file whose name ends in -FAKE.json.
 A deal without a picture is left out of the site file; it comes back by itself on the first run that finds one.
-(--no-images skips the pictures and this rule.)
+Only the best deals are kept, see scraper/best.py. (--no-images skips the pictures and both rules.)
 Image and rating come from each deal's own page (one polite request through scraper.common.fetch(); answers
 are cached in data/deals/page-meta-cache.json for 14 days). The helper functions of scripts/build_deals.py
 are imported, not copied.
@@ -29,6 +29,7 @@ import sys
 import time
 import urllib.parse
 
+from scraper import best
 from scraper.common import RAW, ROOT, FetchError, fetch, norm_url
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -44,9 +45,7 @@ IMAGE_BUDGET_SECONDS = 900      # stop opening pages after this long; the rest g
 LAST_STATS = {}                 # numbers of the last main() run (scraper.daily reads them for its report)
 SITE_KEYS = ("type", "title", "game", "shop", "url", "price_now", "price_was", "currency", "discount_pct",
              "format", "ends", "summary", "confidence", "notes", "verified", "price_seen", "image", "rating",
-             "game_id", "id", "reviews", "saved_usd")
-# US dollars for one unit, only to compare savings (European Central Bank, 24 Dec 2026).
-USD_RATES = {"USD": 1, "EUR": 1.0695, "GBP": 1.2775, "CAD": 0.6962, "AUD": 0.6517}
+             "game_id", "id", "reviews", "saved_usd", "approx")
 WORKERS = 8
 
 
@@ -215,6 +214,14 @@ def shop_summary(d):
     return cut + "…"
 
 
+def listed_rating(d):
+    """The rating the shop's own data carries (DriveThruRPG), in the site's form, or None."""
+    h = d.get("hints") or {}
+    if not h.get("rating") or not h.get("rating_count"):
+        return None
+    return {"value": float(h["rating"]), "count": int(h["rating_count"])}
+
+
 def not_for_sale(d):
     """-> why a visitor cannot buy this offer ("sold out", "wholesale"), or None. Only Shopify shops tell us
     when something is sold out."""
@@ -225,7 +232,7 @@ def not_for_sale(d):
 
 def saved_usd(d):
     """Money saved in US dollars: it ranks the top deals. None (not ranked) when the price or currency is unknown."""
-    now, was, rate = d.get("price_now"), d.get("price_was"), USD_RATES.get(d.get("currency"))
+    now, was, rate = d.get("price_now"), d.get("price_was"), best.USD_RATES.get(d.get("currency"))
     if now is None or not was or was <= now or not rate:
         return None
     return round((was - now) * rate, 2)
@@ -252,12 +259,13 @@ def site_deal(d, games, catalog, reviews, meta):
         "discount_pct": pct, "format": d.get("format"), "ends": d.get("ends"), "summary": d.get("summary") or shop_summary(d),
         "confidence": d.get("confidence", "high"), "notes": d.get("notes"),
         "verified": "page" if page_seen else "source", "price_seen": True if page_seen else None,
-        "image": meta.get("image") or (d.get("hints") or {}).get("image"), "rating": meta.get("rating"),
+        "image": meta.get("image") or (d.get("hints") or {}).get("image"), "rating": meta.get("rating") or listed_rating(d),
         "game_id": catalog.get(slugify(game)) if game else None,
         "id": slugify(f"{shop} {title}")[:80],
     }
     out["reviews"] = reviews.get(out["id"], [])
     out["saved_usd"] = saved_usd(d)
+    out["approx"] = False           # True: scraper.best converted the price from another currency
     return {k: out[k] for k in SITE_KEYS}
 
 
@@ -329,9 +337,13 @@ def main(argv=None):
         need = [d["url"] for d in deals if not (d.get("hints") or {}).get("image")]
         metas, stats = metas_for(need, args.date, budget=args.image_budget)
     doc = build(args.date, deals, games, reviews, metas)
-    hidden = []
+    hidden, why = [], {}
     if not args.no_images:
         doc["deals"], hidden = split_by_picture(doc["deals"])
+        known = best.load_delivery()
+        doc["deals"], why = best.pick(doc["deals"], {d["url"]: d for d in deals}, args.date, known=known)
+        if not fake:
+            best.US_DELIVERY.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1))
 
@@ -347,9 +359,12 @@ def main(argv=None):
           "| with reviews:", sum(1 for d in n if d["reviews"]))
     print(f"pages: {stats['fetched']} opened ({stats['failed']} failed), {stats['cached']} from cache"
           + (f", {stats['skipped_for_time']} left for the next run (time budget)" if stats["skipped_for_time"] else ""))
+    if why:
+        print("passed over on the way down:", "; ".join(f"{k}: {n}" for k, n in why.items()))
     LAST_STATS.clear()
     LAST_STATS.update(stats, published=len(n), no_picture=len(hidden),
-                      sold_out=refused["sold out"], wholesale=refused["wholesale"])
+                      sold_out=refused["sold out"], wholesale=refused["wholesale"],
+                      passed_over=dict(why))
     return 0
 
 
