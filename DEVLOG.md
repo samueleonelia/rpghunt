@@ -546,3 +546,8 @@
 - The site is now called TTRPG Hunt (page titles, logo, bot page, daily report). Repo, web address and bot name unchanged.
 - The page wording now uses the hunt theme ("Hunt down today's best tabletop RPG deals", "Welcome, hunters").
 - The top 9 is ranked by money saved. The shop reader now also notes when a Shopify product is sold out; sold-out and wholesale offers are left off the site from the next nightly update.
+
+## 2026-12-28
+
+- First nightly update from the cloud machine with `--go-live`: 5,819 deals. The Mac was offline all night, so the itch.io deals are the ones read on 27 Dec (ended ones removed), merged by hand (`carried_from` in the scrape report). What to do on such nights in general is still open.
+- 144 offers left the site as sold out (132) or wholesale (12). The search for new shops ran to its end from the cloud (25 minutes).
