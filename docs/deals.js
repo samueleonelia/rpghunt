@@ -53,6 +53,9 @@ function siteName(url) {
   return parts.slice(-keep).join(".");
 }
 
+// Where the button leads and, when the product comes in several versions, which one the price is for.
+const source = (d) => [siteName(d.url), d.format].filter(Boolean).join(" · ");
+
 // A reviewer's own score converted to 5 stars. Only scores with a scale count
 // ("8.5/10", "4 out of 5"); a bare "4.5" could mean anything, so it is skipped.
 function criticStars(score) {
@@ -115,7 +118,7 @@ function card(d) {
       el("div", { class: "ends" + (ends && ends[1] ? " soon" : "") }, ends ? ends[0] : ""),
       el("div", { class: "deal-actions" },
         el("a", { class: "btn primary", href: d.url, target: "_blank", rel: "noopener" }, d.type === "free" ? "Get it free" : "Get the deal")),
-      el("p", { class: "deal-source" }, siteName(d.url)),
+      el("p", { class: "deal-source" }, source(d)),
     ),
   );
 }
@@ -169,7 +172,7 @@ function topNine() {
           d.summary ? el("p", { class: "desc" }, d.summary) : null,
           ratingLine(d),
           priceRow(d, saving(d)),
-          el("p", { class: "deal-source" }, siteName(d.url))));
+          el("p", { class: "deal-source" }, source(d))));
     })),
     el("div", { class: "more-row" }, all));
 }

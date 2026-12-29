@@ -13,7 +13,7 @@ import urllib.request
 import zoneinfo
 
 SITE = "https://samueleonelia.github.io/rpghunt/"
-FEWEST = 50                    # the update itself refuses to publish fewer (scraper/daily.py)
+WANTED = 100                   # the site always shows exactly this many (scraper/best.py)
 
 
 def problems(html, data, today):
@@ -26,8 +26,8 @@ def problems(html, data, today):
         return out + ["the list of deals cannot be read"]
     if date != today:
         out.append(f"the site was not updated last night: its deals are from {date}")
-    if count < FEWEST:
-        out.append(f"the site has only {count} deals")
+    if count != WANTED:
+        out.append(f"the site shows {count} deals instead of {WANTED}")
     return out
 
 

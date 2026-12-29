@@ -129,7 +129,7 @@ def stage_publish(ctx):
     res = _rc(publish.main(["--date", ctx.date] + (["--fake"] if ctx.fake else [])), "publish")
     st = publish.LAST_STATS
     if st:
-        res.update({k: st[k] for k in ("no_picture", "sold_out", "wholesale", "passed_over")})
+        res.update({k: st[k] for k in ("no_picture", "sold_out", "wholesale", "passed_over", "refused_again")})
         res["note"] = (f"{st['published']} deals; {st['no_picture']} hidden, no picture; pages opened {st['fetched']}, from cache {st['cached']}"
                        + (f", {st['skipped_for_time']} left for the next run" if st["skipped_for_time"] else ""))
     return res
@@ -361,6 +361,10 @@ def build_report(ctx, results, folder=REPORTS):
     over = (results.get("publish") or {}).get("passed_over") or {}
     if over:
         L.append("   Passed over while picking the best: " + "; ".join(f"{k}: {n}" for k, n in over.items()) + ".")
+    refused = (results.get("publish") or {}).get("refused_again") or []
+    if refused:
+        L.append(f"   Refused when read again at the shop just before publishing ({len(refused)}): "
+                 + "; ".join(f"[{d['title']}]({d['url']}) ({d['reason']})" for d in refused) + ".")
 
     L += ["", "## Published by type", ""]
     L.append(", ".join(f"{t}: {n}" for t, n in sorted(by_type.items(), key=lambda kv: -kv[1])) or "Nothing published.")

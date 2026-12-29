@@ -1,6 +1,6 @@
 # STATUS: TTRPG Hunt (rpgArchive)
 
-_Updated: 2026-12-28_
+_Updated: 2026-12-29_
 
 <!-- Rewrite this file in place. Never append. History belongs in DEVLOG.md. Keep under 60 lines. -->
 
@@ -18,6 +18,7 @@ _Updated: 2026-12-28_
 | English-only rule | ✅ working | non-English titles dropped; non-English shops not added |
 | New-sale rule, Claude check, memory | ✅ working | only new or changed deals are checked, by Sonnet agents (`agents/judge-brief.md`) |
 | Browsing agent | ⏸ no new jobs | unclear deals stay off the site; answers it already gave are reused |
+| Second reading | ✅ working | each of the 100 is read again at its shop just before publishing (`scraper/recheck.py`); the next in line replaces what fails |
 | Go-live guard | ✅ working | refuses a failed run or fewer than 50 deals |
 | Daily schedule | ✅ working | nightly at 03:13 Rome from the cloud machine (`scripts/cloud-day.sh`), itch.io from the Mac |
 | Sites that block us | ✅ working | `data/shops/blocked-sites.json`, never bypassed |

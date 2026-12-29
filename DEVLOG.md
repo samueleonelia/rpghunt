@@ -561,3 +561,25 @@
 - Found and fixed: four Paizo products at their normal price were listed as discounts. The shop's hidden "was" price was skipped, and the reader took the one of a related product lower on the page. A recipe selector now ignores blocks of other products. The four were on the site since 27 Dec. They were replaced by the next four in line, so the list stays at 100; 12 of the 42 biggest Paizo savings were wrong.
 - `scraper/best.py` now also wants the old price on the deal's own page (related products left out) before a deal enters the 100. Shopify and the digital shops are checked in their own data instead.
 - `scripts/check_site.py` says whether the live site was updated last night, looking from outside. It runs every morning after the nightly update.
+
+## 2026-12-29: Every deal read again before it is shown
+
+**Why:** the list must always be 100 deals and all of them right; the four false Paizo discounts showed that one reading is not enough.
+
+**Done**
+- `scraper/recheck.py`: just before publishing, each deal of the 100 is read again. Where the shop allows it, its product data and the page a visitor lands on must agree on price and old price. Also checked: same product, volume and edition; the version on sale still exists; can be bought now; not ended; not sold only in other countries; printed or digital as the shop states it. Any failure, or a check that breaks, gives the place to the next in line.
+- `scraper/best.py` uses it for every candidate and shows what the second reading found. Shops are read at the same time, one request at a time each.
+- Links open on the version the price is for, and the card names the version ("Book + PDF").
+- "Digital sale" on printed Paizo books is gone: the format comes from the product's weight.
+- Humble Bundle: the value of everything is compared with the price of everything, not of the first tier.
+- `scripts/check_site.py` reports any number of deals other than 100.
+
+**Found in the 100 of this morning:** 1 wrong deal (Mythological Figures, a version sold only in the UK) and 1 link that opened on another version with another price (Seas of Sand). The other 98 held.
+
+**Tested** on the real pages of all 100, made wrong on purpose: old price gone, old price only on a related product, sold out, another product, volume or edition, UK only, version gone, data and page disagreeing. 799 of 799 were refused, and so were the false Paizo discounts.
+
+**Cannot be checked**
+- Whether a shop really sold at the old price it states.
+- DriveThruRPG pages (they refuse robots): product data only.
+- Delivery to the United States of one product: shops state it for the whole shop.
+- A price that changes after the update, until the next one.
