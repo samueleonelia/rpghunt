@@ -558,5 +558,6 @@
 ## 2026-12-29
 
 - Full test of the live site: five screen sizes from 360 to 1920 pixels (menus, search, buttons, all 100 pictures) without errors, and every deal link opened. All pages show the right product.
-- Found and fixed: four Paizo products at their normal price were listed as discounts. The shop's hidden "was" price was skipped, and the reader took the one of a related product lower on the page. A recipe selector now ignores blocks of other products. The four were taken off the live list (96 deals until the next night).
+- Found and fixed: four Paizo products at their normal price were listed as discounts. The shop's hidden "was" price was skipped, and the reader took the one of a related product lower on the page. A recipe selector now ignores blocks of other products. The four were on the site since 27 Dec. They were replaced by the next four in line, so the list stays at 100; 12 of the 42 biggest Paizo savings were wrong.
+- `scraper/best.py` now also wants the old price on the deal's own page (related products left out) before a deal enters the 100. Shopify and the digital shops are checked in their own data instead.
 - `scripts/check_site.py` says whether the live site was updated last night, looking from outside. It runs every morning after the nightly update.

@@ -24,7 +24,8 @@ def page(title, extra=""):
 def pick(deals, load=None, data=None, known=None, **kw):
     entries = [{"type": d["type"], "id": d["url"], "url": d["url"], "title": d["title"], "saved_usd": d["price_was"] - d["price_now"]} for d in deals]
     titles = {d["url"]: d["title"] for d in deals}
-    load = load or (lambda u: page(titles[u.split("?")[0]]))
+    was = {d["url"]: d["price_was"] for d in deals}
+    load = load or (lambda u: page(titles[u.split("?")[0]], f"<body><h1>{titles[u.split('?')[0]]}</h1><s>${was[u.split('?')[0]]:.2f}</s></body>"))
     return best.pick(entries, {d["url"]: d for d in deals}, "2026-12-28", now=NOW, known={} if known is None else known,
                      page=load, data=data or mock.Mock(side_effect=FetchError("dead", "x", "no")), **kw)
 
@@ -75,6 +76,14 @@ class Page(unittest.TestCase):
         self.assertEqual(pick([raw(1)], load=lambda u: page("Welcome to our store"))[0], [])
         self.assertEqual(pick([raw(1)], load=lambda u: page("Quest number 1 of the valley",
                                                              '{"availability":"https://schema.org/OutOfStock"}'))[0], [])
+
+    def test_the_old_price_must_be_on_the_deals_own_page(self):
+        def load(old, related):
+            return lambda u: page("Quest number 1 of the valley", f"""<body><h1>Quest number 1 of the valley</h1><b>$10.00</b>{old}
+                <div class="related-products"><b>Another book</b> {related}</div></body>""")
+        self.assertEqual(len(pick([raw(1)], load=load("<s>$50.00</s>", ""))[0]), 1)
+        out, why = pick([raw(1)], load=load("", "<s>$50.00</s>"))
+        self.assertEqual((out, why["old price not on its page"]), ([], 1))
 
     def test_shops_that_refuse_robots_need_a_fresh_listing(self):
         new = raw(1, url="https://www.drivethrurpg.com/product/1", shop_id="drivethrurpg")
