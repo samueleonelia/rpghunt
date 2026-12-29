@@ -323,6 +323,10 @@
   "date": "2026-12-28",
   "result": "not a seller"
  },
+ "butajape.com": {
+  "date": "2026-12-29",
+  "result": "not a seller"
+ },
  "butwhytho.net": {
   "date": "2026-11-08",
   "result": "not a seller"
@@ -623,6 +627,10 @@
   "date": "2026-12-28",
   "result": "not a seller"
  },
+ "demogorgon.org": {
+  "date": "2026-12-29",
+  "result": "not a seller"
+ },
  "dena.com": {
   "date": "2026-11-14",
   "result": "not a seller"
@@ -648,7 +656,7 @@
   "result": "not a seller"
  },
  "dice.camp": {
-  "date": "2026-11-29",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "dicebreaker.com": {
@@ -688,7 +696,7 @@
   "result": "not a seller"
  },
  "dnaphil.com": {
-  "date": "2026-11-21",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "dndbeyond.com": {
@@ -697,6 +705,10 @@
  },
  "dndlead.com": {
   "date": "2026-12-28",
+  "result": "not a seller"
+ },
+ "dojacat.lnk.to": {
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "donperrin.com": {
@@ -889,6 +901,10 @@
  },
  "evil-santa.deviantart.com": {
   "date": "2026-11-15",
+  "result": "not a seller"
+ },
+ "explorersdesign.com": {
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "extra-life.org": {
@@ -1192,15 +1208,15 @@
   "result": "not a seller"
  },
  "greenronin.com": {
-  "date": "2026-11-29",
-  "result": "not a seller"
+  "date": "2026-12-29",
+  "result": "not a shop"
  },
  "grimoiresoftheunseen.com": {
   "date": "2026-11-26",
   "result": "not a seller"
  },
  "groupfinder.gg": {
-  "date": "2026-10-30",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "groupsne.co.jp": {
@@ -1315,12 +1331,20 @@
   "date": "2026-11-29",
   "result": "not a seller"
  },
+ "idraluna-archives.bearblog.dev": {
+  "date": "2026-12-29",
+  "result": "not a seller"
+ },
  "ign.com": {
   "date": "2026-11-04",
   "result": "not a seller"
  },
  "imagecomics.com": {
   "date": "2026-10-27",
+  "result": "not a seller"
+ },
+ "imaginaryhistory.org": {
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "indystar.com": {
@@ -1508,8 +1532,8 @@
   "result": "not a seller"
  },
  "link.amazon": {
-  "date": "2026-11-26",
-  "result": "not a shop"
+  "date": "2026-12-29",
+  "result": "not a seller"
  },
  "linkconnector.com": {
   "date": "2026-10-30",
@@ -1574,6 +1598,10 @@
  "ludonarrativedissidents.com": {
   "date": "2026-10-27",
   "result": "not a seller"
+ },
+ "lukegearing.blot.im": {
+  "date": "2026-12-29",
+  "result": "known store"
  },
  "lyft.com": {
   "date": "2026-11-12",
@@ -1788,7 +1816,7 @@
   "result": "not a seller"
  },
  "newwonkmedia.com": {
-  "date": "2026-11-22",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "nextmove-games.com": {
@@ -1814,6 +1842,10 @@
  "nimblenomicon.pages.dev": {
   "date": "2026-10-27",
   "result": "not a seller"
+ },
+ "nimblerpg.com": {
+  "date": "2026-12-29",
+  "result": "added"
  },
  "nintendo.com": {
   "date": "2026-11-13",
@@ -1960,7 +1992,7 @@
   "result": "not a seller"
  },
  "pixabay.com": {
-  "date": "2026-10-27",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "planetarcana.com": {
@@ -2084,7 +2116,7 @@
   "result": "not a seller"
  },
  "prismaticwasteland.com": {
-  "date": "2026-10-30",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "privateerpress.com": {
@@ -2101,6 +2133,10 @@
  },
  "pubads.g.doubleclick.net": {
   "date": "2026-10-27",
+  "result": "not a seller"
+ },
+ "publicdomainreview.org": {
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "puzzledungeon.com": {
@@ -2120,7 +2156,7 @@
   "result": "not a seller"
  },
  "rascal.news": {
-  "date": "2026-11-29",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "razer.com": {
@@ -2259,6 +2295,10 @@
   "date": "2026-11-21",
   "result": "not a seller"
  },
+ "save.vs.totalpartykill.ca": {
+  "date": "2026-12-29",
+  "result": "known store"
+ },
  "sciencedirect.com": {
   "date": "2026-12-02",
   "result": "not a seller"
@@ -2267,8 +2307,16 @@
   "date": "2026-11-10",
   "result": "not a seller"
  },
+ "scipio202.bearblog.dev": {
+  "date": "2026-12-29",
+  "result": "not a seller"
+ },
  "scorpionmasque.com": {
   "date": "2026-11-19",
+  "result": "not a seller"
+ },
+ "scotusblog.com": {
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "scoutaktion.de": {
@@ -2414,6 +2462,10 @@
  "skew.whydoesit.work": {
   "date": "2026-11-04",
   "result": "known store"
+ },
+ "skyrealmsofjorune.com": {
+  "date": "2026-12-29",
+  "result": "not a seller"
  },
  "slitherine.com": {
   "date": "2026-11-11",
@@ -2628,7 +2680,7 @@
   "result": "not a seller"
  },
  "tenfootpole.org": {
-  "date": "2026-11-29",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "terribleminds.com": {
@@ -2776,7 +2828,7 @@
   "result": "not a seller"
  },
  "toucant.bearblog.dev": {
-  "date": "2026-10-30",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "tow.whfb.app": {
@@ -2920,7 +2972,7 @@
   "result": "not a seller"
  },
  "valerialoves.com": {
-  "date": "2026-10-30",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "valleynewslive.com": {
@@ -2928,7 +2980,7 @@
   "result": "not a seller"
  },
  "variety.com": {
-  "date": "2026-11-10",
+  "date": "2026-12-29",
   "result": "not a seller"
  },
  "vbm.games": {
@@ -3121,6 +3173,10 @@
  },
  "zmangames.com": {
   "date": "2026-12-28",
+  "result": "not a seller"
+ },
+ "zzarchov.bearblog.dev": {
+  "date": "2026-12-29",
   "result": "not a seller"
  }
 }
