@@ -595,3 +595,10 @@
 - "free games" is out of the site's description.
 
 **Result:** 100 deals, 25 of them new; the smallest saving goes from $19.99 to $24.99. Hit Point Press has 25, DriveThruRPG 23.
+
+## 2026-12-29: The owner hears when a block hides a deal
+
+**Done** (rule confirmed by the user, see adr/0004)
+- `scraper/blocked.py`: each day's list of deals that would have been in the 100 but could not be checked because the shop refused our robot, in `data/deals/blocked-deals-<date>.json` (`[]` = none). It covers the second reading, the delivery page, the picture page, and a shop that refuses the whole night's reading.
+- `scripts/check_site.py` prints a `BLOCKED:` line for each one that was not on the list the day before; a missing list is a `PROBLEM:`.
+- Tried on today's data with Kobold Press and Paizo pretending to refuse us: every deal of theirs from the 100 was reported.

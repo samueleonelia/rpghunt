@@ -203,6 +203,9 @@ def alerts(ctx, results, folder=REPORTS, blocked_path=None):
     if limits:
         out.append("Shops that hit a safety limit (may be missing deals): " + ", ".join(limits) + ".")
     sites = _read(blocked_path or common.BLOCKED_SITES)
+    kept_out = _read(folder / f"blocked-deals-{date}{sfx}.json", [])
+    if kept_out:
+        out.append("Deals we could not check because the shop refused our robot: " + ", ".join(f"{b['title']} ({b['shop']})" for b in kept_out) + ".")
     new_blocks = [h for h, r in sites.items() if r.get("first_seen") == date]
     if new_blocks:
         out.append("New sites blocking us: " + ", ".join(new_blocks) + ".")

@@ -29,8 +29,8 @@ import sys
 import time
 import urllib.parse
 
-from scraper import best
-from scraper.common import RAW, ROOT, FetchError, fetch, norm_url
+from scraper import best, blocked
+from scraper.common import RAW, ROOT, FetchError, fetch, load_shops, norm_url
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_deals as old                    # noqa: E402  (image, rating, robot-check and name helpers)
@@ -41,6 +41,7 @@ META_CACHE = DEALS / "page-meta-cache.json"
 CACHE_DAYS = 14                 # a page with an image is trusted this long
 CACHE_DAYS_EMPTY = 2            # a page without one is tried again sooner
 BLOCKS_BEFORE_SKIP = 3          # a site that refused this many pages in a row is not asked again in this run
+LIVE = ROOT / "docs" / "data" / "deals.json"
 IMAGE_BUDGET_SECONDS = 900      # stop opening pages after this long; the rest get their picture on the next run
 LAST_STATS = {}                 # numbers of the last main() run (scraper.daily reads them for its report)
 SITE_KEYS = ("type", "title", "game", "shop", "url", "price_now", "price_was", "currency", "discount_pct",
@@ -283,6 +284,10 @@ def build(date, checked, games, reviews, metas):
     return {"date": date, "deals": out}
 
 
+def _json(path):
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
 def split_by_picture(deals):
     """-> (shown, hidden): a deal without a picture is not shown on the site."""
     return [d for d in deals if d.get("image")], [d for d in deals if not d.get("image")]
@@ -344,6 +349,9 @@ def main(argv=None):
         doc["deals"], why = best.pick(doc["deals"], {d["url"]: d for d in deals}, args.date, known=known, failed=failed)
         if not fake:
             (DEALS / f"second-check-{args.date}.json").write_text(json.dumps(failed, ensure_ascii=False, indent=1) + "\n")
+            kept_out = blocked.deals(doc["deals"], failed, hidden, metas, checked, _json(DEALS / f"scrape-report-{args.date}.json"),
+                                     _json(LIVE), {s["id"]: s.get("name") for s in load_shops()}, best.BEST)
+            (DEALS / f"blocked-deals-{args.date}.json").write_text(json.dumps(kept_out, ensure_ascii=False, indent=1) + "\n")
             best.US_DELIVERY.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1))

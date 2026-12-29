@@ -27,6 +27,7 @@ from scraper.common import FetchError, fetch, is_discount, load_shops, money
 from scraper.trim import _AMOUNT, _SYMBOL, normalize_money, trim
 
 DRIVETHRU_API = "https://api.drivethrurpg.com/api/vBeta/products/"
+BLOCKS = ("blocked", "robots")          # kinds of FetchError that mean: the shop refused our robot
 NO_ROBOTS = ("drivethrurpg.com", "itch.io")
 
 PRINT = re.compile(r"\b(hardcover|hardback|softcover|paperback|print(?:ed)?|physical|box(?:ed)?|slipcase|dice|cards?|deck|screen|poster|book ?\+|leatherette)\b", re.I)
@@ -45,7 +46,12 @@ BUYABLE = {"InStock", "LimitedAvailability", "OnlineOnly", "PreOrder", "BackOrde
 
 
 class Wrong(Exception):
-    """The deal does not hold. str() is the reason, counted in the daily report."""
+    """The deal does not hold. str() is the reason, counted in the daily report.
+    blocked: the shop refused our robot, so nobody knows whether the deal holds; the owner is told (scraper.blocked)."""
+
+    def __init__(self, reason, blocked=False):
+        super().__init__(reason)
+        self.blocked = blocked
 
 
 @dataclasses.dataclass
@@ -89,7 +95,7 @@ def _open(load, url):
     try:
         return load(url)
     except FetchError as e:
-        raise Wrong(f"page does not open ({e.kind})")
+        raise Wrong(f"page does not open ({e.kind})", blocked=e.kind in BLOCKS)
 
 
 def _json(load, url):
@@ -289,7 +295,7 @@ def look(d, now=None, load=fetch, shops=None):
     if source == "drivethrurpg-api":
         seen, text = _drivethrurpg(d, load)
     elif refuses_robots(d["url"]):
-        raise Wrong("cannot be checked again at its shop")
+        raise Wrong("cannot be checked again at its shop", blocked=True)
     elif source == "shopify-api":
         seen, text = _shopify(d, load)
     elif source == "woocommerce-api":
