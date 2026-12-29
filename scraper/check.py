@@ -66,9 +66,10 @@ RPG_CRITERIA = {
     "true": ("A rulebook, core book, adventure, campaign, supplement, setting book, bestiary, zine, "
              "quickstart, starter set, or a bundle of these, in print, PDF or as a VTT module, used to "
              "play a tabletop roleplaying game. A bundle that is mainly such books still counts when it "
-             "also includes dice or other extras."),
+             "also includes dice or other extras. An accessory made for playing a tabletop roleplaying game "
+             "counts too: a game master screen, maps, a character sheet pad, or cards that go with an RPG."),
     "false": ("Anything else: miniatures and wargame models or rules, board games, card games, dice, "
-              "dice trays, GM screens, maps, tokens, card decks, notebooks, journals and stationery, apparel, pins, posters, art books, "
+              "dice trays, plain tokens, ordinary notebooks and stationery, apparel, pins, posters, art books, "
               "novels and fiction, video games, STL files, gift cards, software, or books about other "
               "subjects."),
 }

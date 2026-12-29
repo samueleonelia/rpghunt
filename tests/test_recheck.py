@@ -53,6 +53,12 @@ class Shopify(unittest.TestCase):
         self.assertEqual(seen.url, "https://s.example/products/atlas?variant=7")
         self.assertEqual(self.opened[-1], "https://s.example/products/atlas?variant=7&country=US")
 
+    def test_a_converted_price_may_differ_by_a_few_cents(self):
+        def page(rate):
+            return html(prices="<b>$20.02</b> <s>$60.00</s>", script='Shopify.currency = {"active":"USD","rate":"%s"};' % rate)
+        self.assertEqual(recheck.look(self.deal, NOW, self.load(page=page("1.304")), SHOPS).now, 20.02)
+        self.assertEqual(reason(self.deal, self.load(page=page("1.0"))), "price not on its page")
+
     def test_wrong_ones(self):
         cur = 'Shopify.currency = {"active":"USD"};'
         for want, kw in {

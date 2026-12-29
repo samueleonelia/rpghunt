@@ -18,10 +18,28 @@
   "reason": "no discount any more"
  },
  {
+  "title": "Star Trek Adventures Discovery (2256-2258) Campaign Guide Collector's Edition",
+  "shop": "Modiphius US",
+  "url": "https://modiphius.us/products/star-trek-adventures-star-trek-discovery-2256-2258-campaign-guide-collectors-edition",
+  "reason": "sold out"
+ },
+ {
   "title": "Marvel Multiverse Role-Playing Game",
   "shop": "Modiphius Entertainment",
   "url": "https://modiphius.net/products/marvel-multiverse-role-playing-game",
   "reason": "sold out"
+ },
+ {
+  "title": "Homeworld: Revelations - Gamemaster Screen & Toolkit",
+  "shop": "Modiphius Entertainment",
+  "url": "https://modiphius.net/products/homeworld-gamemaster-toolkit",
+  "reason": "sold out"
+ },
+ {
+  "title": "Mythic Bastionland",
+  "shop": "Bundle of Holding",
+  "url": "https://bundleofholding.com/presents/MythicBastionland",
+  "reason": "page shows something else"
  },
  {
   "title": "Dishonored Gamemaster Toolkit",
@@ -66,45 +84,15 @@
   "reason": "sold out"
  },
  {
+  "title": "John Carter of Mars: Landscape and Location Card Deck",
+  "shop": "Modiphius Entertainment",
+  "url": "https://modiphius.net/products/john-carter-of-mars-landscape-art-location-deck",
+  "reason": "sold out"
+ },
+ {
   "title": "Pathfinder Campaign Setting: The Inner Sea World Guide (PFRPG) Hardcover",
   "shop": "Paizo",
   "url": "https://store.paizo.com/pathfinder-chronicles-campaign-setting-world-guide-the-inner-sea/",
-  "reason": "sold out"
- },
- {
-  "title": "Pathfinder Campaign Setting: Inner Sea Races Hardcover",
-  "shop": "Paizo",
-  "url": "https://store.paizo.com/pathfinder-campaign-setting-inner-sea-races-hardcover/",
-  "reason": "sold out"
- },
- {
-  "title": "Pathfinder Roleplaying Game: Advanced Player's Guide (OGL) Hardcover",
-  "shop": "Paizo",
-  "url": "https://store.paizo.com/pathfinder-roleplaying-game-advanced-player-s-guide/",
-  "reason": "sold out"
- },
- {
-  "title": "Pathfinder Roleplaying Game: Horror Adventures (PFRPG) Hardcover",
-  "shop": "Paizo",
-  "url": "https://store.paizo.com/pathfinder-roleplaying-game-horror-adventures-pfrpg-hardcover/",
-  "reason": "sold out"
- },
- {
-  "title": "Starfinder Pact Worlds",
-  "shop": "Paizo",
-  "url": "https://store.paizo.com/starfinder-pact-worlds/",
-  "reason": "sold out"
- },
- {
-  "title": "Crystal Heart Roleplaying Game",
-  "shop": "Modiphius Entertainment",
-  "url": "https://modiphius.net/products/crystal-heart-roleplaying-game",
-  "reason": "sold out"
- },
- {
-  "title": "Starfinder Alien Archive 4 Hardcover",
-  "shop": "Paizo",
-  "url": "https://store.paizo.com/starfinder-alien-archive-4/",
   "reason": "sold out"
  }
 ]

@@ -1,10 +1,10 @@
 """The site shows only the best deals (user, 28 Dec 2026): the 100 that save the most money.
 
 pick() walks the deals from the biggest saving down and keeps one when all of this holds:
-  - it is not another edition of a deal already kept, and its shop and the digital bundles are under their limits
+  - it is not another version of a product already kept: each product once, in the version that saves the most
   - somebody in the United States can buy it: digital, or its shop delivers there (delivers_to_us)
   - reading it again at its shop, now, confirms product, version, price, old price, stock and format (scraper.recheck)
-  - it has a picture and a real description
+  - it has a picture and a real description; for a bundle, what is included when the shop lists it
   - its price is in US dollars: what a Shopify shop shows a US visitor, else converted and marked approximate
 The site shows what the second reading found, not what the night's reading found. A deal that fails gives its place
 to the next in line, so the list stays at 100 as long as enough deals hold.
@@ -25,8 +25,6 @@ from scraper.common import ROOT, FetchError, fetch, fetch_json, load_shops
 from scraper.recheck import Wrong, look, words
 
 BEST = 100
-PER_SHOP = 15
-DIGITAL_BUNDLES = 20
 US_DELIVERY = ROOT / "data" / "shops" / "us-delivery.json"
 META_DAYS = 30                 # a Shopify shop's delivery countries are asked again after this long
 DESCRIPTION_CHARS = 220
@@ -34,22 +32,13 @@ READERS = 16                   # shops read at the same time
 # US dollars for one unit (European Central Bank, 24 Dec 2026).
 USD_RATES = {"USD": 1, "EUR": 1.0695, "GBP": 1.2775, "CAD": 0.6962, "AUD": 0.6517}
 
-DIGITAL_SHOPS = {"drivethrurpg", "bundle-of-holding", "humble-bundle", "itch"}
-PRINT_WORDS = re.compile(r"\b(hardcover|hardback|softcover|paperback|print|box(?:ed)? set|slipcase|dice|cards?|deck|screen|poster)\b", re.I)
-BUNDLE_WORDS = re.compile(r"\b(bundle|collection|library package|mega-?bundle)\b", re.I)
 EDITION_WORDS = re.compile(
-    r"\b(pdf|hardcover|softcover|paperback|pocket edition|special edition|limited edition|standard edition|collector'?s edition|"
+    r"\+ pdf bundle\b|\b(core rulebook|rulebook|core book|corebook|pdf|hardback|hardcover|softcover|paperback|pocket edition|special edition|limited edition|standard edition|collector'?s edition|"
     r"deluxe|digital|print|roll20|foundry|fantasy grounds|vtt|restock|set|book|the|a|and|for|5e|5th edition|d&d|pf|ose|osr)\b", re.I)
 GERMAN_ETC = re.compile(r"\b(der|die|das|und|ist|ein|eine|für|mit|von|les|des|est|dans|pour|una|los|las|para|della|sono)\b", re.I)
 
 
 # ---------------------------------------------------------------- United States
-
-def is_digital(d):
-    if d["type"] == "physical":
-        return False
-    return d.get("shop_id") in DIGITAL_SHOPS or not PRINT_WORDS.search(d["title"])
-
 
 def load_delivery(path=US_DELIVERY):
     return json.loads(path.read_text()) if path.exists() else {}
@@ -104,12 +93,83 @@ def tidy(text, title=""):
     t = t if rest[:1].islower() else rest or t                # "Gangs of Titan City is a new ..." keeps its subject
     while FILLER.match(t):
         t = FILLER.sub("", t, count=1)
+    # a price inside the shop's text is often an old one and would contradict the card
+    t = " ".join(s for s in re.split(r"(?<=[.!?])\s+", t) if not re.search(r"\$\s?\d(?!.{0,12}million)", s)).strip()
     if len(t) < 40 or SHOP_TEXT.match(t) or EMPTY.match(t) and len(t) < 80 or words(t) <= words(title):
         return None
     if len(t) <= DESCRIPTION_CHARS:                           # the scraper cuts long texts at 300 characters
         return t if t[-1] in ".!?…\"”’')" else t.rsplit(" ", 1)[0].rstrip(" ,;:-–") + "…"
     m = re.match(r"(.{80,%d}[.!?])\s" % DESCRIPTION_CHARS, t)
     return m.group(1) if m else t[:DESCRIPTION_CHARS].rsplit(" ", 1)[0].rstrip(" ,;:-–") + "…"
+
+
+BUNDLE = re.compile(r"\b(bundle|mega-?bundle|package|collection)\b", re.I)
+INCLUDES = re.compile(r"\b(?:contents|includes?|contains?|comes with|you(?:'ll| will)? get)\b(?P<rest>[^<:.!?]{0,60}):?", re.I)
+SAYS = re.compile(r"\b(?:(?:bundle|package|set|collection)\b.{0,40}\b(?:includes|contains)|a collection of|more than \d+|bundle is for|all (?:two|three|four|five|six|seven|eight|nine|ten|\d+))\b", re.I)
+NUMBERS = dict(zip("two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen "
+                   "nineteen twenty".split(), range(2, 21)))
+
+
+def _plain(markup):
+    return re.sub(r"\s+([,.!?])", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup or "")))).strip(" ,;:.\xa0")
+
+
+def _list(items, total=None):
+    """-> "Includes A, B, C and 5 more." within DESCRIPTION_CHARS, or None for fewer than two items."""
+    names = [re.sub(r"(?i)\b(core rulebook|book|kit) \1$", r"\1", re.split(r"[!?] |, plus ", i)[0]) for i in items]
+    names = list(dict.fromkeys(n for n in names if len(n) > 2))
+    total = max(total or 0, len(names))
+    if len(names) < 2 or max(map(len, names)) > 110:          # paragraphs, not a list of things
+        return None
+    kept = []
+    for n in names:
+        if len("Includes " + ", ".join(kept + [n])) > DESCRIPTION_CHARS - 15:
+            break
+        kept.append(n)
+    if not kept:
+        return None
+    left = total - len(kept)
+    comma = "; " if any("," in n for n in kept) else ", "     # "Level 1, A-F" is one thing, not two
+    return "Includes " + (comma.join(kept) + f" and {left} more." if left else comma.join(kept[:-1]) + f" and {kept[-1]}.")
+
+
+def contents(d, about, body):
+    """What a bundle holds, from the list in the shop's own text; None when the shop gives no list or this is no bundle."""
+    if d.get("shop_id") == "bundle-of-holding":
+        m = re.search(r"For just\s*(?:<[^>]+>\s*)*US\$.*?(?::</p>\s*<ul>.*?</ul>|</p>)", body, re.S)
+        if not m:
+            return None
+        count = re.search(r"you get (?:all )?(?:<em>)?(\w+)", m.group(0))
+        titles = re.findall(r"<a\b[^>]*>(.*?)</a>", m.group(0).split("including", 1)[-1], re.S)
+        return _list([_plain(t) for t in titles], NUMBERS.get(count.group(1).lower()) if count else None)
+    if d["type"] != "bundle" and not BUNDLE.search(d["title"]):
+        return None
+    text = re.sub(r"<!--.*?-->", " ", about or "", flags=re.S)
+    for m in INCLUDES.finditer(text):
+        after = text[m.end():]
+        ul = re.match(r"\s*(?:</?(?:p|strong|b|em|i|span|h\d|br|div|meta)\b[^>]*>\s*|:\s*)*<ul\b[^>]*>(.*)", after, re.S | re.I)
+        if ul:
+            items, depth = [], 0                              # only the list's own lines, not the lists inside them
+            for tag in re.finditer(r"<(/?)(ul|ol|li)\b[^>]*>([^<]*(?:<(?!/?(?:ul|ol|li)\b)[^<]*)*)", "<ul>" + ul.group(1), re.S | re.I):
+                closing, name, inner = tag.groups()
+                if name.lower() != "li":
+                    depth += -1 if closing else 1
+                    if not depth:
+                        break
+                elif not closing and depth == 1:
+                    items.append(_plain(inner))
+            found = _list(items)
+        else:                                                 # "This bundle contains <a>X</a>, <a>Y</a> and <a>Z</a>."
+            sentence = re.split(r"</p>|</div>", (m.group("rest") or "") + after, maxsplit=1)[0]
+            linked = re.search(r"<(?:a|em)\b", sentence)
+            line = re.sub(r"^(?:the|both|all)\b", "", _plain(sentence).split(". ")[0]).strip()
+            parts = [re.sub(r"^and ", "", p.strip()) for p in line.split(",")]
+            found = _list(parts) if linked and len(parts) > 2 and max(map(len, parts)) < 60 else None
+        if found:
+            return found
+    says = [t for t in re.split(r"(?<=[.!?])\s+", _plain(re.sub(r"</(?:p|h\d|li|div)>", ". ", text)).replace("!.", "!").replace("..", "."))
+            if SAYS.search(t) and "$" not in t and 40 <= len(t) <= DESCRIPTION_CHARS]
+    return re.sub(r"\W*[:;]\W*$", ".", says[0]) if says else None
 
 
 def describe(d, body):
@@ -135,29 +195,9 @@ def edition_key(title):
     return " ".join(re.findall(r"[a-z0-9]+", t)) or title.lower()
 
 
-def _bundle(d, digital):
-    return digital and (d["type"] == "bundle" or bool(BUNDLE_WORDS.search(d["title"])))
-
-
-class _Limits:
-    """One edition of a book, so many deals per shop, so many digital bundles."""
-
-    def __init__(self):
-        self.editions, self.shops, self.bundles = set(), collections.Counter(), 0
-
-    def refuse(self, d, digital):
-        if edition_key(d["title"]) in self.editions:
-            return "another edition of a deal in the list"
-        if self.shops[d["shop_id"]] >= PER_SHOP:
-            return f"over {PER_SHOP} from one shop"
-        if _bundle(d, digital) and self.bundles >= DIGITAL_BUNDLES:
-            return f"over {DIGITAL_BUNDLES} digital bundles"
-        return None
-
-    def add(self, d, digital):
-        self.editions.add(edition_key(d["title"]))
-        self.shops[d["shop_id"]] += 1
-        self.bundles += _bundle(d, digital)
+def product_key(d):
+    """One product, whatever its version. A bundle named after a game ("Rogue Trader") is not that game's rulebook."""
+    return ("bundle: " if d.get("source") == "bundle-page" else "") + edition_key(d["title"])
 
 
 def _foreign(d):
@@ -167,11 +207,11 @@ def _foreign(d):
 
 def _look_ahead(deals, size, check):
     """Read the deals that would be the list if every one held, all shops at the same time (one request at a time per shop)."""
-    limits, first = _Limits(), []
+    products, first = set(), []
     for d in deals:
-        digital = is_digital(d)
-        if len(first) < size and not limits.refuse(d, digital) and not _foreign(d):
-            limits.add(d, digital)
+        key = product_key(d)
+        if len(first) < size and key not in products and not _foreign(d):
+            products.add(key)
             first.append(d)
     with concurrent.futures.ThreadPoolExecutor(max_workers=READERS) as pool:
         list(pool.map(check, first))
@@ -183,7 +223,7 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
     now = now or datetime.datetime.now(datetime.timezone.utc)
     known = load_delivery() if known is None else known
     shops = load_shops() if shops is None else shops
-    out, why, limits, looked = [], collections.Counter(), _Limits(), {}
+    out, why, products, looked = [], collections.Counter(), set(), {}
 
     def check(d):
         if d["url"] not in looked:
@@ -201,7 +241,8 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
         if len(out) >= size:
             break
         d = raw[e["url"]]
-        problem = limits.refuse(d, is_digital(d)) or ("not in English" if _foreign(d) else None)
+        key = product_key(d)
+        problem = "another version of a deal in the list" if key in products else "not in English" if _foreign(d) else None
         if problem:
             why[problem] += 1
             continue
@@ -213,11 +254,10 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
             if failed is not None:
                 failed.append({"title": d["title"], "shop": d.get("shop"), "url": d["url"], "reason": reason})
             continue
-        problem = limits.refuse(d, not seen.printed)     # the shop's own word on the format can differ from our guess
-        if not problem and seen.printed:
+        if seen.printed:
             ships = delivers_to_us(d, known, date, data)
             problem = None if ships else "no delivery to the United States" if ships is False else "delivery to the United States unknown"
-        summary = None if problem else describe(d, seen.body)
+        summary = None if problem else contents(d, seen.about, seen.body) or describe(d, seen.body)
         if problem or not summary:
             why[problem or "no description"] += 1
             continue
@@ -227,6 +267,6 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
                         summary=summary, format=seen.version, ends=seen.ends, verified="page" if seen.body else "source",
                         price_seen=True if seen.body else None,
                         type="physical" if seen.printed else "bundle" if d["type"] == "bundle" else "sale"))
-        limits.add(d, not seen.printed)
+        products.add(key)
     out.sort(key=lambda e: -e["saved_usd"])
     return out, why

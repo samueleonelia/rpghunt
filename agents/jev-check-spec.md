@@ -15,8 +15,8 @@ Code: `scraper/check.py` (runner), `scraper/jev.py` (client wrapper), `scraper/h
 One request per batch of 20 deals. State: `{"products": [{"title", "shop", "product_type", "tags", "categories", "vendor", "format"}...]}` (from the deal and its `hints`). One Noul per product:
 
 - instructions: "Is `products[i]` a tabletop roleplaying game product?"
-- criteria.true: "A rulebook, core book, adventure, campaign, supplement, setting book, bestiary, zine, quickstart, starter set, or a bundle of these, in print, PDF or as a VTT module, used to play a tabletop roleplaying game."
-- criteria.false: "Anything else: miniatures and wargame models or rules, board games, card games, dice, dice trays, GM screens, maps, tokens, card decks, notebooks, journals and stationery, apparel, pins, posters, art books, novels and fiction, video games, STL files, gift cards, software, or books about other subjects."
+- criteria.true: "A rulebook, core book, adventure, campaign, supplement, setting book, bestiary, zine, quickstart, starter set, or a bundle of these, in print, PDF or as a VTT module, used to play a tabletop roleplaying game. An accessory made for playing a tabletop roleplaying game counts too: a game master screen, maps, a character sheet pad, or cards that go with an RPG."
+- criteria.false: "Anything else: miniatures and wargame models or rules, board games, card games, dice, dice trays, plain tokens, ordinary notebooks and stationery, apparel, pins, posters, art books, novels and fiction, video games, STL files, gift cards, software, or books about other subjects."
 
 Policy (code): p >= 0.70 RPG; p < 0.30 drop; between: stage B decides with the page (ask again with page text).
 
