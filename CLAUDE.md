@@ -11,6 +11,7 @@ Words are defined in `CONTEXT.md`. The big decisions, with reasons and rejected 
 - 2026-12-29: **What counts as a deal** (user). Any discount the shop still offers, however long it has run and even if it was cheaper before, on any version, preorders included, at a price visible through our link (no codes or memberships). Shipping is not counted. Cards stay simple: no "Preorder" or "compared with buying separately" notes; bundles say what is included.
 - 2026-12-29: **No limits per shop or on digital bundles; each product once, in the version that saves the most** (user). Replaces the limits in the 28 Dec entry below.
 - 2026-12-29: **Accessories made for tabletop RPGs (screens, maps) may be listed; dice, clothing and novels may not** (user). Free products compete like any other deal, so the site no longer promises "free games".
+- 2026-12-29: **A shop that refuses the cloud may be read from the Mac, under our own robot name; no disguises, no solving human checks. When a block keeps us from checking a deal that would be in the 100, tell the user** (user). See `adr/0004`.
 - 2026-12-29: **Always exactly 100 deals (as long as enough valid ones exist), and every one correct** (user). Just before publishing, each deal is read again at its shop (`scraper/recheck.py`): product, version, price, old price, stock, end date, printed or digital. What fails is replaced by the next in line; what cannot be read again (itch.io) is not shown. Refused deals are in `data/deals/second-check-<date>.json` and in the daily report.
 - 2026-12-28: **The site shows only the 100 best deals** (user): ranked by money saved, each with a picture, a description and a page that opens, and only what people in the United States can buy and get delivered. All prices in US dollars for now. Rules in `scraper/best.py` (its first limits per shop and on bundles were dropped on 29 Dec); where shops deliver in `data/shops/us-delivery.json`. Finding deals stays unlimited: the 100 are picked from everything we read.
 - 2026-12-28: **The top bar shows the deal that ends first, with the amount saved, never a percentage** (user). Only end dates the shop gives. Without any, it shows the biggest saving.
@@ -71,7 +72,8 @@ Update with `npx impeccable update`.
 - **Good bot: never bypass a block.** The goal is a good relationship with the shops (future
   partners and affiliate programs). The scraper names itself (`RPGHuntBot`), obeys `robots.txt`,
   and never gets around a bot wall (no fake browser identity, no unblocker services, no proxies to
-  hide). Reading a JavaScript page with a real browser is fine; that is not a block. Every site
+  hide). Reading from the Mac a shop that refuses the cloud machine is allowed (29 Dec 2026, `adr/0004`).
+  Reading a JavaScript page with a real browser is fine; that is not a block. Every site
   that blocks us is recorded in `data/shops/blocked-sites.json` and listed in the daily report.
   Decided by the user 2026-10-21 ("for now"; revisit case by case if a big shop blocks us).
 
