@@ -21,7 +21,7 @@ An aid made for a tabletop roleplaying game, such as a game master screen or a m
 _Avoid_: Extra, add-on
 
 **Version**:
-One form in which a product is sold, such as hardcover, softcover or PDF. A discount on a single version is a deal on that version only.
+One form in which a product is sold, such as hardcover, PDF, a virtual tabletop edition or the same book for another game system. All versions are one product, and a discount on a single version is a deal on that version only.
 _Avoid_: Variant, format, option
 
 **Old price**:
@@ -33,7 +33,7 @@ The old price minus the current price, in US dollars, before shipping and tax. A
 _Avoid_: Discount, markdown
 
 **Bundle**:
-Several RPG products sold together at one price.
+Several RPG products sold together at one price. It is a product of its own, separate from the products in it.
 _Avoid_: Pack, collection
 
 **Preorder**:
