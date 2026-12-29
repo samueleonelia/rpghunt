@@ -58,6 +58,7 @@ class Seen:
     version: str = None      # "Hardcover", "Book + PDF"; None when the product comes in one version
     ends: str = None
     body: str = ""
+    about: str = ""         # the shop's own product text (HTML)
 
 
 def refuses_robots(url):
@@ -117,16 +118,20 @@ def prices_shown(text):
     return {normalize_money(x) for x in found}
 
 
-def _on_page(d, body, url, now, was):
-    """The page is this product and shows both prices, outside the blocks of related products."""
+def _on_page(d, body, url, now, was, slack=0.0):
+    """The page is this product and shows both prices, outside the blocks of related products. -> the prices it shows.
+    slack: cents the two may differ by, for shops that convert their prices to dollars."""
     want = words(d["title"])
     if len(want & words(names_on(body))) < min(2, len(want)):
         raise Wrong("page shows something else")
     shown = prices_shown(trim(body, url)["text"])
-    if now not in shown:
-        raise Wrong("price not on its page")
-    if was not in shown:
-        raise Wrong("old price not on its page")
+
+    def seen(price, reason):
+        near = min(shown, key=lambda x: abs(x - price), default=None)
+        if near is None or abs(near - price) > slack + 1e-9:
+            raise Wrong(reason)
+        return near
+    return seen(now, "price not on its page"), seen(was, "old price not on its page")
 
 
 def _discount(now, was):
@@ -156,7 +161,8 @@ def _shopify(d, load):
     m = re.search(r'Shopify\.currency\s*=\s*\{[^}]*"active"\s*:\s*"([A-Z]{3})"', body)
     if not m:
         raise Wrong("currency not stated")
-    _on_page(d, body, url, now, was)
+    rate = re.search(r'Shopify\.currency\s*=\s*\{[^}]*"rate"\s*:\s*"([\d.]+)"', body)
+    now, was = _on_page(d, body, url, now, was, slack=0.03 if rate and float(rate.group(1)) != 1 else 0.0)
     text = f"{d['title']} {name or ''}"
     only_pdf = re.fullmatch(r"\s*(?:pdf|digital|e-?book)(?: only| version| edition)?\s*", name or "", re.I)
     printed = not only_pdf and (bool(v.get("requires_shipping")) or bool(PRINT.search(text)) and not DIGITAL.search(text))
@@ -244,7 +250,7 @@ def _drivethrurpg(d, load):
     o = min(same, key=lambda o: money(o.get("price")) or 0)
     now, was = money(o.get("price")), money(o.get("msrp"))
     _discount(now, was)
-    return Seen(now, was, "USD", o.get("type") != "digital", d["url"], o.get("optionValueName")), None
+    return Seen(now, was, "USD", o.get("type") != "digital", d["url"], o.get("optionValueName")), (a.get("description") or {}).get("description")
 
 
 def _bundle(d, load, now_utc):
@@ -298,4 +304,5 @@ def look(d, now=None, load=fetch, shops=None):
     if ELSEWHERE.search(html_lib.unescape(about)):
         raise Wrong("only for other countries")
     seen.ends = seen.ends or d.get("ends")
+    seen.about = text or ""
     return seen

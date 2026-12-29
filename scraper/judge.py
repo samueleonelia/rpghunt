@@ -7,6 +7,7 @@ list    DIR/<nn>.txt, one product per line. Only products with no earlier RPG an
         report) are listed: a price change does not turn a book into a board game. One exception: a deal
         that saves BIG_SAVING or more and that Jev only found likely is asked once more, because it can reach
         the 100 on the site (2026-12-29: a miniatures game was number 14 on a Jev answer of 0.91).
+        And a refusal given under older rules is asked once more when it saves that much (see RULES).
         A Claude agent reads agents/judge-brief.md and writes DIR/<nn>.answers: one line per product,
         "<number> y", "<number> n" or "<number> u" (unsure).
 check   refuses to run while an answer is missing. Writes the same files as scraper.check. Code still keeps
@@ -33,6 +34,9 @@ PER_FILE = 250
 ANSWERS = {"y": 0.95, "n": 0.05, "u": 0.5}
 MODEL = "claude-sonnet"
 BIG_SAVING = 15              # in the shop's own currency
+# Raise this when agents/judge-brief.md starts accepting something it refused. 2 (29 Dec 2026): accessories made for
+# RPGs, such as screens and maps, are in. Each answer keeps the number of the rules it was given under.
+RULES = 2
 LIMITED_FREE_SHOPS = {"itch"}        # an itch.io sale always has an end, so a price of 0 there is a giveaway
 
 
@@ -53,20 +57,37 @@ def known_answers(memory, folder=REPORTS):
     return known
 
 
-def ask_again(deal, p):
-    """A big saving resting on an older answer that was neither a clear yes nor Claude's own."""
+def answered_by_these_rules(memory, folder=REPORTS):
+    """The links whose answer was given under RULES or later."""
+    out = {k for k, m in memory.items() if (m.get("check") or {}).get("rules", 1) >= RULES}
+    for path in folder.glob("check-report-2*.json"):
+        try:
+            rows = json.loads(path.read_text()).get("deals", [])
+        except ValueError:
+            continue
+        out |= {norm_url(d["url"]) for d in rows if (d.get("check") or {}).get("rules", 1) >= RULES}
+    return out
+
+
+def ask_again(deal, p, current=False):
+    """A big saving resting on an older answer that was neither a clear yes nor Claude's own, or refused under
+    older rules (`current`: the answer was given under today's)."""
     saving = (deal.get("price_was") or 0) - (deal.get("price_now") or 0)
-    return p is not None and saving >= BIG_SAVING and check.THRESHOLDS["rpg_no"] <= p < ANSWERS["y"] and p != ANSWERS["u"]
+    if p is None or saving < BIG_SAVING:
+        return False
+    if p < check.THRESHOLDS["rpg_no"]:
+        return not current
+    return p < ANSWERS["y"] and p != ANSWERS["u"]
 
 
-def to_judge(raw, date, memory, known, rpg_only=()):
+def to_judge(raw, date, memory, known, rpg_only=(), current=()):
     """The deals that need an answer, one per link, in a stable order."""
     out = {}
     for d in raw:
         key = norm_url(d["url"])
         if check.code_check(d, date) or d.get("shop_id") in rpg_only:
             continue
-        if (check.recall(memory, d) or key in known) and not ask_again(d, known.get(key)):
+        if (check.recall(memory, d) or key in known) and not ask_again(d, known.get(key), key in current):
             continue
         out.setdefault(key, d)
     return [out[k] for k in sorted(out)]
@@ -146,6 +167,8 @@ def judge_deals(deals, date, answers, history, memory, leads=None, rpg_only=(), 
             seen = dict(d, source="shopify-api") if check.is_page_sourced(d) else d     # price read tonight
             decision, reasons, chk = check.decide(seen, p, offer, None, history.facts(d, date), lead=lead)
             res = {"decision": decision, "stage": "A" if p < check.THRESHOLDS["rpg_no"] else "B", "reasons": reasons, "check": {**chk, "rpg_stage_a": round(p, 3)}}
+            if norm_url(d["url"]) in fresh:
+                res["check"]["rules"] = RULES
         results.append(res)
         check.remember(memory, d, date, res)
     return results, stats
@@ -170,7 +193,7 @@ def main(argv=None):
     rpg_only = {s["id"] for s in load_shops() if s.get("rpg_only")}
 
     if args.what == "list":
-        deals = to_judge(raw, args.date, memory, known, rpg_only)
+        deals = to_judge(raw, args.date, memory, known, rpg_only, answered_by_these_rules(memory))
         write_lists(deals, folder)
         print(f"{len(raw)} deals, {len(deals)} to judge, in {len(list(folder.glob('*.txt')))} list(s): {folder}")
         return 0
