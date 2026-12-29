@@ -46,9 +46,24 @@ class Ranking(unittest.TestCase):
         out, why = pick([raw(1, title="The Blight PDF (5e)"), raw(2, title="The Blight PDF (PF)")])
         self.assertEqual(len(out), 1)
 
-    def test_shop_limit(self):
-        out, _ = pick([raw(n, shop_id="one") for n in range(best.PER_SHOP + 3)])
-        self.assertEqual(len(out), best.PER_SHOP)
+    def test_no_limit_per_shop_or_for_bundles(self):
+        deals = [raw(n, shop_id="one", title=f"Bundle {n} of the valley PDF") for n in range(40)]
+        self.assertEqual(len(pick(deals)[0]), 40)
+
+    def test_the_version_that_saves_most_is_the_one_shown(self):
+        out, why = pick([raw(1, title="The Blight PDF", price_was=30.0), raw(2, title="The Blight Deluxe PDF", price_was=90.0)])
+        self.assertEqual([d["saved_usd"] for d in out], [80.0])
+        self.assertEqual(why["another version of a deal in the list"], 1)
+
+
+    def test_one_product_in_many_versions(self):
+        def key(title, source="shopify-api"):
+            return best.product_key({"title": title, "source": source})
+        for a, b in (("Dune: Adventures in the Imperium | Roll20 VTT", "Dune - Adventures in the Imperium – Core Rulebook Standard Edition"),
+                     ("Tome of Beasts 1 (2023) Limited Edition + PDF Bundle", "Tome of Beasts 1 Limited Edition (2023)")):
+            self.assertEqual(key(a), key(b))
+        self.assertNotEqual(key("Rogue Trader", "bundle-page"), key("Rogue Trader Core Rulebook"))
+        self.assertNotEqual(key("The Necromancer's Game: Player's Handbook"), key("The Necromancer's Game: Game Master's Guide"))
 
 
 class UnitedStates(unittest.TestCase):
@@ -102,9 +117,31 @@ class SecondReading(unittest.TestCase):
         self.assertEqual((out, why["check failed (RuntimeError)"]), ([], 1))
 
 
+class Bundles(unittest.TestCase):
+    d = {"type": "bundle", "title": "Valley Bundle", "shop_id": "s"}
+
+    def test_the_shops_list_is_what_the_card_says(self):
+        about = "<p>All of it!</p><p>This bundle includes:</p> <ul><li>Core Book</li><li>Maps <ul><li>North</li></ul></li><li>GM Screen</li></ul><ul><li>Other</li></ul>"
+        self.assertEqual(best.contents(self.d, about, ""), "Includes Core Book, Maps and GM Screen.")
+        self.assertEqual(best.contents(self.d, "<p>It contains <a>Auspex</a>, <a>Belluae</a>, and <a>Deadline</a>. Buy it.</p>", ""),
+                         "Includes Auspex, Belluae and Deadline.")
+        self.assertRegex(best.contents(self.d, "Contents: <ul>" + "".join(f"<li>Volume number {n} of the long saga</li>" for n in range(30)) + "</ul>", ""),
+                         r"^Includes .* and 2\d more\.$")
+
+    def test_a_bundle_of_holding(self):
+        page = ('<p>For just <strong>US$20</strong> you get all <em>four</em> titles (retail value <strong>$90</strong>), including <a><em>Core</em></a>, '
+                '<a><em>Screen</em></a> and these:</p>\n<ul><li><a>Atlas</a></li></ul><p><a>Not in it</a></p>')
+        self.assertEqual(best.contents(dict(self.d, shop_id="bundle-of-holding"), "", page), "Includes Core, Screen, Atlas and 1 more.")
+
+    def test_no_list_or_no_bundle(self):
+        self.assertIsNone(best.contents(self.d, "<p>The best gift for a gamer.</p>", ""))
+        self.assertIsNone(best.contents(dict(self.d, type="sale", title="Core Book"), "Contents: <ul><li>One</li><li>Two</li></ul>", ""))
+
+
 class Description(unittest.TestCase):
     def test_notes_and_empty_phrases_are_not_descriptions(self):
         self.assertEqual(best.tidy("Note: This product is designed for the 2014 edition. " + TEXT), TEXT)
+        self.assertEqual(best.tidy(TEXT + " Normal price $96, now $60!"), TEXT)
         for text in ("By Atlas Games Shop.", "PDF bundle of RPG books.", "", None, "Maps, Hardcover, Player Options."):
             self.assertIsNone(best.tidy(text))
 

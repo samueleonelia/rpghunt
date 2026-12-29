@@ -3,8 +3,9 @@
 You get a numbered list of shop products, one per line. For each one decide if it is a tabletop roleplaying game product.
 
 - `y`: a rulebook, core book, adventure, campaign, supplement, setting book, bestiary, zine, quickstart, starter set, or a bundle of these, in print, PDF or as a VTT module, used to play a tabletop roleplaying game. Solo and journaling RPGs count. A bundle that is mainly such books still counts when it also has dice or other extras.
-- `n`: anything else: miniatures and wargame models or rules, board games, card games, dice, dice trays, GM screens, maps, tokens, card decks, notebooks, journals and stationery, clothing, pins, posters, art books, novels and fiction, video games, STL files, stock art, paper miniatures, gift cards, software, books about other subjects.
-- "tagged TTRPG by its author": on itch.io the maker filed it under tabletop roleplaying games. With that tag, an evocative title alone is enough for `y`; answer `n` when the title says it is one of the things in the `n` list (a map pack, tokens, dice, a board game), and `u` when title and tag pull apart.
+- `y` too: an accessory made for playing a tabletop roleplaying game: a game master screen, maps and battle maps, a character sheet pad or character journal, spell, item, monster or condition cards that go with an RPG. It must be made for RPGs: say so in the line, or be plain from the game it names.
+- `n`: anything else: miniatures and wargame models or rules, board games, card games, dice, dice trays, bags and towers, plain tokens, ordinary notebooks and stationery, clothing, pins, posters, art books, novels and fiction, video games, STL files, stock art, paper miniatures, gift cards, software, books about other subjects.
+- "tagged TTRPG by its author": on itch.io the maker filed it under tabletop roleplaying games. With that tag, an evocative title alone is enough for `y`; answer `n` when the title says it is one of the things in the `n` list (tokens, dice, a board game), and `u` when title and tag pull apart.
 - `u`: the line does not say enough to tell. Use it only when a careful person could not tell either.
 
 Rules:

@@ -33,7 +33,8 @@ class Lists(unittest.TestCase):
         big = feed_deal(url=url(0), price_was=60.0, price_now=30.0)
         key = norm_url(url(0))
         asked = {p: bool(judge.to_judge([big], DATE, {}, {key: p})) for p in (0.05, 0.5, 0.91, 0.95, 0.98)}
-        self.assertEqual(asked, {0.05: False, 0.5: False, 0.91: True, 0.95: False, 0.98: False})
+        self.assertEqual(asked, {0.05: True, 0.5: False, 0.91: True, 0.95: False, 0.98: False})
+        self.assertEqual(judge.to_judge([big], DATE, {}, {key: 0.05}, current={key}), [])      # refused under today's rules
         small = feed_deal(url=url(0), price_was=20.0, price_now=10.0)
         self.assertEqual(judge.to_judge([small], DATE, {}, {key: 0.91}), [])
 

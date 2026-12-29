@@ -583,3 +583,15 @@
 - DriveThruRPG pages (they refuse robots): product data only.
 - Delivery to the United States of one product: shops state it for the whole shop.
 - A price that changes after the update, until the next one.
+
+## 2026-12-29: Only money saved decides the 100
+
+**Done** (rules confirmed by the user, see CLAUDE.md)
+- `scraper/best.py`: no more limits per shop or for digital bundles. Each product once, in the version that saves the most (`product_key`): a core rulebook, its PDF and its Roll20 edition are one product.
+- Accessories made for tabletop RPGs (screens, maps, spell cards) count; dice, clothing, novels and board games do not. Changed in the briefs in `agents/` and in `scraper/check.py`.
+- `scraper/judge.py`: `RULES` numbers the brief. A refusal given under older rules is asked once more when the deal saves 15 or more. 620 asked today, 89 accepted, 526 refused again, 5 unsure.
+- Bundle cards say what is included when the shop lists it (`best.contents`). Sentences with a price are left out of descriptions: they were often older than the price on the card.
+- A shop that converts its prices to dollars may differ by 3 cents between its data and its page.
+- "free games" is out of the site's description.
+
+**Result:** 100 deals, 25 of them new; the smallest saving goes from $19.99 to $24.99. Hit Point Press has 25, DriveThruRPG 23.
