@@ -22,7 +22,7 @@ import urllib.parse
 
 from scraper.check import not_english
 from scraper.common import ROOT, FetchError, fetch, fetch_json, load_shops
-from scraper.recheck import Wrong, look, words
+from scraper.recheck import BLOCKS, Wrong, look, words
 
 BEST = 100
 US_DELIVERY = ROOT / "data" / "shops" / "us-delivery.json"
@@ -45,7 +45,8 @@ def load_delivery(path=US_DELIVERY):
 
 
 def delivers_to_us(d, known, date, load=fetch_json):
-    """-> True, False, or None when nobody knows. `known` is us-delivery.json; Shopify answers are added to it."""
+    """-> True, False, or None when nobody knows. `known` is us-delivery.json; Shopify answers are added to it.
+    Raises Wrong when nobody knows because the shop refused our robot."""
     sid = d["shop_id"]
     row = known.get(sid)
     if d.get("source") == "shopify-api" and (row is None or row.get("via") == "meta.json" and
@@ -54,7 +55,9 @@ def delivers_to_us(d, known, date, load=fetch_json):
         url = f"{p.scheme}://{p.netloc}/meta.json"
         try:
             countries = load(url).get("ships_to_countries") or []
-        except (FetchError, ValueError, AttributeError):
+        except (FetchError, ValueError, AttributeError) as e:
+            if not row and getattr(e, "kind", None) in BLOCKS:
+                raise Wrong(f"delivery page does not open ({e.kind})", blocked=True)
             return row["ships"] if row else None
         row = known[sid] = {"ships": bool({"US", "*"} & set(countries)), "via": "meta.json", "source": url, "checked": date}
     return row["ships"] if row else None
@@ -219,7 +222,7 @@ def _look_ahead(deals, size, check):
 
 def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=fetch_json, shops=None, failed=None):
     """entries: site deals with saved_usd; raw: {url: the scraper's deal}. -> (best deals, Counter of why others are out).
-    failed: a list that gets one {title, shop, url, reason} for every deal the second reading refused."""
+    failed: a list that gets one {title, shop, url, saved_usd, reason, blocked} for every deal the second reading refused."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     known = load_delivery() if known is None else known
     shops = load_shops() if shops is None else shops
@@ -235,6 +238,13 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
                 looked[d["url"]] = Wrong(f"check failed ({type(e).__name__})")
         return looked[d["url"]]
 
+    def refuse(e, reason, blocked=False):
+        why[reason] += 1
+        if failed is not None:
+            d = raw[e["url"]]
+            failed.append({"title": d["title"], "shop": d.get("shop"), "url": d["url"], "saved_usd": e["saved_usd"],
+                           "reason": reason, "blocked": blocked})
+
     ranked = sorted((e for e in entries if e.get("saved_usd")), key=lambda e: (-e["saved_usd"], e["id"]))
     _look_ahead([raw[e["url"]] for e in ranked], size, check)
     for e in ranked:
@@ -249,13 +259,17 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
         seen = check(d)
         rate = None if isinstance(seen, Wrong) else USD_RATES.get(seen.currency)
         if isinstance(seen, Wrong) or not rate:
-            reason = str(seen) if isinstance(seen, Wrong) else "currency we cannot convert"
-            why[reason] += 1
-            if failed is not None:
-                failed.append({"title": d["title"], "shop": d.get("shop"), "url": d["url"], "reason": reason})
+            if isinstance(seen, Wrong):
+                refuse(e, str(seen), seen.blocked)
+            else:
+                refuse(e, "currency we cannot convert")
             continue
         if seen.printed:
-            ships = delivers_to_us(d, known, date, data)
+            try:
+                ships = delivers_to_us(d, known, date, data)
+            except Wrong as wrong:
+                refuse(e, str(wrong), wrong.blocked)
+                continue
             problem = None if ships else "no delivery to the United States" if ships is False else "delivery to the United States unknown"
         summary = None if problem else contents(d, seen.about, seen.body) or describe(d, seen.body)
         if problem or not summary:
