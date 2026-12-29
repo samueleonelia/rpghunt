@@ -5,12 +5,20 @@ A daily list of the 100 best deals on tabletop RPG products that people in the U
 ## Language
 
 **Deal**:
-An RPG product on sale now at a shop for less than that shop's own old price. It stays a deal for as long as the shop keeps the offer, however long that is.
+An RPG product on sale now for less than the shop's own old price, at a price anyone sees by opening the link. It stays a deal for as long as the shop keeps the offer, however long that is.
 _Avoid_: Offer, promo, bargain
 
+**The 100**:
+The deals shown on the site: the ones with the biggest savings that day. Always 100 when that many correct deals exist.
+_Avoid_: Top deals, featured deals
+
 **RPG product**:
-Something made for playing a tabletop roleplaying game, such as a rulebook, an adventure, a boxed set, a PDF or a virtual tabletop version. Clothing, novels and board games are not RPG products.
+Something made for playing a tabletop roleplaying game, such as a rulebook, an adventure, a boxed set, a virtual tabletop version or an accessory. Clothing, novels and board games are not RPG products.
 _Avoid_: Item, merch
+
+**Accessory**:
+An aid made for a tabletop roleplaying game, such as a game master screen or a map. Dice are not listed.
+_Avoid_: Extra, add-on
 
 **Version**:
 One form in which a product is sold, such as hardcover, softcover or PDF. A discount on a single version is a deal on that version only.
