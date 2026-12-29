@@ -1,4 +1,5 @@
 import datetime
+import json
 import unittest
 from unittest import mock
 
@@ -10,24 +11,30 @@ TEXT = "A complete campaign in a haunted valley, with maps, monsters and forty n
 
 
 def raw(n, **kw):
-    d = {"type": "sale", "title": f"Quest number {n} of the valley", "shop_id": f"shop{n}", "source": "recipe", "price_now": 10.0,
+    d = {"type": "sale", "title": f"Quest number {n} of the valley PDF", "shop_id": f"shop{n}", "source": "recipe", "price_now": 10.0,
          "price_was": 50.0, "currency": "USD", "url": f"https://shop{n}.example/p", "hints": {"description": TEXT},
          "checked_at": "2026-12-28T02:00:00+00:00"}
     d.update(kw)
     return d
 
 
-def page(title, extra=""):
-    return mock.Mock(body=f"<title>{title}</title>{extra}".encode(), encoding="utf-8")
+def page(title, now=10.0, was=50.0, currency="USD", weight=0):
+    """A product page as Paizo's: the shop's data in a script, the same prices in the text."""
+    data = {"product_attributes": {"instock": True, "purchasable": True, "weight": {"value": weight}, "price": {
+        "without_tax": {"value": now, "currency": currency}, "rrp_without_tax": {"value": was, "currency": currency}}}}
+    return mock.Mock(body=f"""<html><head><title>{title}</title></head><body><h1>{title}</h1><b class="price">${now:.2f}</b> <s>${was:.2f}</s>
+        <script>var BCData = {json.dumps(data)};</script></body></html>""".encode(), encoding="utf-8")
 
 
 def pick(deals, load=None, data=None, known=None, **kw):
     entries = [{"type": d["type"], "id": d["url"], "url": d["url"], "title": d["title"], "saved_usd": d["price_was"] - d["price_now"]} for d in deals]
-    titles = {d["url"]: d["title"] for d in deals}
-    was = {d["url"]: d["price_was"] for d in deals}
-    load = load or (lambda u: page(titles[u.split("?")[0]], f"<body><h1>{titles[u.split('?')[0]]}</h1><s>${was[u.split('?')[0]]:.2f}</s></body>"))
-    return best.pick(entries, {d["url"]: d for d in deals}, "2026-12-28", now=NOW, known={} if known is None else known,
-                     page=load, data=data or mock.Mock(side_effect=FetchError("dead", "x", "no")), **kw)
+    by_url = {d["url"]: d for d in deals}
+
+    def shown(url):
+        d = by_url[url]
+        return page(d["title"], d["price_now"], d["price_was"], d["currency"], weight=1 if d["type"] == "physical" else 0)
+    return best.pick(entries, by_url, "2026-12-28", now=NOW, known={} if known is None else known, page=load or shown,
+                     data=data or mock.Mock(side_effect=FetchError("dead", "x", "no")), shops=[], **kw)
 
 
 class Ranking(unittest.TestCase):
@@ -36,7 +43,7 @@ class Ranking(unittest.TestCase):
         self.assertEqual([d["saved_usd"] for d in out], [100.0, 50.0])
 
     def test_one_edition_of_a_book(self):
-        out, why = pick([raw(1, title="The Blight (5e)"), raw(2, title="The Blight (PF)")])
+        out, why = pick([raw(1, title="The Blight PDF (5e)"), raw(2, title="The Blight PDF (PF)")])
         self.assertEqual(len(out), 1)
 
     def test_shop_limit(self):
@@ -53,14 +60,20 @@ class UnitedStates(unittest.TestCase):
         self.assertEqual([d["title"] for d in out], [deals[0]["title"]])
         self.assertEqual((why["no delivery to the United States"], why["delivery to the United States unknown"]), (1, 2))
 
-    def test_shopify_shops_say_where_they_deliver_and_what_a_us_visitor_pays(self):
+    def test_shopify_shops_say_where_they_deliver(self):
         d = raw(1, type="physical", source="shopify-api", currency="CAD", price_now=15.0, price_was=74.0)
+        variant = {"id": 1, "title": "Default Title", "price": 997, "compare_at_price": 5000, "available": True, "requires_shipping": True}
 
-        def data(url):
-            if url.endswith("/meta.json"):
-                return {"ships_to_countries": ["CA", "US"]}
-            return {"product": {"variants": [{"title": "Default Title", "price": "9.97", "compare_at_price": "50.00", "price_currency": "USD"}]}}
-        out, _ = pick([d], data=data)
+        def load(url):
+            if ".js?" in url:
+                return mock.Mock(body=json.dumps({"title": d["title"], "variants": [variant]}).encode())
+            p = page(d["title"], 9.97, 50.0)
+            p.body += b'<script>Shopify.currency = {"active":"USD","rate":"1.0"};</script>'
+            return p
+        for country, count in (("US", 1), ("CA", 0)):
+            out, _ = pick([d], load=load, data=lambda url: {"ships_to_countries": [country]})
+            self.assertEqual(len(out), count)
+        out, _ = pick([d], load=load, known={"shop1": {"ships": True, "via": "by hand"}})
         self.assertEqual((out[0]["price_now"], out[0]["price_was"], out[0]["currency"], out[0]["approx"]), (9.97, 50.0, "USD", False))
 
     def test_other_currencies_are_converted_and_marked(self):
@@ -68,28 +81,25 @@ class UnitedStates(unittest.TestCase):
         self.assertEqual((out[0]["price_now"], out[0]["currency"], out[0]["approx"]), (12.78, "USD", True))
 
 
-class Page(unittest.TestCase):
-    def test_a_page_that_does_not_open_shows_something_else_or_is_sold_out(self):
-        def gone(url):
-            raise FetchError("dead", url, "HTTP 404")
-        self.assertEqual(pick([raw(1)], load=gone)[0], [])
-        self.assertEqual(pick([raw(1)], load=lambda u: page("Welcome to our store"))[0], [])
-        self.assertEqual(pick([raw(1)], load=lambda u: page("Quest number 1 of the valley",
-                                                             '{"availability":"https://schema.org/OutOfStock"}'))[0], [])
+class SecondReading(unittest.TestCase):
+    def test_the_next_in_line_takes_the_place_of_a_deal_that_fails(self):
+        deals = [raw(n, price_was=100.0 - n) for n in range(1, 6)]
+        failed = []
 
-    def test_the_old_price_must_be_on_the_deals_own_page(self):
-        def load(old, related):
-            return lambda u: page("Quest number 1 of the valley", f"""<body><h1>Quest number 1 of the valley</h1><b>$10.00</b>{old}
-                <div class="related-products"><b>Another book</b> {related}</div></body>""")
-        self.assertEqual(len(pick([raw(1)], load=load("<s>$50.00</s>", ""))[0]), 1)
-        out, why = pick([raw(1)], load=load("", "<s>$50.00</s>"))
-        self.assertEqual((out, why["old price not on its page"]), ([], 1))
+        def load(url):
+            n = int(url[len("https://shop")])
+            return page(deals[n - 1]["title"], was=10.0 if n == 2 else 100.0 - n)
+        out, why = pick(deals, load=load, size=3, failed=failed)
+        self.assertEqual([d["url"][12] for d in out], ["1", "3", "4"])
+        self.assertEqual([f["reason"] for f in failed], ["no discount any more"])
 
-    def test_shops_that_refuse_robots_need_a_fresh_listing(self):
-        new = raw(1, url="https://www.drivethrurpg.com/product/1", shop_id="drivethrurpg")
-        old = raw(2, url="https://a.itch.io/b", shop_id="itch", checked_at="2026-12-26T02:00:00+00:00")
-        out, _ = pick([new, old], load=mock.Mock(side_effect=AssertionError("must not be opened")))
-        self.assertEqual([d["url"] for d in out], [new["url"]])
+    def test_the_site_shows_what_the_second_reading_found(self):
+        out, _ = pick([raw(1)], load=lambda u: page(raw(1)["title"], 12.0, 40.0))
+        self.assertEqual((out[0]["price_now"], out[0]["price_was"], out[0]["saved_usd"], out[0]["discount_pct"]), (12.0, 40.0, 28.0, 70))
+
+    def test_a_check_that_breaks_refuses_the_deal(self):
+        out, why = pick([raw(1)], load=mock.Mock(side_effect=RuntimeError))
+        self.assertEqual((out, why["check failed (RuntimeError)"]), ([], 1))
 
 
 class Description(unittest.TestCase):

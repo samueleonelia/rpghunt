@@ -337,12 +337,13 @@ def main(argv=None):
         need = [d["url"] for d in deals if not (d.get("hints") or {}).get("image")]
         metas, stats = metas_for(need, args.date, budget=args.image_budget)
     doc = build(args.date, deals, games, reviews, metas)
-    hidden, why = [], {}
+    hidden, why, failed = [], {}, []
     if not args.no_images:
         doc["deals"], hidden = split_by_picture(doc["deals"])
         known = best.load_delivery()
-        doc["deals"], why = best.pick(doc["deals"], {d["url"]: d for d in deals}, args.date, known=known)
+        doc["deals"], why = best.pick(doc["deals"], {d["url"]: d for d in deals}, args.date, known=known, failed=failed)
         if not fake:
+            (DEALS / f"second-check-{args.date}.json").write_text(json.dumps(failed, ensure_ascii=False, indent=1) + "\n")
             best.US_DELIVERY.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1))
@@ -361,10 +362,13 @@ def main(argv=None):
           + (f", {stats['skipped_for_time']} left for the next run (time budget)" if stats["skipped_for_time"] else ""))
     if why:
         print("passed over on the way down:", "; ".join(f"{k}: {n}" for k, n in why.items()))
+        print(f"refused when read again at the shop: {len(failed)}")
+        for f in failed:
+            print(f"  {f['reason']}: {f['title']} ({f['url']})")
     LAST_STATS.clear()
     LAST_STATS.update(stats, published=len(n), no_picture=len(hidden),
                       sold_out=refused["sold out"], wholesale=refused["wholesale"],
-                      passed_over=dict(why))
+                      passed_over=dict(why), refused_again=failed)
     return 0
 
 

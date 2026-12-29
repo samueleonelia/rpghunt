@@ -3,16 +3,17 @@
 pick() walks the deals from the biggest saving down and keeps one when all of this holds:
   - it is not another edition of a deal already kept, and its shop and the digital bundles are under their limits
   - somebody in the United States can buy it: digital, or its shop delivers there (delivers_to_us)
-  - its page opens tonight (open_page). Shops whose pages refuse robots (DriveThruRPG, itch.io) are trusted
-    only for deals their own data listed in the last day
-  - its old price is on that page too, not only on a related product's
+  - reading it again at its shop, now, confirms product, version, price, old price, stock and format (scraper.recheck)
   - it has a picture and a real description
   - its price is in US dollars: what a Shopify shop shows a US visitor, else converted and marked approximate
+The site shows what the second reading found, not what the night's reading found. A deal that fails gives its place
+to the next in line, so the list stays at 100 as long as enough deals hold.
 
 Where a shop delivers: Shopify shops say it in /meta.json (ships_to_countries). For the others the answer comes
 from their shipping page, by hand, in data/shops/us-delivery.json. No answer = printed products are not shown.
 """
 import collections
+import concurrent.futures
 import datetime
 import html
 import json
@@ -20,21 +21,20 @@ import re
 import urllib.parse
 
 from scraper.check import not_english
-from scraper.common import ROOT, FetchError, fetch, fetch_json, is_discount, money
-from scraper.trim import prices_in, trim
+from scraper.common import ROOT, FetchError, fetch, fetch_json, load_shops
+from scraper.recheck import Wrong, look, words
 
 BEST = 100
 PER_SHOP = 15
 DIGITAL_BUNDLES = 20
 US_DELIVERY = ROOT / "data" / "shops" / "us-delivery.json"
 META_DAYS = 30                 # a Shopify shop's delivery countries are asked again after this long
-TRUSTED_HOURS = 24
 DESCRIPTION_CHARS = 220
+READERS = 16                   # shops read at the same time
 # US dollars for one unit (European Central Bank, 24 Dec 2026).
 USD_RATES = {"USD": 1, "EUR": 1.0695, "GBP": 1.2775, "CAD": 0.6962, "AUD": 0.6517}
 
 DIGITAL_SHOPS = {"drivethrurpg", "bundle-of-holding", "humble-bundle", "itch"}
-NO_ROBOTS = ("drivethrurpg.com", "itch.io")
 PRINT_WORDS = re.compile(r"\b(hardcover|hardback|softcover|paperback|print|box(?:ed)? set|slipcase|dice|cards?|deck|screen|poster)\b", re.I)
 BUNDLE_WORDS = re.compile(r"\b(bundle|collection|library package|mega-?bundle)\b", re.I)
 EDITION_WORDS = re.compile(
@@ -75,46 +75,7 @@ def _days(a, b):
     return (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days
 
 
-# ---------------------------------------------------------------- the deal's own page
-
-def refuses_robots(url):
-    host = urllib.parse.urlsplit(url).netloc
-    return any(host == h or host.endswith("." + h) for h in NO_ROBOTS)
-
-
-def open_page(d, now, load=fetch):
-    """-> (page html or "", why not). The page must answer, still be this product, and not say it is sold out."""
-    if refuses_robots(d["url"]):
-        seen = datetime.datetime.fromisoformat(d["checked_at"])
-        fresh = now - seen < datetime.timedelta(hours=TRUSTED_HOURS)
-        return "", None if fresh else "page not seen in the last day"
-    url = d["url"] + ("?country=US" if d.get("source") == "shopify-api" else "")
-    try:
-        resp = load(url)
-    except FetchError as e:
-        return "", f"page does not open ({e.kind})"
-    body = resp.body.decode(getattr(resp, "encoding", None) or "utf-8", "ignore")
-    names = " ".join(_meta(body, "og:title") + re.findall(r"<title[^>]*>(.*?)</title>", body, re.S | re.I)[:1])
-    want, got = _words(d["title"]), _words(names)
-    if d.get("shop_id") != "bundle-of-holding" and len(want & got) < min(2, len(want)):
-        return "", "page shows something else"
-    stock = set(re.findall(r'"availability"\s*:\s*"[^"]*?(\w+)"', body))
-    if stock and stock <= {"OutOfStock", "SoldOut", "Discontinued"}:
-        return "", "sold out"
-    return body, None
-
-
-def shows_old_price(d, body):
-    """Is the old price on the deal's own page, outside the blocks of related products (scraper.trim drops those)?
-    Shopify's comes from the product's own data (us_price), and digital shops have their own readers."""
-    if not body or d.get("source") == "shopify-api" or d.get("shop_id") in DIGITAL_SHOPS:
-        return True
-    return d.get("price_was") in prices_in(trim(body, d["url"])["text"])
-
-
-def _words(text):
-    return {w for w in re.findall(r"[a-z0-9]+", html.unescape(text).lower()) if len(w) > 2}
-
+# ---------------------------------------------------------------- description
 
 def _meta(body, name):
     out = []
@@ -125,28 +86,6 @@ def _meta(body, name):
                 out.append(html.unescape(html.unescape(m.group(1) or m.group(2) or "")))
     return out
 
-
-def us_price(d, load=fetch_json):
-    """-> (now, was, approximate) in US dollars, or None when there is no discount for a US visitor."""
-    if d.get("source") == "shopify-api":
-        try:
-            variants = load(d["url"] + ".json?country=US")["product"]["variants"]
-        except (FetchError, ValueError, KeyError, TypeError):
-            return None
-        name = (d.get("hints") or {}).get("variant") or "Default Title"
-        same = [v for v in variants if v.get("title") == name] or variants[:1]
-        v = same[0]
-        now, was, rate = money(v.get("price")), money(v.get("compare_at_price")), USD_RATES.get(v.get("price_currency"))
-        approx = v.get("price_currency") != "USD"
-    else:
-        now, was, rate = d["price_now"], d.get("price_was"), USD_RATES.get(d.get("currency"))
-        approx = d.get("currency") != "USD"
-    if not rate or not is_discount(now, was):
-        return None
-    return round(now * rate, 2), round(was * rate, 2), approx
-
-
-# ---------------------------------------------------------------- description
 
 # Openings that say nothing about the product: notes to buyers, codes, and sentences with an older price.
 FILLER = re.compile(
@@ -165,7 +104,7 @@ def tidy(text, title=""):
     t = t if rest[:1].islower() else rest or t                # "Gangs of Titan City is a new ..." keeps its subject
     while FILLER.match(t):
         t = FILLER.sub("", t, count=1)
-    if len(t) < 40 or SHOP_TEXT.match(t) or EMPTY.match(t) and len(t) < 80 or _words(t) <= _words(title):
+    if len(t) < 40 or SHOP_TEXT.match(t) or EMPTY.match(t) and len(t) < 80 or words(t) <= words(title):
         return None
     if len(t) <= DESCRIPTION_CHARS:                           # the scraper cuts long texts at 300 characters
         return t if t[-1] in ".!?…\"”’')" else t.rsplit(" ", 1)[0].rstrip(" ,;:-–") + "…"
@@ -196,59 +135,98 @@ def edition_key(title):
     return " ".join(re.findall(r"[a-z0-9]+", t)) or title.lower()
 
 
-def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=fetch_json):
-    """entries: site deals with saved_usd; raw: {url: the scraper's deal}. -> (best deals, Counter of why others are out)."""
+def _bundle(d, digital):
+    return digital and (d["type"] == "bundle" or bool(BUNDLE_WORDS.search(d["title"])))
+
+
+class _Limits:
+    """One edition of a book, so many deals per shop, so many digital bundles."""
+
+    def __init__(self):
+        self.editions, self.shops, self.bundles = set(), collections.Counter(), 0
+
+    def refuse(self, d, digital):
+        if edition_key(d["title"]) in self.editions:
+            return "another edition of a deal in the list"
+        if self.shops[d["shop_id"]] >= PER_SHOP:
+            return f"over {PER_SHOP} from one shop"
+        if _bundle(d, digital) and self.bundles >= DIGITAL_BUNDLES:
+            return f"over {DIGITAL_BUNDLES} digital bundles"
+        return None
+
+    def add(self, d, digital):
+        self.editions.add(edition_key(d["title"]))
+        self.shops[d["shop_id"]] += 1
+        self.bundles += _bundle(d, digital)
+
+
+def _foreign(d):
+    text = " ".join(str((d.get("hints") or {}).get(k) or "") for k in ("description", "blurb"))
+    return not_english(d["title"]) or len(GERMAN_ETC.findall(d["title"] + " " + text)) >= 4
+
+
+def _look_ahead(deals, size, check):
+    """Read the deals that would be the list if every one held, all shops at the same time (one request at a time per shop)."""
+    limits, first = _Limits(), []
+    for d in deals:
+        digital = is_digital(d)
+        if len(first) < size and not limits.refuse(d, digital) and not _foreign(d):
+            limits.add(d, digital)
+            first.append(d)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=READERS) as pool:
+        list(pool.map(check, first))
+
+
+def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=fetch_json, shops=None, failed=None):
+    """entries: site deals with saved_usd; raw: {url: the scraper's deal}. -> (best deals, Counter of why others are out).
+    failed: a list that gets one {title, shop, url, reason} for every deal the second reading refused."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     known = load_delivery() if known is None else known
-    out, why, editions = [], collections.Counter(), set()
-    shops, bundles = collections.Counter(), 0
-    for e in sorted((e for e in entries if e.get("saved_usd")), key=lambda e: (-e["saved_usd"], e["id"])):
+    shops = load_shops() if shops is None else shops
+    out, why, limits, looked = [], collections.Counter(), _Limits(), {}
+
+    def check(d):
+        if d["url"] not in looked:
+            try:
+                looked[d["url"]] = look(d, now, page, shops)
+            except Wrong as e:
+                looked[d["url"]] = e
+            except Exception as e:                       # a page nobody foresaw is a deal nobody checked
+                looked[d["url"]] = Wrong(f"check failed ({type(e).__name__})")
+        return looked[d["url"]]
+
+    ranked = sorted((e for e in entries if e.get("saved_usd")), key=lambda e: (-e["saved_usd"], e["id"]))
+    _look_ahead([raw[e["url"]] for e in ranked], size, check)
+    for e in ranked:
         if len(out) >= size:
             break
         d = raw[e["url"]]
-        digital = is_digital(d)
-        bundle = digital and (d["type"] == "bundle" or bool(BUNDLE_WORDS.search(d["title"])))
-        key = edition_key(d["title"])
-        if key in editions:
-            why["another edition of a deal in the list"] += 1
-            continue
-        if shops[d["shop_id"]] >= PER_SHOP:
-            why[f"over {PER_SHOP} from one shop"] += 1
-            continue
-        if bundle and bundles >= DIGITAL_BUNDLES:
-            why[f"over {DIGITAL_BUNDLES} digital bundles"] += 1
-            continue
-        text = " ".join(str((d.get("hints") or {}).get(k) or "") for k in ("description", "blurb"))
-        if not_english(d["title"]) or len(GERMAN_ETC.findall(d["title"] + " " + text)) >= 4:
-            why["not in English"] += 1
-            continue
-        if not digital:
-            ships = delivers_to_us(d, known, date, data)
-            if not ships:
-                why["no delivery to the United States" if ships is False else "delivery to the United States unknown"] += 1
-                continue
-        body, problem = open_page(d, now, page)
+        problem = limits.refuse(d, is_digital(d)) or ("not in English" if _foreign(d) else None)
         if problem:
             why[problem] += 1
             continue
-        if not shows_old_price(d, body):
-            why["old price not on its page"] += 1
+        seen = check(d)
+        rate = None if isinstance(seen, Wrong) else USD_RATES.get(seen.currency)
+        if isinstance(seen, Wrong) or not rate:
+            reason = str(seen) if isinstance(seen, Wrong) else "currency we cannot convert"
+            why[reason] += 1
+            if failed is not None:
+                failed.append({"title": d["title"], "shop": d.get("shop"), "url": d["url"], "reason": reason})
             continue
-        price = us_price(d, data)
-        if not price:
-            why["no US price or no discount in it"] += 1
+        problem = limits.refuse(d, not seen.printed)     # the shop's own word on the format can differ from our guess
+        if not problem and seen.printed:
+            ships = delivers_to_us(d, known, date, data)
+            problem = None if ships else "no delivery to the United States" if ships is False else "delivery to the United States unknown"
+        summary = None if problem else describe(d, seen.body)
+        if problem or not summary:
+            why[problem or "no description"] += 1
             continue
-        summary = describe(d, body)
-        if not summary:
-            why["no description"] += 1
-            continue
-        was_now = price[1] - price[0]
-        e = dict(e, price_now=price[0], price_was=price[1], currency="USD", approx=price[2], saved_usd=round(was_now, 2),
-                 discount_pct=round(100 * was_now / price[1]), summary=summary,
-                 type=e["type"] if digital else "physical")      # "Hardcover + PDF" is not a digital sale
-        out.append(e)
-        editions.add(key)
-        shops[d["shop_id"]] += 1
-        bundles += bundle
+        price_now, price_was = round(seen.now * rate, 2), round(seen.was * rate, 2)
+        out.append(dict(e, url=seen.url, price_now=price_now, price_was=price_was, currency="USD", approx=seen.currency != "USD",
+                        saved_usd=round(price_was - price_now, 2), discount_pct=round(100 * (price_was - price_now) / price_was),
+                        summary=summary, format=seen.version, ends=seen.ends, verified="page" if seen.body else "source",
+                        price_seen=True if seen.body else None,
+                        type="physical" if seen.printed else "bundle" if d["type"] == "bundle" else "sale"))
+        limits.add(d, not seen.printed)
     out.sort(key=lambda e: -e["saved_usd"])
     return out, why

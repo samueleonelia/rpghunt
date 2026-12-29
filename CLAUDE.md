@@ -7,6 +7,7 @@ straight to the shop and to the game's page in a catalog of RPGs behind it.
 Product truth lives in `PRODUCT.md` (written by Impeccable init).
 
 ## Decisions
+- 2026-12-29: **Always exactly 100 deals (as long as enough valid ones exist), and every one correct** (user). Just before publishing, each deal is read again at its shop (`scraper/recheck.py`): product, version, price, old price, stock, end date, printed or digital. What fails is replaced by the next in line; what cannot be read again (itch.io) is not shown. Refused deals are in `data/deals/second-check-<date>.json` and in the daily report.
 - 2026-12-28: **The site shows only the 100 best deals** (user): ranked by money saved, each with a picture, a description and a page that opens, and only what people in the United States can buy and get delivered. All prices in US dollars for now. Rules and limits (15 per shop, 20 digital bundles, one edition per book; the limits are ours) in `scraper/best.py`; where shops deliver in `data/shops/us-delivery.json`. Finding deals stays unlimited: the 100 are picked from everything we read.
 - 2026-12-28: **The top bar shows the deal that ends first, with the amount saved, never a percentage** (user). Only end dates the shop gives. Without any, it shows the biggest saving.
 - 2026-12-27: **The top 9 is ranked by money saved, not by percentage** (user): `saved_usd` in `scraper/publish.py`. Other lists keep their order.
