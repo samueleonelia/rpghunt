@@ -75,6 +75,20 @@ class PageParsing(unittest.TestCase):
         r = generic.parse_page(html, "", {"price_now": "#n", "price_was": "#w"})
         self.assertEqual((r["price_now"], r["price_was"], r["source"]), (9.0, 12.0, "recipe"))
 
+    def test_recipe_never_takes_the_price_of_a_related_product(self):
+        # Paizo, 29 Dec 2026: a $5.99 PDF at its normal price showed "was $44.99", the price of a book in the related tab.
+        html = """<script type="application/ld+json">{"@type": "Product", "name": "Scenario",
+            "offers": {"@type": "Offer", "price": "5.99", "priceCurrency": "USD"}}</script>
+            <div class="productView"><h1>Scenario</h1><span class="price--withoutTax">$5.99</span>
+            <div style="display: none;"><span class="price--rrp">%s</span></div></div>
+            <div id="tab-related"><section class="productCarousel"><article class="card">
+            <span class="price--rrp">$44.99</span><span class="price--withoutTax">$22.50</span></article></section></div>"""
+        recipe = {"price_now": ".price--withoutTax", "price_was": ".price--rrp"}
+        r = generic.parse_page(html % "", "", recipe)
+        self.assertEqual((r["price_now"], r["price_was"]), (5.99, None))
+        r = generic.parse_page(html.replace(' style="display: none;"', "") % "$11.99", "", recipe)
+        self.assertEqual((r["price_now"], r["price_was"], r["source"]), (5.99, 11.99, "recipe"))
+
     def test_no_price_at_all(self):
         self.assertIsNone(generic.parse_page("<html><body><h1>Hi</h1></body></html>"))
 

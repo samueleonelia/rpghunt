@@ -554,3 +554,9 @@
 - Later the same day the user asked for only the 100 best deals. `scraper/best.py` walks down from the biggest saving and stops at 100. First list: savings from $641.61 down to about $20. Passed over on the way: no US delivery (modiphius.net, tabletopgaming.shop, Leisure Games), other editions, sold out since the night, limits.
 - Shopify shops say where they deliver (`/meta.json`) and what a US visitor pays (`?country=US`), so Hit Point Press and Modiphius US now show real US dollar prices instead of CAD and GBP.
 - DriveThruRPG and itch.io pages refuse robots, so those pages are not opened: their deals must have been in the shop's own data in the last 24 hours. itch.io deals are mostly small, so a night without the Mac hardly changes the 100.
+
+## 2026-12-29
+
+- Full test of the live site: five screen sizes from 360 to 1920 pixels (menus, search, buttons, all 100 pictures) without errors, and every deal link opened. All pages show the right product.
+- Found and fixed: four Paizo products at their normal price were listed as discounts. The shop's hidden "was" price was skipped, and the reader took the one of a related product lower on the page. A recipe selector now ignores blocks of other products. The four were taken off the live list (96 deals until the next night).
+- `scripts/check_site.py` says whether the live site was updated last night, looking from outside. It runs every morning after the nightly update.
