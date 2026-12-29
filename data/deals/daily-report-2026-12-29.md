@@ -7,8 +7,8 @@
 
 ## The short version
 
-- 100 deals would go on the site (51 physical, 39 sale, 10 bundle).
-- 682 deals were left for the browsing agent; it handled 118 of them today.
+- 100 deals would go on the site (52 physical, 37 sale, 11 bundle).
+- 632 deals were left for the browsing agent; it handled 118 of them today.
 - 77 item(s) need your check.
 - 71 shops read; 49 sale links in the lead posts were not found by our readers.
 - Everything ran.
@@ -18,27 +18,27 @@
 1. **Shops:** 71 shops, 71 read fine, 0 blocked us, 0 had errors. They gave 15527 possible deals.
 2. **Leads and new sellers:** 512 links from 18 of 18 sources (205 on shops we read, 130 on shops that block robots, 177 on unknown sites). 136 unknown sites, 27 checked today (the rest were checked in the last 30 days), 1 new shops added.
 3. **Misses:** 49 leads were not in today's run; 0 turned into candidate deals.
-4. **Claude check:** 15527 deals in, 15172 unchanged since an earlier run (verdict reused, no cost), 32 dropped by plain rules (not a discount, ended), 6 dropped as not RPG, 7032 passed, 682 sent to the agent, 163 waiting for price history.
-5. **Browsing agent:** 690 jobs found, 0 run now, 118 answered from memory (same link and price, no cost), 35 deals it published.
-6. **Site file:** 100 deals (1032 more hidden because they have no picture, 148 left out as sold out, 12 as wholesale; 23 linked to the game list).
-   Passed over while picking the best: no description: 4; no delivery to the United States: 12; page shows something else: 1; over 20 digital bundles: 16; another edition of a deal in the list: 30; not in English: 3; over 15 from one shop: 37; sold out: 7.
+4. **Claude check:** 15527 deals in, 15325 unchanged since an earlier run (verdict reused, no cost), 32 dropped by plain rules (not a discount, ended), 32 dropped as not RPG, 7048 passed, 632 sent to the agent, 171 waiting for price history.
+5. **Browsing agent:** 640 jobs found, 0 run now, 0 answered from memory (same link and price, no cost), 35 deals it published.
+6. **Site file:** 100 deals (1032 more hidden because they have no picture, 157 left out as sold out, 13 as wholesale; 21 linked to the game list).
+   Passed over while picking the best: no description: 5; no delivery to the United States: 10; page shows something else: 1; another edition of a deal in the list: 29; over 20 digital bundles: 16; not in English: 3; over 15 from one shop: 32; sold out: 7.
 
 ## Published by type
 
-physical: 51, sale: 39, bundle: 10
+physical: 52, sale: 37, bundle: 11
 
 ## Top 10 deals
 
 1. [3rd Era PDF Mega-Bundle](https://greenroninstore.com/products/3rd-era-pdf-mega-bundle) at Green Ronin Publishing: 56.24 USD, was 697.85, 92% off
-2. [Rogue Trader](https://bundleofholding.com/presents/RogueTrader) at Bundle of Holding: 24.95 USD, was 153.0, 84% off
-3. [Only War](https://bundleofholding.com/presents/OnlyWar) at Bundle of Holding: 24.95 USD, was 147.5, 83% off
-4. [Black Crusade](https://bundleofholding.com/presents/BlackCrusade) at Bundle of Holding: 24.95 USD, was 145.0, 83% off
-5. [Dragon Age RPG Beat the Blight PDF Bundle](https://greenroninstore.com/products/dragon-age-rpg-beat-the-blight-bundle) at Green Ronin Publishing: 26.24 USD, was 139.28, 81% off
-6. [Traveller Sectors](https://bundleofholding.com/presents/TravSectors2026) at Bundle of Holding: 17.95 USD, was 126.0, 86% off
-7. [Dark Heresy 2E](https://bundleofholding.com/presents/DarkHeresy2E) at Bundle of Holding: 24.95 USD, was 122.5, 80% off
-8. [Traveller Fifth Frontier War](https://bundleofholding.com/presents/FifthFrontierWar) at Bundle of Holding: 14.95 USD, was 106.0, 86% off
-9. [Big Bads Digital Deluxe Bundle  - 5e D&D Bestiary (PDF, STL, MP3)](https://hitpointpress.com/products/the-big-book-of-big-bads-digital-deluxe-pdf-stl-soundtrack-bundle) at Hit Point Press: 49.97 USD, was 140.0, 64% off
-10. [Fool's Gold: Into The Bellowing Wilds Digital Deluxe Bundle - 5e D&D (PDF, STL, VTT assets, MP3)](https://hitpointpress.com/products/fools-gold-digital-deluxe-pdf-stl-soundtrack-bundle) at Hit Point Press: 49.97 USD, was 130.0, 62% off
+2. [Everything Bundle (Root: The RPG)](https://magpiegames.com/products/everything-root-bundle-root-the-rpg) at Magpie Games: 499.99 USD, was 679.99, 26% off
+3. [Rogue Trader](https://bundleofholding.com/presents/RogueTrader) at Bundle of Holding: 24.95 USD, was 153.0, 84% off
+4. [Only War](https://bundleofholding.com/presents/OnlyWar) at Bundle of Holding: 24.95 USD, was 147.5, 83% off
+5. [Black Crusade](https://bundleofholding.com/presents/BlackCrusade) at Bundle of Holding: 24.95 USD, was 145.0, 83% off
+6. [Dragon Age RPG Beat the Blight PDF Bundle](https://greenroninstore.com/products/dragon-age-rpg-beat-the-blight-bundle) at Green Ronin Publishing: 26.24 USD, was 139.28, 81% off
+7. [Traveller Sectors](https://bundleofholding.com/presents/TravSectors2026) at Bundle of Holding: 17.95 USD, was 126.0, 86% off
+8. [Dark Heresy 2E](https://bundleofholding.com/presents/DarkHeresy2E) at Bundle of Holding: 24.95 USD, was 122.5, 80% off
+9. [Traveller Fifth Frontier War](https://bundleofholding.com/presents/FifthFrontierWar) at Bundle of Holding: 14.95 USD, was 106.0, 86% off
+10. [Big Bads Digital Deluxe Bundle  - 5e D&D Bestiary (PDF, STL, MP3)](https://hitpointpress.com/products/the-big-book-of-big-bads-digital-deluxe-pdf-stl-soundtrack-bundle) at Hit Point Press: 49.97 USD, was 140.0, 64% off
 
 ## New shops
 
@@ -233,18 +233,18 @@ Why we missed them: 42 x the page shows no discount; 4 x the shop blocks robots 
 - **Tree Topper Race!** (itch.io): https://ttrpgkids.itch.io/ttrpg-holiday-festival-mini-game
   Question: Does this page show Tree Topper Race! at 0.85 USD on sale today? Open the link and tell me yes or no.
 
-564 more deal(s) are waiting for the browsing agent (job limit was 0, set by hand).
+514 more deal(s) are waiting for the browsing agent (job limit was 0, set by hand).
 
 ## Time per step
 
 - Read the shops: 0.0 s (skipped): done in the first half of the day
 - Find leads and new shops: 0.0 s (skipped): done in the first half of the day
 - Look for misses: 0.0 s (skipped): done in the first half of the day
-- Check the deals: 4.1 s (ok)
-- Browsing agent: 0.7 s (ok)
-- Build the site file: 366.2 s (ok): 100 deals; 1032 hidden, no picture; pages opened 2638, from cache 28
+- Check the deals: 3.8 s (ok)
+- Browsing agent: 0.4 s (ok)
+- Build the site file: 366.6 s (ok): 100 deals; 1032 hidden, no picture; pages opened 2605, from cache 29
 - Put the deals on the site: 0.0 s (ok): 100 deals copied to the site file
-- **Total: 371.0 s (6.2 min)**
+- **Total: 370.8 s (6.2 min)**
 
 ## Cost
 

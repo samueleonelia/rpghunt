@@ -106,5 +106,11 @@
   "via": "meta.json",
   "source": "https://shop.critrole.com/meta.json",
   "checked": "2026-12-28"
+ },
+ "magpie-games": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://magpiegames.com/meta.json",
+  "checked": "2026-12-29"
  }
 }

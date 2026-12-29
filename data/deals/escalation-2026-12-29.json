@@ -2482,10 +2482,10 @@
   }
  ],
  "counts": {
-  "jobs_found": 690,
-  "already_done": 0,
+  "jobs_found": 640,
+  "already_done": 109,
   "run_now": 0,
-  "reused_from_memory": 118,
+  "reused_from_memory": 0,
   "published_by_agent": 35,
   "needs_owner": 77
  }
