@@ -5,7 +5,8 @@ Order of trust for one product page (page_prices):
   2. common platform sale markup for the was-price (Shopify themes, WooCommerce <del>,
      BigCommerce price--non-sale / price--rrp, generic <s>/<del>/.was-price)
   3. recipe CSS selectors (price_now / price_was / ends), which override both
-Hidden elements (inline display:none, hidden attribute) are never a price source.
+Hidden elements (inline display:none, hidden attribute) are never a price source, and a recipe
+selector never reads the prices of the related products shown lower on the page.
 A deal is made only when both prices are known and the current one is lower.
 """
 import datetime
@@ -25,6 +26,9 @@ END_WINDOW_DAYS = 120    # a valid-until further away than this is a default, no
 
 PRODUCT_PATH = re.compile(r"/(products?|p|item|items|shop/p)/[^/?#]+", re.I)
 _SKIP_PATH = re.compile(r"/(cart|checkout|account|login|search|collections?|category|categories|blog|tag)(/|$)", re.I)
+# Blocks on a product page that show other products, each with its own prices (Paizo: "related" tab, product carousel).
+_OTHER_PRODUCTS = re.compile(r"related|recommend|upsell|cross-?sell|you-?may-?also|recently-?viewed|also-?bought|"
+                             r"product-?carousel", re.I)
 _HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
 _NUM = re.compile(r"\d[\d.,   ]*")
 # A money amount, not just any number: a currency sign or code next to it, or cents ("12.50").
@@ -97,6 +101,17 @@ def hidden(el):
 
 def visible(sel, css):
     return [e for e in sel.css(css) if not hidden(e)]
+
+
+def of_this_product(sel, css):
+    """Visible elements that are not inside a block of other products."""
+    def elsewhere(node):
+        while node is not None and node.tag not in ("body", "html"):
+            if _OTHER_PRODUCTS.search((node.attrib.get("class") or "") + " " + (node.attrib.get("id") or "")):
+                return True
+            node = node.parent
+        return False
+    return [e for e in visible(sel, css) if not elsewhere(e)]
 
 
 def _vtext(node):
@@ -303,8 +318,8 @@ def parse_page(html, url="", recipe=None):
     currency = None
 
     if recipe.get("price_now") or recipe.get("price_was"):
-        now = _first_amount(visible(sel, recipe["price_now"])) if recipe.get("price_now") else None
-        was = _first_amount(visible(sel, recipe["price_was"])) if recipe.get("price_was") else None
+        now = _first_amount(of_this_product(sel, recipe["price_now"])) if recipe.get("price_now") else None
+        was = _first_amount(of_this_product(sel, recipe["price_was"])) if recipe.get("price_was") else None
         if now is not None and was is not None:
             source = "recipe"
             currency = ld["currency"] if ld else None    # itch.io sellers price in USD, EUR, GBP...

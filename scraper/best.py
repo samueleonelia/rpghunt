@@ -5,6 +5,7 @@ pick() walks the deals from the biggest saving down and keeps one when all of th
   - somebody in the United States can buy it: digital, or its shop delivers there (delivers_to_us)
   - its page opens tonight (open_page). Shops whose pages refuse robots (DriveThruRPG, itch.io) are trusted
     only for deals their own data listed in the last day
+  - its old price is on that page too, not only on a related product's
   - it has a picture and a real description
   - its price is in US dollars: what a Shopify shop shows a US visitor, else converted and marked approximate
 
@@ -20,6 +21,7 @@ import urllib.parse
 
 from scraper.check import not_english
 from scraper.common import ROOT, FetchError, fetch, fetch_json, is_discount, money
+from scraper.trim import prices_in, trim
 
 BEST = 100
 PER_SHOP = 15
@@ -100,6 +102,14 @@ def open_page(d, now, load=fetch):
     if stock and stock <= {"OutOfStock", "SoldOut", "Discontinued"}:
         return "", "sold out"
     return body, None
+
+
+def shows_old_price(d, body):
+    """Is the old price on the deal's own page, outside the blocks of related products (scraper.trim drops those)?
+    Shopify's comes from the product's own data (us_price), and digital shops have their own readers."""
+    if not body or d.get("source") == "shopify-api" or d.get("shop_id") in DIGITAL_SHOPS:
+        return True
+    return d.get("price_was") in prices_in(trim(body, d["url"])["text"])
 
 
 def _words(text):
@@ -220,6 +230,9 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
         body, problem = open_page(d, now, page)
         if problem:
             why[problem] += 1
+            continue
+        if not shows_old_price(d, body):
+            why["old price not on its page"] += 1
             continue
         price = us_price(d, data)
         if not price:
