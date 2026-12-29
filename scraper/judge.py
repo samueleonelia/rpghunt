@@ -4,7 +4,9 @@ python -m scraper.judge list --date D [--dir DIR]      write the products nobody
 python -m scraper.judge check --date D [--dir DIR]     read the answers and check the whole day
 
 list    DIR/<nn>.txt, one product per line. Only products with no earlier RPG answer (memory or a check
-        report) are listed: a price change does not turn a book into a board game.
+        report) are listed: a price change does not turn a book into a board game. One exception: a deal
+        that saves BIG_SAVING or more and that Jev only found likely is asked once more, because it can reach
+        the 100 on the site (2026-12-29: a miniatures game was number 14 on a Jev answer of 0.91).
         A Claude agent reads agents/judge-brief.md and writes DIR/<nn>.answers: one line per product,
         "<number> y", "<number> n" or "<number> u" (unsure).
 check   refuses to run while an answer is missing. Writes the same files as scraper.check. Code still keeps
@@ -30,6 +32,7 @@ REPORTS = ROOT / "data" / "deals"
 PER_FILE = 250
 ANSWERS = {"y": 0.95, "n": 0.05, "u": 0.5}
 MODEL = "claude-sonnet"
+BIG_SAVING = 15              # in the shop's own currency
 LIMITED_FREE_SHOPS = {"itch"}        # an itch.io sale always has an end, so a price of 0 there is a giveaway
 
 
@@ -50,12 +53,20 @@ def known_answers(memory, folder=REPORTS):
     return known
 
 
+def ask_again(deal, p):
+    """A big saving resting on an older answer that was neither a clear yes nor Claude's own."""
+    saving = (deal.get("price_was") or 0) - (deal.get("price_now") or 0)
+    return p is not None and saving >= BIG_SAVING and check.THRESHOLDS["rpg_no"] <= p < ANSWERS["y"] and p != ANSWERS["u"]
+
+
 def to_judge(raw, date, memory, known, rpg_only=()):
     """The deals that need an answer, one per link, in a stable order."""
     out = {}
     for d in raw:
         key = norm_url(d["url"])
-        if (check.code_check(d, date) or check.recall(memory, d) or key in known or d.get("shop_id") in rpg_only):
+        if check.code_check(d, date) or d.get("shop_id") in rpg_only:
+            continue
+        if (check.recall(memory, d) or key in known) and not ask_again(d, known.get(key)):
             continue
         out.setdefault(key, d)
     return [out[k] for k in sorted(out)]
@@ -105,8 +116,9 @@ def read_answers(folder):
     return out
 
 
-def judge_deals(deals, date, answers, history, memory, leads=None, rpg_only=()):
-    """-> (results, stats), same shape as scraper.check.check_deals. `memory` is updated in place."""
+def judge_deals(deals, date, answers, history, memory, leads=None, rpg_only=(), fresh=()):
+    """-> (results, stats), same shape as scraper.check.check_deals. `memory` is updated in place.
+    `fresh`: links answered today; their older verdict is not reused."""
     leads, results, stats = leads or {}, [], collections.Counter()
     for d in deals:
         why = check.code_check(d, date)
@@ -114,7 +126,7 @@ def judge_deals(deals, date, answers, history, memory, leads=None, rpg_only=()):
         # A price of 0 in other shops' data is often a free sample next to the paid book (Stonetop, 2026-12-27):
         # never published without a look, not even on an older verdict.
         doubtful_free = d.get("type") == "free" and not check.everyday_shop(d) and d.get("shop_id") not in LIMITED_FREE_SHOPS
-        m = None if why or doubtful_free else check.recall(memory, d, lead)
+        m = None if why or doubtful_free or norm_url(d["url"]) in fresh else check.recall(memory, d, lead)
         if why:
             results.append({"decision": "drop", "stage": "code", "reasons": [why], "check": {}})
             continue
@@ -170,7 +182,7 @@ def main(argv=None):
     history = History()
     history.record(raw, args.date)
     results, stats = judge_deals(raw, args.date, {**known, **fresh}, history, memory,
-                                 check.load_trusted_leads(args.date), rpg_only)
+                                 check.load_trusted_leads(args.date), rpg_only, fresh)
     memory_path.write_text(json.dumps(check.prune(memory, args.date), ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     report = check.build_report(args.date, "claude", raw, results, stats, _NoJev(), check.THRESHOLDS)
     report["model"] = MODEL

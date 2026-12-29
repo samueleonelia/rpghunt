@@ -23,11 +23,19 @@ class Lists(unittest.TestCase):
         (self.dir / "01.answers").write_text(text)
 
     def test_only_products_without_an_answer_are_listed(self):
-        known = {norm_url(url(0)): 0.9}                     # judged before, at whatever price
+        known = {norm_url(url(0)): 0.95}                    # judged before, at whatever price
         ended = feed_deal(url=url(9), price_now=30.0)       # not a discount: code drops it
         got = judge.to_judge(self.deals + [ended], DATE, {}, known)
         self.assertEqual([d["title"] for d in got], ["Book 1", "Book 2"])
         self.assertEqual(judge.to_judge(self.deals, DATE, {}, {}, rpg_only={"shop"}), [])
+
+    def test_a_big_saving_on_an_unsure_old_answer_is_asked_once_more(self):
+        big = feed_deal(url=url(0), price_was=60.0, price_now=30.0)
+        key = norm_url(url(0))
+        asked = {p: bool(judge.to_judge([big], DATE, {}, {key: p})) for p in (0.05, 0.5, 0.91, 0.95, 0.98)}
+        self.assertEqual(asked, {0.05: False, 0.5: False, 0.91: True, 0.95: False, 0.98: False})
+        small = feed_deal(url=url(0), price_was=20.0, price_now=10.0)
+        self.assertEqual(judge.to_judge([small], DATE, {}, {key: 0.91}), [])
 
     def test_a_line_stays_one_line_and_names_the_itch_tag(self):
         d = feed_deal(title="A | odd\ntitle", found_via="https://itch.io/physical-games/on-sale/tag-ttrpg", hints={})
@@ -80,6 +88,10 @@ class Decisions(unittest.TestCase):
         memory = {}
         self.decide(feed_deal(), 0.95, memory)
         self.assertEqual(self.decide(feed_deal(), 0.05, memory), "publish")
+        again, _ = judge.judge_deals([feed_deal()], DATE, {norm_url(feed_deal()["url"]): 0.05}, self.hist, memory,
+                                     fresh={norm_url(feed_deal()["url"])})
+        self.assertEqual(again[0]["decision"], "drop")                  # asked again today: the new answer counts
+        self.decide(feed_deal(), 0.95, memory := {})
         self.assertEqual(self.decide(feed_deal(price_now=9.0), 0.05, memory), "drop")
 
 
