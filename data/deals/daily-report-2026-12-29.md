@@ -7,25 +7,27 @@
 
 ## The short version
 
-- 100 deals would go on the site (52 physical, 37 sale, 11 bundle).
-- 632 deals were left for the browsing agent; it handled 118 of them today.
+- 100 deals would go on the site (62 physical, 27 sale, 11 bundle).
+- 444 deals were left for the browsing agent; it handled 59 of them today.
 - 77 item(s) need your check.
 - 71 shops read; 49 sale links in the lead posts were not found by our readers.
 - Everything ran.
+- **1 shop(s) could not be read in full today: itch.**
 
 ## Numbers by step
 
-1. **Shops:** 71 shops, 71 read fine, 0 blocked us, 0 had errors. They gave 15527 possible deals.
+1. **Shops:** 71 shops, 70 read fine, 1 blocked us, 0 had errors. They gave 12426 possible deals.
 2. **Leads and new sellers:** 512 links from 18 of 18 sources (205 on shops we read, 130 on shops that block robots, 177 on unknown sites). 136 unknown sites, 27 checked today (the rest were checked in the last 30 days), 1 new shops added.
 3. **Misses:** 49 leads were not in today's run; 0 turned into candidate deals.
-4. **Claude check:** 15527 deals in, 15325 unchanged since an earlier run (verdict reused, no cost), 32 dropped by plain rules (not a discount, ended), 32 dropped as not RPG, 7048 passed, 632 sent to the agent, 171 waiting for price history.
-5. **Browsing agent:** 640 jobs found, 0 run now, 0 answered from memory (same link and price, no cost), 35 deals it published.
-6. **Site file:** 100 deals (1032 more hidden because they have no picture, 157 left out as sold out, 13 as wholesale; 21 linked to the game list).
-   Passed over while picking the best: no description: 5; no delivery to the United States: 10; page shows something else: 1; another edition of a deal in the list: 29; over 20 digital bundles: 16; not in English: 3; over 15 from one shop: 32; sold out: 7.
+4. **Claude check:** 12426 deals in, 12386 unchanged since an earlier run (verdict reused, no cost), 22 dropped by plain rules (not a discount, ended), 5 dropped as not RPG, 4373 passed, 444 sent to the agent, 171 waiting for price history.
+5. **Browsing agent:** 452 jobs found, 0 run now, 59 answered from memory (same link and price, no cost), 1 deals it published.
+6. **Site file:** 100 deals (0 more hidden because they have no picture, 157 left out as sold out, 13 as wholesale; 22 linked to the game list).
+   Passed over while picking the best: no description: 3; sold out: 16; another edition of a deal in the list: 25; over 20 digital bundles: 16; no discount any more: 1; not in English: 3; over 15 from one shop: 33; no delivery to the United States: 1; only for other countries: 1.
+   Refused when read again at the shop just before publishing (18): [John Carter of Mars: Core Rulebook](https://modiphius.net/products/john-carter-of-mars-core-rulebook) (sold out); [Star Trek Adventures The Federation-Klingon War Tactical Campaign](https://modiphius.net/products/star-trek-adventures-the-federation-klingon-war-tactical-campaign) (sold out); [Starfinder Mechageddon! Adventure Path PDF](https://store.paizo.com/starfinder-mechageddon-adventure-path-pdf/) (no discount any more); [Marvel Multiverse Role-Playing Game](https://modiphius.net/products/marvel-multiverse-role-playing-game) (sold out); [Dishonored Gamemaster Toolkit](https://modiphius.net/products/dishonored-gamemaster-toolkit) (sold out); [Odyssey of the Dragonlords: Hardcover Adventure Book](https://modiphius.net/products/odyssey-of-the-dragonlords-hardcover-adventure-book) (sold out); [Star Trek Adventures Shackleton Expanse Campaign Guide](https://modiphius.net/products/star-trek-adventures-shackleton-expanse-campaign-guide) (sold out); [Tome of Beasts 2 Pocket Edition for 5E (Softcover + PDF Bundle)](https://koboldpress.com/kpstore/product/tome-of-beasts-2-pocket-edition-for-5e-softcover-pdf-bundle/) (sold out); [Mythological Figures & Maleficent Monsters](https://enpublishingrpg.com/products/mythological-figures-maleficent-monsters) (only for other countries); [Devils Run the Roleplaying Game Core Book](https://modiphius.net/products/devil-s-run-the-roleplaying-game-core-book) (sold out); [Infinity: Shadow Affairs Campaign](https://modiphius.net/products/infinity-shadow-affairs-campaign-print) (sold out); [Pathfinder Campaign Setting: The Inner Sea World Guide (PFRPG) Hardcover](https://store.paizo.com/pathfinder-chronicles-campaign-setting-world-guide-the-inner-sea/) (sold out); [Pathfinder Campaign Setting: Inner Sea Races Hardcover](https://store.paizo.com/pathfinder-campaign-setting-inner-sea-races-hardcover/) (sold out); [Pathfinder Roleplaying Game: Advanced Player's Guide (OGL) Hardcover](https://store.paizo.com/pathfinder-roleplaying-game-advanced-player-s-guide/) (sold out); [Pathfinder Roleplaying Game: Horror Adventures (PFRPG) Hardcover](https://store.paizo.com/pathfinder-roleplaying-game-horror-adventures-pfrpg-hardcover/) (sold out); [Starfinder Pact Worlds](https://store.paizo.com/starfinder-pact-worlds/) (sold out); [Crystal Heart Roleplaying Game](https://modiphius.net/products/crystal-heart-roleplaying-game) (sold out); [Starfinder Alien Archive 4 Hardcover](https://store.paizo.com/starfinder-alien-archive-4/) (sold out).
 
 ## Published by type
 
-physical: 52, sale: 37, bundle: 11
+physical: 62, sale: 27, bundle: 11
 
 ## Top 10 deals
 
@@ -47,8 +49,8 @@ physical: 52, sale: 37, bundle: 11
 ## Shops that look broken
 
 - **creaturecuration**: 1 deals today, usually about 31.67. Its reader may have stopped working.
-- **kenzerco**: 0 deals today, usually about 124.0. Its reader may have stopped working.
-- **necrotic-gnome**: 0 deals today, usually about 8.86. Its reader may have stopped working.
+- **kenzerco**: 0 deals today, usually about 102.67. Its reader may have stopped working.
+- **necrotic-gnome**: 0 deals today, usually about 10.33. Its reader may have stopped working.
 
 ## Sites that block us
 
@@ -233,18 +235,18 @@ Why we missed them: 42 x the page shows no discount; 4 x the shop blocks robots 
 - **Tree Topper Race!** (itch.io): https://ttrpgkids.itch.io/ttrpg-holiday-festival-mini-game
   Question: Does this page show Tree Topper Race! at 0.85 USD on sale today? Open the link and tell me yes or no.
 
-514 more deal(s) are waiting for the browsing agent (job limit was 0, set by hand).
+385 more deal(s) are waiting for the browsing agent (job limit was 0, set by hand).
 
 ## Time per step
 
 - Read the shops: 0.0 s (skipped): done in the first half of the day
 - Find leads and new shops: 0.0 s (skipped): done in the first half of the day
 - Look for misses: 0.0 s (skipped): done in the first half of the day
-- Check the deals: 3.8 s (ok)
+- Check the deals: 3.3 s (ok)
 - Browsing agent: 0.4 s (ok)
-- Build the site file: 366.6 s (ok): 100 deals; 1032 hidden, no picture; pages opened 2605, from cache 29
+- Build the site file: 363.1 s (ok): 100 deals; 0 hidden, no picture; pages opened 0, from cache 30
 - Put the deals on the site: 0.0 s (ok): 100 deals copied to the site file
-- **Total: 370.8 s (6.2 min)**
+- **Total: 366.8 s (6.1 min)**
 
 ## Cost
 
