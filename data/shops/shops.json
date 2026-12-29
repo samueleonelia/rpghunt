@@ -83,7 +83,7 @@
    "price_now": ".buy_message span.dollars:not(.original_price)",
    "price_was": ".buy_message span.original_price"
   },
-  "recipe_confirmed": "2026-12-29",
+  "recipe_confirmed": null,
   "added": "2026-10-17",
   "added_via": "seed list",
   "notes": "sale page: https://itch.io/physical-games/on-sale/tag-ttrpg; recipe by browsing agent 2026-10-29"
