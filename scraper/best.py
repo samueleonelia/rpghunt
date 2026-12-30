@@ -92,7 +92,7 @@ EMPTY = re.compile(r"^(?:by [^.]{1,60}\.|pdf bundle\b.*|(?:[\w&' ./-]+, )*[\w&' 
 def tidy(text, title="", whole=False):
     """Shop text -> a card description, or None when it says nothing about the product. whole: the shop does not cut its text."""
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(text or "")))).strip()
-    t = re.sub(r"(?<=\w) ([,.;:!?])(?=\s|$)", r"\1", t)            # "<em>Necropolis</em>, but" without a gap
+    t = re.sub(r"(?<=\w) ([,.;:!?])(?=\s|$)(?!\s*\.)", r"\1", t)            # "<em>Necropolis</em>, but" without a gap
     rest = t[len(title):].lstrip(" :.-–!") if title and t.lower().startswith(title.lower()) else ""
     t = t if rest[:1].islower() else rest or t                # "Gangs of Titan City is a new ..." keeps its subject
     while FILLER.match(t):
