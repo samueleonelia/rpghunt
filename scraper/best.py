@@ -92,6 +92,7 @@ EMPTY = re.compile(r"^(?:by [^.]{1,60}\.|pdf bundle\b.*|(?:[\w&' ./-]+, )*[\w&' 
 def tidy(text, title="", whole=False):
     """Shop text -> a card description, or None when it says nothing about the product. whole: the shop does not cut its text."""
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(text or "")))).strip()
+    t = re.sub(r"(?<=\w) ([,.;:!?])(?=\s|$)", r"\1", t)            # "<em>Necropolis</em>, but" without a gap
     rest = t[len(title):].lstrip(" :.-–!") if title and t.lower().startswith(title.lower()) else ""
     t = t if rest[:1].islower() else rest or t                # "Gangs of Titan City is a new ..." keeps its subject
     while FILLER.match(t):
@@ -177,13 +178,14 @@ def contents(d, about, body):
     return re.sub(r"\W*[:;]\W*$", ".", says[0]) if says else None
 
 
-def describe(d, body):
+def describe(d, body, about=""):
+    """about: the shop's whole text. DriveThruRPG's short one, which the reader has, joins the last word of a line to the next."""
     h = d.get("hints") or {}
     ld = [m.encode().decode("unicode_escape", "ignore") if "\\u" in m else m.replace("\\/", "/").replace("\\n", " ").replace('\\"', '"')
           for m in re.findall(r'"description"\s*:\s*"((?:[^"\\]|\\.)+)"', body)]
     blocks = [m.group(1).split("<style")[0] for m in (re.search(p + r'[^>]*>(.{60,4000})', body, re.S) for p in
               ('id="tab-description"', 'itemprop="description"', 'class="formatted_description')) if m]
-    for text in [h.get("description"), h.get("blurb"), h.get("short_blurb"), *_meta(body, "og:description"),
+    for text in [about if d.get("source") == "drivethrurpg-api" else None, h.get("description"), h.get("blurb"), h.get("short_blurb"), *_meta(body, "og:description"),
                  *_meta(body, "description"), *blocks, *ld]:
         t = tidy(text, d["title"], whole=".itch.io/" in d["url"])
         if t:
@@ -274,7 +276,7 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
                 refuse(e, str(wrong), wrong.blocked, wrong.retry)
                 continue
             problem = None if ships else "no delivery to the United States" if ships is False else "delivery to the United States unknown"
-        summary = None if problem else contents(d, seen.about, seen.body) or describe(d, seen.body)
+        summary = None if problem else contents(d, seen.about, seen.body) or describe(d, seen.body, seen.about)
         if problem or not summary:
             why[problem or "no description"] += 1
             continue

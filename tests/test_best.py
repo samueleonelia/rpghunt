@@ -155,5 +155,14 @@ class Description(unittest.TestCase):
         self.assertEqual(pick([raw(1, hints={})])[0], [])
 
 
+class DriveThruText(unittest.TestCase):
+    def test_the_whole_text_is_used_because_the_short_one_joins_words(self):
+        d = {"title": "Heart of St. Bathus (5e)", "url": "https://www.drivethrurpg.com/product/1/x", "source": "drivethrurpg-api",
+             "hints": {"description": "Borne by a PaladinStolen by a Demon in the dark, he now lies suspended between life and death."}}
+        about = "<p>Borne by a Paladin</p><p>Stolen by a <em>Demon</em>, he now lies suspended between life and death.</p>"
+        self.assertEqual(best.describe(d, "", about), "Borne by a Paladin Stolen by a Demon, he now lies suspended between life and death.")
+        self.assertIn("PaladinStolen", best.describe(d, "", ""))           # without it, what the reader has
+
+
 if __name__ == "__main__":
     unittest.main()
