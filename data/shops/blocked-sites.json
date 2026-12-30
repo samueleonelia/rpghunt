@@ -1027,9 +1027,9 @@
   "first_seen": "2026-11-05",
   "reasons": {
    "rate limit (HTTP 429 after retries)": "2026-11-21",
-   "HTTP 403": "2026-12-29"
+   "HTTP 403": "2026-12-30"
   },
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "example_url": "https://itch.io/physical-games/on-sale/tag-ttrpg"
  },
  "itsnotgames.com": {
@@ -1524,9 +1524,9 @@
  "paperback-games.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-29"
+   "HTTP 403": "2026-12-30"
   },
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "example_url": "https://paperback-games.itch.io/a-walk-through-the-fog"
  },
  "paradigmconcepts.com": {
@@ -1740,9 +1740,9 @@
  "randomprojects.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-29"
+   "HTTP 403": "2026-12-30"
   },
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "example_url": "https://randomprojects.itch.io/longroadhome"
  },
  "razer.com": {
@@ -2060,9 +2060,9 @@
  "slugpplgames.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-29"
+   "HTTP 403": "2026-12-30"
   },
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "example_url": "https://slugpplgames.itch.io/pinebrook-lake"
  },
  "snowbrightstudio.com": {
@@ -2325,9 +2325,9 @@
  "thistle-games.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-28"
+   "HTTP 403": "2026-12-30"
   },
-  "last_seen": "2026-12-28",
+  "last_seen": "2026-12-30",
   "example_url": "https://thistle-games.itch.io/fatal-destination"
  },
  "threadless.com": {
@@ -2525,9 +2525,9 @@
  "wiredangel.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-29"
+   "HTTP 403": "2026-12-30"
   },
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "example_url": "https://wiredangel.itch.io/levelonerealms"
  },
  "wittyfuneralhome.com": {
@@ -2589,9 +2589,9 @@
  "zonware.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-29"
+   "HTTP 403": "2026-12-30"
   },
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "example_url": "https://zonware.itch.io/gourdfest"
  }
 }
