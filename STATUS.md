@@ -23,6 +23,7 @@ _Updated: 2026-12-29_
 | Check from the Mac | ✅ working | a deal whose page refuses the cloud is opened on the Mac and the 100 are picked again (`scraper/mac.py`, `cloud-day.sh again`) |
 | Second reading | ✅ working | each of the 100 is read again at its shop just before publishing (`scraper/recheck.py`); the next in line replaces what fails |
 | Reading before go-live | ✅ working | Claude reads each chosen deal before the list goes online (`scraper/review.py`); 25 spares stand ready |
+| Database | ✅ working | every deal, price period, decision and list since 17 Oct 2026 in one SQLite file (`scraper/db.py`); the site file is written from it |
 | Go-live guard | ✅ working | refuses a failed run or fewer than 50 deals |
 | Daily schedule | ✅ working | nightly at 03:13 Rome from the cloud machine (`scripts/cloud-day.sh`), itch.io from the Mac |
 | Sites that block us | ✅ working | `data/shops/blocked-sites.json`, never bypassed |

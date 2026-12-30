@@ -75,3 +75,6 @@ data/deals/mac-pages-*.json.gz
 # The chosen deals with their spares, before the reading one by one
 data/deals/candidates-*.json
 data/deals/day-*-FAKE.json
+
+# Our database: in the state archive, not in git
+data/ttrpg-hunt.sqlite*

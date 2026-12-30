@@ -50,8 +50,13 @@ class CloudDay(unittest.TestCase):
         (self.repo / "args.txt").unlink()
         self.assertEqual(self.run_script("finish"), 0)
         self.assertEqual((self.repo / "args.txt").read_text().split(),
-                         ["-m", "scraper.daily", "--date", DAY, "--claude-check", "--max-agent-jobs", "0"])
+                         ["-m", "scraper.daily", "--date", DAY, "--claude-check", "--max-agent-jobs", "0",
+                          "-m", "scraper.db", "day", "--date", DAY])
         self.assertEqual(self.saved(), "new")
+        self.assertFalse((self.state / "ttrpg-hunt.sqlite").exists())          # no database yet: the rest is kept all the same
+        (self.repo / "data/ttrpg-hunt.sqlite").write_text("db")
+        self.assertEqual(self.run_script("golive"), 0)
+        self.assertEqual((self.state / "ttrpg-hunt.sqlite").read_text(), "db")
         self.assertTrue((self.state / f"state-before-{DAY}.tar.gz").exists())
 
     def test_a_failure_is_passed_on(self):

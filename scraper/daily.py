@@ -37,7 +37,7 @@ import subprocess
 import time
 import types
 
-from scraper import best, check, discover, escalate, judge, missed, publish, review
+from scraper import best, check, discover, db, escalate, judge, missed, publish, review
 from scraper import run as run_mod
 from scraper import common
 from scraper.common import ROOT
@@ -158,7 +158,7 @@ def golive_refusal(ctx, results, site, live, branch):
     return None
 
 
-def stage_golive(ctx, results=None, folder=REPORTS, live_path=None):
+def stage_golive(ctx, results=None, folder=REPORTS, live_path=None, db_path=None):
     if not getattr(ctx, "go_live", False):
         return {"status": "skipped", "note": "not asked (--go-live)"}
     live_path = live_path or LIVE
@@ -171,12 +171,19 @@ def stage_golive(ctx, results=None, folder=REPORTS, live_path=None):
     why = golive_refusal(ctx, results or {}, site, _read(live_path), branch)
     if why:
         return {"status": "refused", "note": why}
-    site_path.write_text(json.dumps(site, ensure_ascii=False, indent=1))
+    trouble = ""
+    try:                                                 # the site's file comes out of our database
+        saved = db.go_live(ctx.date, site, _read(folder / f"second-check-{ctx.date}.json", []), out, db_path)
+        if saved != site:
+            trouble = "; the database gave back another list, so the checked one was used"
+    except Exception as e:                               # a broken database must not keep the site from being updated
+        trouble = f"; NOT saved in the database: {type(e).__name__}: {e}"[:200]
+    site_path.write_text(json.dumps(saved if not trouble else site, ensure_ascii=False, indent=1))
     shutil.copyfile(site_path, live_path)
     for_mac = review.narrow(ctx.date, site["deals"], folder)
     print(f"for the Mac to check: {for_mac} deals (data/deals/mac-request-{ctx.date}.json)")
     return {"status": "ok", "read_out": out,
-            "note": f"{len(site['deals'])} deals copied to the site file, each one read first; {len(out)} refused and replaced"}
+            "note": f"{len(site['deals'])} deals copied to the site file, each one read first; {len(out)} refused and replaced{trouble}"}
 
 
 def commit_and_push(date):
@@ -503,7 +510,7 @@ def save_day(ctx, results, notes, folder):
     return path
 
 
-def golive_only(ctx, folder=REPORTS, live_path=None):
+def golive_only(ctx, folder=REPORTS, live_path=None, db_path=None):
     """The last step, after Claude's reading. Refused when a step of the day failed or never ran. -> (results, report_path)."""
     ctx.go_live = True
     day = _read(day_file(ctx, folder))
@@ -512,7 +519,7 @@ def golive_only(ctx, folder=REPORTS, live_path=None):
         res = {"status": "refused", "note": "the list was not built today"}
     else:
         try:
-            res = stage_golive(ctx, results, folder, live_path)
+            res = stage_golive(ctx, results, folder, live_path, db_path)
         except Exception as e:
             res = {"status": "error", "note": f"{type(e).__name__}: {e}"[:300]}
     results["golive"] = {**res, "seconds": 0}

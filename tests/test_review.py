@@ -13,7 +13,7 @@ DAY, NEXT = "2026-12-30", "2026-12-31"
 
 def deal(n, title=None, **kw):
     return dict({"title": title or f"Game {n}", "shop": "Shop", "url": f"https://s.example/{n}", "type": "sale", "format": None,
-                 "price_now": 10, "price_was": 10 + 100 - n, "saved_usd": 100 - n, "summary": f"About {n}."}, **kw)
+                 "price_now": 10, "price_was": 10 + 100 - n, "currency": "USD", "saved_usd": 100 - n, "summary": f"About {n}."}, **kw)
 
 
 class Base(unittest.TestCase):
@@ -106,10 +106,10 @@ class GoLive(Base):
         return types.SimpleNamespace(date=DAY, fake=False, skip_run=False, baseline=False, preview=False, go_live=False,
                                      claude_check=True, max_agent_jobs=0, cost_alarm=5.0)
 
-    def go(self):
+    def go(self, db_path=None):
         live = self.dir / "live.json"
         with mock.patch.object(daily, "_git", lambda *a: types.SimpleNamespace(stdout="main\n")):
-            results, report = daily.golive_only(self.ctx(), self.dir, live)
+            results, report = daily.golive_only(self.ctx(), self.dir, live, db_path or self.dir / "t.sqlite")
         return results["golive"], live, report
 
     def day(self, **status):
@@ -127,6 +127,15 @@ class GoLive(Base):
         self.assertEqual(res["status"], "ok")
         self.assertEqual([d["title"] for d in json.loads(live.read_text())["deals"]], ["Game 1"])
         self.assertIn("(novels)", report.read_text())
+
+    def test_a_broken_database_does_not_stop_the_site(self):
+        self.day()
+        self.prepare([deal(1)])
+        self.reply("1 y\n")
+        res, live, _ = self.go(db_path=self.dir / "no" / "such" / "folder.sqlite")
+        self.assertEqual(res["status"], "ok")
+        self.assertIn("NOT saved in the database", res["note"])
+        self.assertEqual(len(json.loads(live.read_text())["deals"]), 1)
 
     def test_a_failed_step_or_no_run_stops_it(self):
         self.prepare([deal(1)])
