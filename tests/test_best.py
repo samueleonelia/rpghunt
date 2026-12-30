@@ -42,6 +42,12 @@ class Ranking(unittest.TestCase):
         out, _ = pick([raw(1, price_was=20.0), raw(2, price_was=110.0), raw(3, price_was=60.0)], size=2)
         self.assertEqual([d["saved_usd"] for d in out], [100.0, 50.0])
 
+    def test_a_deal_that_saves_less_than_ranked_gives_way_to_the_next(self):
+        deals = [raw(1, price_was=110.0), raw(2, price_was=60.0), raw(3, price_was=59.0), raw(4, price_was=40.0)]
+        now = {d["url"]: d["price_was"] for d in deals} | {deals[1]["url"]: 50.0}       # ranked at 50 saved, saves 40 today
+        out, _ = pick(deals, size=2, load=lambda u: page(next(d["title"] for d in deals if d["url"] == u), 10.0, now[u]))
+        self.assertEqual([d["saved_usd"] for d in out], [100.0, 49.0])
+
     def test_one_edition_of_a_book(self):
         out, why = pick([raw(1, title="The Blight PDF (5e)"), raw(2, title="The Blight PDF (PF)")])
         self.assertEqual(len(out), 1)

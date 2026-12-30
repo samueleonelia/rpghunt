@@ -248,7 +248,8 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
     ranked = sorted((e for e in entries if e.get("saved_usd")), key=lambda e: (-e["saved_usd"], e["id"]))
     _look_ahead([raw[e["url"]] for e in ranked], size, check)
     for e in ranked:
-        if len(out) >= size:
+        # A deal can save less at the second reading than it was ranked by, so go on while the next one may still beat the last.
+        if len(out) >= size and e["saved_usd"] <= sorted((o["saved_usd"] for o in out), reverse=True)[size - 1]:
             break
         d = raw[e["url"]]
         key = product_key(d)
@@ -283,4 +284,4 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
                         type="physical" if seen.printed else "bundle" if d["type"] == "bundle" else "sale"))
         products.add(key)
     out.sort(key=lambda e: -e["saved_usd"])
-    return out, why
+    return out[:size], why
