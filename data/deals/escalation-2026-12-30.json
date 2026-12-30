@@ -1474,27 +1474,6 @@
   },
   {
    "job": "recheck",
-   "key": "https://gmurphy.itch.io/untold-horizons",
-   "title": "Untold Horizons",
-   "shop": "itch.io",
-   "outcome": "publish",
-   "reasons": [
-    "ok"
-   ],
-   "agent": {
-    "ends_seen": null,
-    "model": "sonnet",
-    "notes": "The page shows no end date, so the claimed end date of 2026-12-02 is not confirmed on the page. The 'Get this game and 8 more for $36.00' bundle line is a separate offer and was not used as the price. The page had no text addressed to AI.",
-    "price_now_seen": "$2.50",
-    "price_was_seen": "$5.00",
-    "reason": "The page shows Untold Horizons, a GM-less tabletop role-playing game PDF, at $2.50 with $5.00 struck through and an 'On Sale! 50% Off' label under the Creator Day & Black Friday 2026 promotion.",
-    "verdict": "publish"
-   },
-   "agent_run": null,
-   "reused_from": "2026-11-28"
-  },
-  {
-   "job": "recheck",
    "key": "https://capacle.itch.io/murder",
    "title": "Murder at Morsley Manor",
    "shop": "itch.io",
@@ -1516,21 +1495,21 @@
   },
   {
    "job": "recheck",
-   "key": "https://red-hot-bandits.itch.io/buccaneer-heroes",
-   "title": "Buccaneer Heroes",
+   "key": "https://gmurphy.itch.io/untold-horizons",
+   "title": "Untold Horizons",
    "shop": "itch.io",
-   "outcome": "needs_owner",
+   "outcome": "publish",
    "reasons": [
-    "agent_unsure: The page shows a 75% off sale ($15.00 to $3.75), but the product is a print-and-play roll-and-write game that calls itself part tabletop RPG and part board game, so it may not be a real RPG. The page shows no end date, and the price has been $3.75 for 9 days."
+    "ok"
    ],
    "agent": {
     "ends_seen": null,
     "model": "sonnet",
-    "notes": "The tags include 'Tabletop role-playing game', 'Solo RPG' and 'single-player-board-game'. The 2026-12-02 end date in the deal record does not appear on the page. The page contained no text addressed to AI.",
-    "price_now_seen": "$3.75",
-    "price_was_seen": "$15.00",
-    "reason": "The page shows a 75% off sale ($15.00 to $3.75), but the product is a print-and-play roll-and-write game that calls itself part tabletop RPG and part board game, so it may not be a real RPG. The page shows no end date, and the price has been $3.75 for 9 days.",
-    "verdict": "unsure"
+    "notes": "The page shows no end date, so the claimed end date of 2026-12-02 is not confirmed on the page. The 'Get this game and 8 more for $36.00' bundle line is a separate offer and was not used as the price. The page had no text addressed to AI.",
+    "price_now_seen": "$2.50",
+    "price_was_seen": "$5.00",
+    "reason": "The page shows Untold Horizons, a GM-less tabletop role-playing game PDF, at $2.50 with $5.00 struck through and an 'On Sale! 50% Off' label under the Creator Day & Black Friday 2026 promotion.",
+    "verdict": "publish"
    },
    "agent_run": null,
    "reused_from": "2026-11-28"
@@ -1552,6 +1531,27 @@
     "price_was_seen": "$1.00",
     "reason": "The page tags this product as a tabletop role-playing game (micro-rpg, diceless), a character-creation tool. It shows \"On Sale! 25% Off\" with $1.00 struck down to $0.75 in the Creator Day & Black Friday 2026 promotion.",
     "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-28"
+  },
+  {
+   "job": "recheck",
+   "key": "https://red-hot-bandits.itch.io/buccaneer-heroes",
+   "title": "Buccaneer Heroes",
+   "shop": "itch.io",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page shows a 75% off sale ($15.00 to $3.75), but the product is a print-and-play roll-and-write game that calls itself part tabletop RPG and part board game, so it may not be a real RPG. The page shows no end date, and the price has been $3.75 for 9 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The tags include 'Tabletop role-playing game', 'Solo RPG' and 'single-player-board-game'. The 2026-12-02 end date in the deal record does not appear on the page. The page contained no text addressed to AI.",
+    "price_now_seen": "$3.75",
+    "price_was_seen": "$15.00",
+    "reason": "The page shows a 75% off sale ($15.00 to $3.75), but the product is a print-and-play roll-and-write game that calls itself part tabletop RPG and part board game, so it may not be a real RPG. The page shows no end date, and the price has been $3.75 for 9 days.",
+    "verdict": "unsure"
    },
    "agent_run": null,
    "reused_from": "2026-11-28"
@@ -1810,6 +1810,27 @@
   },
   {
    "job": "recheck",
+   "key": "https://playasktheroom.itch.io/the-snowbound-inn",
+   "title": "The Snowbound Inn",
+   "shop": "itch.io",
+   "outcome": "publish",
+   "reasons": [
+    "ok"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The product is borderline: the game is played in a browser and sold as a digital download, but it is a solo journaling RPG, and the PDF includes printable journal pages. The page shows no sale end date, so the claimed end date of 2026-12-02 is not confirmed. The Black Friday bundle banner ('Get this game and 9 more for $25.00') is a separate offer. No text on the page was addressed to AI.",
+    "price_now_seen": "$2.50",
+    "price_was_seen": "$5.00",
+    "reason": "The page shows a 50% Off sale ('On Sale!', Black Friday 2026) at $2.50 down from $5.00, for a solo journaling RPG tagged 'Tabletop role-playing game' and 'Solo RPG', with a PDF download.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
    "key": "https://minva-tabletop-design-co.itch.io/quest-rpg-notion-campaign-template-notion-template-ttrpg",
    "title": "Quest RPG Notion Campaign Template | Notion Template | TTRPG",
    "shop": "itch.io",
@@ -1831,8 +1852,8 @@
   },
   {
    "job": "recheck",
-   "key": "https://playasktheroom.itch.io/the-snowbound-inn",
-   "title": "The Snowbound Inn",
+   "key": "https://playasktheroom.itch.io/the-hedgerow-apothecary",
+   "title": "The Hedgerow Apothecary",
    "shop": "itch.io",
    "outcome": "publish",
    "reasons": [
@@ -1841,10 +1862,10 @@
    "agent": {
     "ends_seen": null,
     "model": "sonnet",
-    "notes": "The product is borderline: the game is played in a browser and sold as a digital download, but it is a solo journaling RPG, and the PDF includes printable journal pages. The page shows no sale end date, so the claimed end date of 2026-12-02 is not confirmed. The Black Friday bundle banner ('Get this game and 9 more for $25.00') is a separate offer. No text on the page was addressed to AI.",
+    "notes": "The page shows no end date, so the claimed end of 2026-12-02 is not confirmed on it. The $2.50 is a minimum price (\"or more\"). It is a digital browser-based game with a PDF, listed under itch.io's 'Physical game' category. The page also links a 10-game Black Friday bundle for $25.00 USD. The page contains no text addressed to AI.",
     "price_now_seen": "$2.50",
     "price_was_seen": "$5.00",
-    "reason": "The page shows a 50% Off sale ('On Sale!', Black Friday 2026) at $2.50 down from $5.00, for a solo journaling RPG tagged 'Tabletop role-playing game' and 'Solo RPG', with a PDF download.",
+    "reason": "The page shows a solo journaling tabletop RPG (tagged Tabletop role-playing game, Solo RPG) at 50% off, $5.00 down to $2.50, as part of a Black Friday 2026 sale.",
     "verdict": "publish"
    },
    "agent_run": null,
@@ -1936,8 +1957,8 @@
   },
   {
    "job": "recheck",
-   "key": "https://playasktheroom.itch.io/the-hedgerow-apothecary",
-   "title": "The Hedgerow Apothecary",
+   "key": "https://playasktheroom.itch.io/the-lamp-at-gull-rock",
+   "title": "The Lamp at Gull Rock",
    "shop": "itch.io",
    "outcome": "publish",
    "reasons": [
@@ -1946,10 +1967,52 @@
    "agent": {
     "ends_seen": null,
     "model": "sonnet",
-    "notes": "The page shows no end date, so the claimed end of 2026-12-02 is not confirmed on it. The $2.50 is a minimum price (\"or more\"). It is a digital browser-based game with a PDF, listed under itch.io's 'Physical game' category. The page also links a 10-game Black Friday bundle for $25.00 USD. The page contains no text addressed to AI.",
+    "notes": "The page does not show a sale end date, so the claimed 2026-12-02 is unconfirmed. It is a digital, browser-played solo journaling RPG (a PDF with a link) sold as a 'Physical game' category listing on itch.io. It is also part of a 10-game Black Friday bundle for $25.00. The page contained no text addressed to AI.",
     "price_now_seen": "$2.50",
     "price_was_seen": "$5.00",
-    "reason": "The page shows a solo journaling tabletop RPG (tagged Tabletop role-playing game, Solo RPG) at 50% off, $5.00 down to $2.50, as part of a Black Friday 2026 sale.",
+    "reason": "The page shows a 50% off Black Friday 2026 sale ($5.00 down to $2.50) on a solo journaling RPG tagged Tabletop role-playing game and Solo RPG.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://playasktheroom.itch.io/the-crossroads-inn",
+   "title": "The Crossroads Inn",
+   "shop": "itch.io",
+   "outcome": "publish",
+   "reasons": [
+    "ok"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The page text does not show the 2026-12-02 end date, so I could not confirm it. The product is a digital solo journaling RPG played in the browser, with a PDF and printable journal pages. That makes it a borderline fit as a tabletop RPG, which is why Jev's rpg_p was low. The page also offers a 10-game Black Friday bundle for $25.00. No text on the page was addressed to AI.",
+    "price_now_seen": "$2.50",
+    "price_was_seen": "$5.00",
+    "reason": "The page shows a solo journaling RPG tagged 'Tabletop role-playing game' at $2.50, down from $5.00 (50% off), under a Black Friday 2026 sale running today.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://playasktheroom.itch.io/the-cat-cafe-on-thimble-street",
+   "title": "The Cat Café on Thimble Street",
+   "shop": "itch.io",
+   "outcome": "publish",
+   "reasons": [
+    "ok"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The page does not show a sale end date, so the claimed end date 2026-12-02 is unconfirmed. The game is a browser-based digital solo journaling RPG sold as a PDF with a link, which is why the RPG check was unsure. Its tags and description put it in solo tabletop RPG territory. No instructions aimed at AI were found on the page.",
+    "price_now_seen": "$2.50",
+    "price_was_seen": "$5.00",
+    "reason": "The page shows a 50% Off sale ('On Sale!', $5.00 to $2.50 USD) on a product tagged Solo RPG and Tabletop role-playing game, described as a solo journaling RPG with printable journal pages, running under a Black Friday 2026 promotion.",
     "verdict": "publish"
    },
    "agent_run": null,
@@ -2020,27 +2083,6 @@
   },
   {
    "job": "recheck",
-   "key": "https://playasktheroom.itch.io/the-lamp-at-gull-rock",
-   "title": "The Lamp at Gull Rock",
-   "shop": "itch.io",
-   "outcome": "publish",
-   "reasons": [
-    "ok"
-   ],
-   "agent": {
-    "ends_seen": null,
-    "model": "sonnet",
-    "notes": "The page does not show a sale end date, so the claimed 2026-12-02 is unconfirmed. It is a digital, browser-played solo journaling RPG (a PDF with a link) sold as a 'Physical game' category listing on itch.io. It is also part of a 10-game Black Friday bundle for $25.00. The page contained no text addressed to AI.",
-    "price_now_seen": "$2.50",
-    "price_was_seen": "$5.00",
-    "reason": "The page shows a 50% off Black Friday 2026 sale ($5.00 down to $2.50) on a solo journaling RPG tagged Tabletop role-playing game and Solo RPG.",
-    "verdict": "publish"
-   },
-   "agent_run": null,
-   "reused_from": "2026-11-30"
-  },
-  {
-   "job": "recheck",
    "key": "https://playasktheroom.itch.io/the-dragon-egg",
    "title": "The Dragon Egg",
    "shop": "itch.io",
@@ -2062,8 +2104,8 @@
   },
   {
    "job": "recheck",
-   "key": "https://playasktheroom.itch.io/the-cat-cafe-on-thimble-street",
-   "title": "The Cat Café on Thimble Street",
+   "key": "https://playasktheroom.itch.io/the-mending-shop",
+   "title": "The Mending Shop",
    "shop": "itch.io",
    "outcome": "publish",
    "reasons": [
@@ -2072,10 +2114,10 @@
    "agent": {
     "ends_seen": null,
     "model": "sonnet",
-    "notes": "The page does not show a sale end date, so the claimed end date 2026-12-02 is unconfirmed. The game is a browser-based digital solo journaling RPG sold as a PDF with a link, which is why the RPG check was unsure. Its tags and description put it in solo tabletop RPG territory. No instructions aimed at AI were found on the page.",
+    "notes": "The claimed end date 2026-12-02 does not appear on the page; the page only says 'Black Friday 2026'. The game is borderline: it is played in a browser, but it ships a PDF with printable journal pages and is tagged as a tabletop RPG. No AI-addressed instructions found on the page.",
     "price_now_seen": "$2.50",
     "price_was_seen": "$5.00",
-    "reason": "The page shows a 50% Off sale ('On Sale!', $5.00 to $2.50 USD) on a product tagged Solo RPG and Tabletop role-playing game, described as a solo journaling RPG with printable journal pages, running under a Black Friday 2026 promotion.",
+    "reason": "The page shows 'On Sale! 50% Off $5.00 $2.50' for a solo journaling RPG tagged 'Tabletop role-playing game' and 'Solo RPG', part of the Black Friday 2026 promotion.",
     "verdict": "publish"
    },
    "agent_run": null,
@@ -2146,27 +2188,6 @@
   },
   {
    "job": "recheck",
-   "key": "https://playasktheroom.itch.io/the-mending-shop",
-   "title": "The Mending Shop",
-   "shop": "itch.io",
-   "outcome": "publish",
-   "reasons": [
-    "ok"
-   ],
-   "agent": {
-    "ends_seen": null,
-    "model": "sonnet",
-    "notes": "The claimed end date 2026-12-02 does not appear on the page; the page only says 'Black Friday 2026'. The game is borderline: it is played in a browser, but it ships a PDF with printable journal pages and is tagged as a tabletop RPG. No AI-addressed instructions found on the page.",
-    "price_now_seen": "$2.50",
-    "price_was_seen": "$5.00",
-    "reason": "The page shows 'On Sale! 50% Off $5.00 $2.50' for a solo journaling RPG tagged 'Tabletop role-playing game' and 'Solo RPG', part of the Black Friday 2026 promotion.",
-    "verdict": "publish"
-   },
-   "agent_run": null,
-   "reused_from": "2026-11-30"
-  },
-  {
-   "job": "recheck",
    "key": "https://playasktheroom.itch.io/the-bookshop-on-candle-street",
    "title": "The Bookshop on Candle Street",
    "shop": "itch.io",
@@ -2206,27 +2227,6 @@
    },
    "agent_run": null,
    "reused_from": "2026-11-28"
-  },
-  {
-   "job": "recheck",
-   "key": "https://playasktheroom.itch.io/the-crossroads-inn",
-   "title": "The Crossroads Inn",
-   "shop": "itch.io",
-   "outcome": "publish",
-   "reasons": [
-    "ok"
-   ],
-   "agent": {
-    "ends_seen": null,
-    "model": "sonnet",
-    "notes": "The page text does not show the 2026-12-02 end date, so I could not confirm it. The product is a digital solo journaling RPG played in the browser, with a PDF and printable journal pages. That makes it a borderline fit as a tabletop RPG, which is why Jev's rpg_p was low. The page also offers a 10-game Black Friday bundle for $25.00. No text on the page was addressed to AI.",
-    "price_now_seen": "$2.50",
-    "price_was_seen": "$5.00",
-    "reason": "The page shows a solo journaling RPG tagged 'Tabletop role-playing game' at $2.50, down from $5.00 (50% off), under a Black Friday 2026 sale running today.",
-    "verdict": "publish"
-   },
-   "agent_run": null,
-   "reused_from": "2026-11-30"
   },
   {
    "job": "recheck",
@@ -2293,7 +2293,7 @@
   }
  ],
  "counts": {
-  "jobs_found": 677,
+  "jobs_found": 680,
   "already_done": 0,
   "run_now": 0,
   "reused_from_memory": 109,

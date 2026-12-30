@@ -76,7 +76,7 @@
   "result": "not a seller"
  },
  "amazon.com": {
-  "date": "2026-11-29",
+  "date": "2026-12-30",
   "result": "not a seller"
  },
  "amazon.com.": {
@@ -230,6 +230,10 @@
  "blackmilkclothing.com": {
   "date": "2026-11-20",
   "result": "not a seller"
+ },
+ "blacksitestudio.com": {
+  "date": "2026-12-30",
+  "result": "added"
  },
  "blainepardoe.com": {
   "date": "2026-12-28",
@@ -1021,6 +1025,10 @@
  },
  "forums.soulframe.com": {
   "date": "2026-10-31",
+  "result": "not a seller"
+ },
+ "foundryvtt.com": {
+  "date": "2026-12-30",
   "result": "not a seller"
  },
  "fox16.com": {
@@ -1956,7 +1964,7 @@
   "result": "not a seller"
  },
  "pathfinderinfinite.com": {
-  "date": "2026-11-29",
+  "date": "2026-12-30",
   "result": "not a seller"
  },
  "paypal.com": {
@@ -2539,6 +2547,10 @@
   "date": "2026-11-27",
   "result": "not a seller"
  },
+ "starfinderinfinite.com": {
+  "date": "2026-12-30",
+  "result": "not a seller"
+ },
  "starfleetgames.com": {
   "date": "2026-12-28",
   "result": "not a seller"
@@ -2636,7 +2648,7 @@
   "result": "added"
  },
  "tabletop.events": {
-  "date": "2026-11-03",
+  "date": "2026-12-30",
   "result": "not a seller"
  },
  "tabletopbookshelf.com": {

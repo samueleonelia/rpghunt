@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
  "counts": {
-  "leads_on_known_shops": 265,
+  "leads_on_known_shops": 350,
   "matched_in_run": 1,
   "misses": 49,
   "candidates": 0,

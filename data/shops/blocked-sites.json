@@ -1500,10 +1500,11 @@
  "onegoodeveningdnd.itch.io": {
   "first_seen": "2026-11-05",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-05"
+   "rate limit (HTTP 429 after retries)": "2026-11-05",
+   "HTTP 403": "2026-12-30"
   },
-  "last_seen": "2026-11-05",
-  "example_url": "https://onegoodeveningdnd.itch.io/dnd-cleric-character-sheet"
+  "last_seen": "2026-12-30",
+  "example_url": "https://onegoodeveningdnd.itch.io/dnd-card-bundle-2024"
  },
  "ospreypublishing.com": {
   "first_seen": "2026-10-17",

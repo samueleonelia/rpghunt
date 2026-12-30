@@ -1160,5 +1160,18 @@
   "added": "2026-12-29",
   "added_via": "lead slyflourish 2026-12-29",
   "notes": "found by discovery: 3 of 10 products name RPG words"
+ },
+ {
+  "id": "blacksitestudio",
+  "name": "blacksitestudio.com",
+  "store_url": "https://blacksitestudio.com/",
+  "platform": "shopify",
+  "status": "active",
+  "currency": "USD",
+  "recipe": {},
+  "recipe_confirmed": "2026-12-30",
+  "added": "2026-12-30",
+  "added_via": "lead wargamer 2026-12-30",
+  "notes": "found by discovery: 34 of 250 products name RPG words"
  }
 ]

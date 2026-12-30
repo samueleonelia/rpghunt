@@ -8,17 +8,17 @@
    "items_read": 120,
    "deals": 0,
    "errors": [],
-   "seconds": 7.2,
+   "seconds": 7.0,
    "pages": 1
   },
   {
    "id": "asmodee-co",
    "platform": "shopify",
    "status": "ok",
-   "items_read": 10056,
+   "items_read": 10054,
    "deals": 0,
    "errors": [],
-   "seconds": 106.6,
+   "seconds": 106.5,
    "pages": 41
   },
   {
@@ -28,7 +28,7 @@
    "items_read": 807,
    "deals": 342,
    "errors": [],
-   "seconds": 18.0,
+   "seconds": 17.6,
    "pages": 4
   },
   {
@@ -38,8 +38,18 @@
    "items_read": 6,
    "deals": 1,
    "errors": [],
-   "seconds": 9.0,
+   "seconds": 9.2,
    "pages": 1
+  },
+  {
+   "id": "blacksitestudio",
+   "platform": "shopify",
+   "status": "ok",
+   "items_read": 892,
+   "deals": 22,
+   "errors": [],
+   "seconds": 15.6,
+   "pages": 4
   },
   {
    "id": "bullypulpitgames",
@@ -56,9 +66,9 @@
    "platform": "bundleofholding",
    "status": "ok",
    "items_read": null,
-   "deals": 12,
+   "deals": 11,
    "errors": [],
-   "seconds": 72.9
+   "seconds": 64.4
   },
   {
    "id": "catalyst-game-labs",
@@ -67,7 +77,7 @@
    "items_read": 1500,
    "deals": 52,
    "errors": [],
-   "seconds": 22.6,
+   "seconds": 22.5,
    "pages": 6
   },
   {
@@ -77,7 +87,7 @@
    "items_read": 62,
    "deals": 1,
    "errors": [],
-   "seconds": 133.5,
+   "seconds": 138.4,
    "sale_pages": 5,
    "links_found": 62,
    "failed_pages": 0
@@ -89,11 +99,11 @@
    "items_read": 1,
    "deals": 1,
    "errors": [],
-   "seconds": 5.5,
+   "seconds": 6.0,
    "pages": 1,
    "skipped_variant_only": 0,
    "break_alarm": "2026-12-30",
-   "alarm_average": 27.29
+   "alarm_average": 24.0
   },
   {
    "id": "critical-kit",
@@ -102,7 +112,7 @@
    "items_read": 93,
    "deals": 5,
    "errors": [],
-   "seconds": 9.3,
+   "seconds": 9.4,
    "pages": 1
   },
   {
@@ -112,7 +122,7 @@
    "items_read": 0,
    "deals": 0,
    "errors": [],
-   "seconds": 3.4,
+   "seconds": 2.4,
    "pages": 0,
    "skipped_variant_only": 0
   },
@@ -130,13 +140,13 @@
    "id": "drivethrurpg",
    "platform": "drivethrurpg",
    "status": "ok",
-   "items_read": 6273,
-   "deals": 6196,
+   "items_read": 6305,
+   "deals": 6228,
    "errors": [],
-   "seconds": 312.9,
-   "pages": 126,
+   "seconds": 323.8,
+   "pages": 127,
    "community_content": 0,
-   "ai_flagged": 255
+   "ai_flagged": 242
   },
   {
    "id": "enpublishingrpg",
@@ -155,7 +165,7 @@
    "items_read": 26,
    "deals": 25,
    "errors": [],
-   "seconds": 6.5,
+   "seconds": 6.4,
    "pages": 1,
    "skipped_variant_only": 1
   },
@@ -166,7 +176,7 @@
    "items_read": 1493,
    "deals": 211,
    "errors": [],
-   "seconds": 24.4,
+   "seconds": 23.5,
    "pages": 6
   },
   {
@@ -186,7 +196,7 @@
    "items_read": 394,
    "deals": 1,
    "errors": [],
-   "seconds": 11.7,
+   "seconds": 11.8,
    "pages": 2
   },
   {
@@ -196,7 +206,7 @@
    "items_read": 95,
    "deals": 0,
    "errors": [],
-   "seconds": 6.9,
+   "seconds": 7.1,
    "pages": 1
   },
   {
@@ -206,7 +216,7 @@
    "items_read": 824,
    "deals": 136,
    "errors": [],
-   "seconds": 61.8,
+   "seconds": 62.1,
    "pages": 28,
    "hidden_price": 555
   },
@@ -217,7 +227,7 @@
    "items_read": 41,
    "deals": 2,
    "errors": [],
-   "seconds": 9.1,
+   "seconds": 9.5,
    "pages": 1
   },
   {
@@ -227,7 +237,7 @@
    "items_read": 12,
    "deals": 12,
    "errors": [],
-   "seconds": 6.2,
+   "seconds": 7.3,
    "pages": 1,
    "skipped_variant_only": 0
   },
@@ -238,7 +248,7 @@
    "items_read": 36,
    "deals": 15,
    "errors": [],
-   "seconds": 9.0,
+   "seconds": 9.1,
    "pages": 1
   },
   {
@@ -248,7 +258,7 @@
    "items_read": 782,
    "deals": 756,
    "errors": [],
-   "seconds": 17.1,
+   "seconds": 17.3,
    "pages": 4
   },
   {
@@ -258,7 +268,7 @@
    "items_read": 42,
    "deals": 0,
    "errors": [],
-   "seconds": 6.7,
+   "seconds": 6.8,
    "pages": 1
   },
   {
@@ -278,18 +288,18 @@
    "items_read": null,
    "deals": 0,
    "errors": [],
-   "seconds": 2.3
+   "seconds": 2.4
   },
   {
    "id": "itch",
    "platform": "generic",
    "status": "ok",
-   "items_read": 3126,
-   "deals": 2874,
+   "items_read": 3130,
+   "deals": 2876,
    "errors": [],
-   "seconds": 3611.0,
+   "seconds": 3743.6,
    "sale_pages": 1,
-   "links_found": 3126,
+   "links_found": 3130,
    "failed_pages": 0,
    "listing_errors": [
     "dead: https://itch.io/physical-games/on-sale/tag-ttrpg?page=201 HTTP 404"
@@ -303,12 +313,12 @@
    "items_read": 0,
    "deals": 0,
    "errors": [],
-   "seconds": 88.2,
+   "seconds": 82.2,
    "sale_pages": 4,
    "links_found": 0,
    "failed_pages": 0,
    "break_alarm": "2026-12-30",
-   "alarm_average": 88.0
+   "alarm_average": 60.67
   },
   {
    "id": "kobold-press",
@@ -317,7 +327,7 @@
    "items_read": 59,
    "deals": 59,
    "errors": [],
-   "seconds": 7.5,
+   "seconds": 6.1,
    "pages": 1,
    "skipped_variant_only": 0
   },
@@ -328,7 +338,7 @@
    "items_read": 677,
    "deals": 672,
    "errors": [],
-   "seconds": 16.3,
+   "seconds": 17.4,
    "pages": 3
   },
   {
@@ -338,7 +348,7 @@
    "items_read": 45,
    "deals": 0,
    "errors": [],
-   "seconds": 7.0,
+   "seconds": 6.9,
    "pages": 1
   },
   {
@@ -348,7 +358,7 @@
    "items_read": 9,
    "deals": 9,
    "errors": [],
-   "seconds": 10.2,
+   "seconds": 9.4,
    "pages": 1,
    "skipped_variant_only": 0
   },
@@ -359,7 +369,7 @@
    "items_read": 168,
    "deals": 5,
    "errors": [],
-   "seconds": 9.3,
+   "seconds": 9.1,
    "pages": 1
   },
   {
@@ -379,7 +389,7 @@
    "items_read": 75,
    "deals": 14,
    "errors": [],
-   "seconds": 9.3,
+   "seconds": 8.9,
    "pages": 1
   },
   {
@@ -389,7 +399,7 @@
    "items_read": 1802,
    "deals": 283,
    "errors": [],
-   "seconds": 24.7,
+   "seconds": 25.3,
    "pages": 8
   },
   {
@@ -409,7 +419,7 @@
    "items_read": 785,
    "deals": 0,
    "errors": [],
-   "seconds": 14.3,
+   "seconds": 14.6,
    "pages": 4
   },
   {
@@ -429,7 +439,7 @@
    "items_read": 332,
    "deals": 49,
    "errors": [],
-   "seconds": 12.2,
+   "seconds": 12.4,
    "pages": 2
   },
   {
@@ -439,7 +449,7 @@
    "items_read": 5,
    "deals": 4,
    "errors": [],
-   "seconds": 6.0,
+   "seconds": 5.9,
    "pages": 1,
    "skipped_variant_only": 0
   },
@@ -450,7 +460,7 @@
    "items_read": 67,
    "deals": 0,
    "errors": [],
-   "seconds": 7.2,
+   "seconds": 6.9,
    "pages": 1
   },
   {
@@ -460,10 +470,10 @@
    "items_read": 118,
    "deals": 0,
    "errors": [],
-   "seconds": 7.1,
+   "seconds": 7.2,
    "pages": 1,
    "break_alarm": "2026-12-30",
-   "alarm_average": 8.86
+   "alarm_average": 10.33
   },
   {
    "id": "nimblerpg",
@@ -472,7 +482,7 @@
    "items_read": 10,
    "deals": 2,
    "errors": [],
-   "seconds": 9.1,
+   "seconds": 9.0,
    "pages": 1
   },
   {
@@ -482,7 +492,7 @@
    "items_read": 2,
    "deals": 0,
    "errors": [],
-   "seconds": 6.0,
+   "seconds": 6.6,
    "sale_pages": 1,
    "links_found": 2,
    "failed_pages": 0
@@ -494,7 +504,7 @@
    "items_read": 1365,
    "deals": 105,
    "errors": [],
-   "seconds": 3023.0,
+   "seconds": 3102.0,
    "sale_pages": 2,
    "links_found": 1365,
    "failed_pages": 0
@@ -506,7 +516,7 @@
    "items_read": 16,
    "deals": 16,
    "errors": [],
-   "seconds": 8.0,
+   "seconds": 7.6,
    "pages": 1,
    "skipped_variant_only": 0
   },
@@ -517,7 +527,7 @@
    "items_read": 0,
    "deals": 0,
    "errors": [],
-   "seconds": 3.0,
+   "seconds": 2.8,
    "pages": 0,
    "skipped_variant_only": 0
   },
@@ -528,7 +538,7 @@
    "items_read": 1471,
    "deals": 2,
    "errors": [],
-   "seconds": 21.5,
+   "seconds": 21.7,
    "pages": 6
   },
   {
@@ -538,7 +548,7 @@
    "items_read": 295,
    "deals": 15,
    "errors": [],
-   "seconds": 11.8,
+   "seconds": 12.1,
    "pages": 2
   },
   {
@@ -548,7 +558,7 @@
    "items_read": 13,
    "deals": 1,
    "errors": [],
-   "seconds": 9.0,
+   "seconds": 9.2,
    "pages": 1
   },
   {
@@ -558,7 +568,7 @@
    "items_read": 146,
    "deals": 1,
    "errors": [],
-   "seconds": 9.0,
+   "seconds": 9.3,
    "pages": 1
   },
   {
@@ -568,7 +578,7 @@
    "items_read": 33,
    "deals": 33,
    "errors": [],
-   "seconds": 74.6,
+   "seconds": 76.9,
    "sale_pages": 1,
    "links_found": 33,
    "failed_pages": 0
@@ -590,7 +600,7 @@
    "items_read": 20,
    "deals": 0,
    "errors": [],
-   "seconds": 8.2,
+   "seconds": 10.0,
    "pages": 1,
    "skipped_variant_only": 1
   },
@@ -601,7 +611,7 @@
    "items_read": 7,
    "deals": 7,
    "errors": [],
-   "seconds": 5.1,
+   "seconds": 4.5,
    "pages": 1,
    "skipped_variant_only": 0
   },
@@ -612,7 +622,7 @@
    "items_read": 343,
    "deals": 47,
    "errors": [],
-   "seconds": 11.5,
+   "seconds": 11.6,
    "pages": 2
   },
   {
@@ -622,7 +632,7 @@
    "items_read": 222,
    "deals": 32,
    "errors": [],
-   "seconds": 10.3,
+   "seconds": 10.2,
    "pages": 1
   },
   {
@@ -642,7 +652,7 @@
    "items_read": 14,
    "deals": 10,
    "errors": [],
-   "seconds": 9.2,
+   "seconds": 9.0,
    "pages": 1
   },
   {
@@ -652,7 +662,7 @@
    "items_read": 15,
    "deals": 0,
    "errors": [],
-   "seconds": 6.9,
+   "seconds": 6.8,
    "pages": 1
   },
   {
@@ -672,7 +682,7 @@
    "items_read": 2745,
    "deals": 19,
    "errors": [],
-   "seconds": 33.9,
+   "seconds": 34.6,
    "pages": 11
   },
   {
@@ -682,7 +692,7 @@
    "items_read": 63,
    "deals": 2,
    "errors": [],
-   "seconds": 9.1,
+   "seconds": 9.3,
    "pages": 1
   },
   {
@@ -692,7 +702,7 @@
    "items_read": 9,
    "deals": 9,
    "errors": [],
-   "seconds": 10.4,
+   "seconds": 20.6,
    "pages": 1,
    "skipped_variant_only": 0
   },
@@ -703,7 +713,7 @@
    "items_read": 2844,
    "deals": 2820,
    "errors": [],
-   "seconds": 48.0,
+   "seconds": 48.2,
    "pages": 12
   },
   {
@@ -713,7 +723,7 @@
    "items_read": 0,
    "deals": 0,
    "errors": [],
-   "seconds": 7.1,
+   "seconds": 7.8,
    "pages": 0,
    "skipped_variant_only": 0
   },
@@ -724,7 +734,7 @@
    "items_read": 71,
    "deals": 7,
    "errors": [],
-   "seconds": 9.1,
+   "seconds": 9.0,
    "pages": 1
   },
   {
@@ -734,7 +744,7 @@
    "items_read": 419,
    "deals": 16,
    "errors": [],
-   "seconds": 11.8,
+   "seconds": 12.1,
    "pages": 2
   },
   {
@@ -744,18 +754,18 @@
    "items_read": 2,
    "deals": 2,
    "errors": [],
-   "seconds": 6.1,
+   "seconds": 8.0,
    "pages": 1,
    "skipped_variant_only": 0
   }
  ],
  "totals": {
-  "shops": 71,
-  "ok": 71,
+  "shops": 72,
+  "ok": 72,
   "blocked": 0,
   "error": 0,
-  "deals_raw": 15476,
-  "deals_unique": 15341,
+  "deals_raw": 15531,
+  "deals_unique": 15396,
   "break_alarms": 3
  }
 }
