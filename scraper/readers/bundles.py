@@ -86,8 +86,10 @@ def parse_boh_bundle(page):
         if "data-inline-mode" not in a and a.get("data-ends"):
             ends = a["data-ends"]
             break
+    about = re.search(r'property="og:description"\s+content="([^"]*)"', page)
     return {
         "title": html.unescape(t.group(1)).strip() if t else None,
+        "about": _strip_tags(about.group(1), 300) if about else None,
         "now": money(pm.group(1).replace(",", "")) if pm else None,
         "was": money(rm.group(1).replace(",", "")) if rm else None,
         "ends_ts": ends,
@@ -118,7 +120,8 @@ def read_bundleofholding(shop):
             continue
         ends, ends_utc = _ts_to_utc(ends_ts) if ends_ts else (None, None)
         hints = {"bundle_slug": b["url"].rstrip("/").rsplit("/", 1)[-1], "ends_utc": ends_utc,
-                 "level_up_price": p["threshold"], "home_url": home_url}
+                 "level_up_price": p["threshold"], "home_url": home_url,
+                 "blurb": p["about"]}                      # tells a bundle of novels from a bundle of rulebooks
         if b["ends_ts"] and p["ends_ts"] and b["ends_ts"] != p["ends_ts"]:
             hints["ends_link_ts"] = int(b["ends_ts"])           # the bar link disagreed with the page's own counter
         deals.append(make_deal(

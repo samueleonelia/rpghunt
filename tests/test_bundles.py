@@ -4,7 +4,7 @@ import pathlib
 import unittest
 from unittest import mock
 
-from scraper.common import FetchError
+from scraper.common import FetchError, load_shops
 from scraper.readers import bundles
 
 FIX = pathlib.Path(__file__).parent / "fixtures" / "bundles"
@@ -50,6 +50,11 @@ class BundleOfHoldingTests(unittest.TestCase):
         p = bundles.parse_boh_bundle((FIX / "boh_home.html").read_text())
         self.assertEqual((p["title"], p["now"], p["was"], p["threshold"], p["ends_ts"]),
                          ("Monster Hunters", 14.95, 60.0, 29.34, "4102444799"))
+
+    def test_the_shops_own_words_reach_the_judge(self):
+        page = '<title>Rings Fiction</title><meta property="og:description" content="Reader! Ebook novels &amp; stories">'
+        self.assertEqual(bundles.parse_boh_bundle(page)["about"], "Reader! Ebook novels & stories")
+        self.assertFalse([s["id"] for s in load_shops() if s.get("rpg_only")])      # it also sells novels: judged like the rest
 
     def test_read(self):
         with mock.patch.object(bundles, "fetch", make_fetch(BOH_PAGES)):
