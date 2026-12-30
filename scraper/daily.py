@@ -479,6 +479,29 @@ def run_day(ctx, stages=None, folder=REPORTS, clock=time.monotonic):
     return results, path
 
 
+def publish_again(ctx, stages=None, folder=REPORTS):
+    """Pick the 100 again and add a line to the day's report. -> (results, report_path)."""
+    stages = {**DEFAULT_STAGES, **(stages or {})}
+    results = {}
+    for name in ("publish", "golive"):
+        try:
+            res = dict((stages[name](ctx, results) if stages[name] is stage_golive else stages[name](ctx)) or {})
+        except (Exception, SystemExit) as e:
+            res = {"status": "error", "note": f"{type(e).__name__}: {e}"[:300]}
+        res.setdefault("status", "ok")
+        res["seconds"] = res.get("seconds", 0)
+        results[name] = res
+        print(f"-- {name}: {res['status']}" + (f" ({res['note']})" if res.get("note") else ""))
+    path = folder / f"daily-report-{ctx.date}.md"
+    left = _read(folder / f"blocked-deals-{ctx.date}.json", [])
+    with path.open("a") as fh:
+        fh.write("\n## Built again after the Mac's check\n\n"
+                 f"- {results['publish'].get('note') or results['publish']['status']}.\n"
+                 f"- Go-live: {results['golive'].get('note') or results['golive']['status']}.\n"
+                 f"- Deals nobody could check because of a block: {len(left)}.\n")
+    return results, path
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m scraper.daily")
     ap.add_argument("--date", default=datetime.date.today().isoformat())
@@ -490,6 +513,8 @@ def main(argv=None):
                     help="test run: read the shops and list the new deals; no Jev, no agent, nothing published")
     ap.add_argument("--claude-check", action="store_true",
                     help="second half of the day: go on from the check, with Claude's answers instead of Jev")
+    ap.add_argument("--publish-only", action="store_true",
+                    help="build the site again, after the day's run: used when the Mac has checked deals the cloud could not open")
     ap.add_argument("--go-live", action="store_true",
                     help="after a clean day: copy the deals to the live site file, commit and push")
     ap.add_argument("--notify", action="store_true", help="Mac notification at the end (alerts or a summary)")
@@ -501,7 +526,10 @@ def main(argv=None):
     ctx = types.SimpleNamespace(date=args.date, fake=args.fake, skip_run=args.skip_run, baseline=args.baseline,
                                 preview=args.preview, go_live=args.go_live, claude_check=args.claude_check,
                                 max_agent_jobs=args.max_agent_jobs, cost_alarm=args.cost_alarm)
-    results, path = run_day(ctx)
+    if args.publish_only:
+        results, path = publish_again(ctx)
+    else:
+        results, path = run_day(ctx)
     total = round(sum(r["seconds"] for r in results.values()), 1)
     print(f"\nreport: {path.relative_to(ROOT)} (total {total} s)")
     pushed = None

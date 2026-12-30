@@ -29,7 +29,7 @@ import sys
 import time
 import urllib.parse
 
-from scraper import best, blocked
+from scraper import best, blocked, mac
 from scraper.common import RAW, ROOT, FetchError, fetch, load_shops, norm_url
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -336,22 +336,34 @@ def main(argv=None):
     deals.sort(key=lambda d: (d["type"] != "free", -(d.get("discount_pct") or 0)))     # best deals get their picture first
     stats = {"cached": 0, "fetched": 0, "failed": 0, "skipped_for_time": 0}
     metas = {}
+    pages = mac.read(DEALS / f"mac-pages-{args.date}.json.gz")
+    page = mac.loader(pages)
     if not args.no_images:
         # Deals whose shop data already carries a picture skip the page visit (they lose only the
         # star rating, which shop pages rarely have outside itch.io).
         need = [d["url"] for d in deals if not (d.get("hints") or {}).get("image")]
         metas, stats = metas_for(need, args.date, budget=args.image_budget)
+        for u in need:                                  # pages the Mac opened for us
+            if u in pages and metas[u]["error"]:
+                metas[u] = page_meta(u, page)
     doc = build(args.date, deals, games, reviews, metas)
     hidden, why, failed = [], {}, []
     if not args.no_images:
         doc["deals"], hidden = split_by_picture(doc["deals"])
         known = best.load_delivery()
-        doc["deals"], why = best.pick(doc["deals"], {d["url"]: d for d in deals}, args.date, known=known, failed=failed)
+        doc["deals"], why = best.pick(doc["deals"], {d["url"]: d for d in deals}, args.date, known=known, failed=failed,
+                                      page=page, data=lambda u: page(u).json())
         if not fake:
             (DEALS / f"second-check-{args.date}.json").write_text(json.dumps(failed, ensure_ascii=False, indent=1) + "\n")
+            before, rows = _json(LIVE), DEALS / f"blocked-deals-{args.date}.json"
+            if before.get("date") == args.date and rows.exists():      # second run of the day: the live list is already today's
+                before = {"deals": [r for r in _json(rows) if r["reason"] == blocked.WHOLE_SHOP]}
             kept_out = blocked.deals(doc["deals"], failed, hidden, metas, checked, _json(DEALS / f"scrape-report-{args.date}.json"),
-                                     _json(LIVE), {s["id"]: s.get("name") for s in load_shops()}, best.BEST)
+                                     before, {s["id"]: s.get("name") for s in load_shops()}, best.BEST)
             (DEALS / f"blocked-deals-{args.date}.json").write_text(json.dumps(kept_out, ensure_ascii=False, indent=1) + "\n")
+            wanted = mac.request(failed, hidden, metas, {d["url"]: d for d in deals}, blocked.floor(doc["deals"], best.BEST))
+            (DEALS / f"mac-request-{args.date}.json").write_text(json.dumps(wanted, ensure_ascii=False, indent=1) + "\n")
+            print(f"for the Mac to check: {len(wanted)} deals (data/deals/mac-request-{args.date}.json)")
             best.US_DELIVERY.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1))

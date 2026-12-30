@@ -10,12 +10,16 @@
 #       checks the deals and builds data/deals/site-preview-DATE.json; with --go-live it also publishes
 #       (branch main only; the guards in scraper.daily still apply)
 #
+#   bash scripts/cloud-day.sh again DATE STATE_DIR PAGES [--go-live]
+#       after "finish", when data/deals/mac-request-DATE.json is not empty: the Mac opened those deals' pages
+#       (scraper/mac.py) and PAGES is its pages.json.gz; the 100 are picked again with them
+#
 # STATE_DIR/state.tar.gz carries what is not in git from one day to the next: earlier verdicts, price
 # history and the picture cache. Without it every deal would count as new, so a missing file stops the run.
 # The browsing agent starts no new jobs here: unclear deals stay off the site and are in the daily report.
 set -u
 cd "$(dirname "$0")/.." || exit 1
-STEP=${1:?prepare or finish}; DATE=${2:?date}; STATE=${3:?state folder}; shift 3
+STEP=${1:?prepare, finish or again}; DATE=${2:?date}; STATE=${3:?state folder}; shift 3
 PY=${PYTHON:-.venv/bin/python}
 KEEP=(data/prices data/deals/check-memory.json data/deals/agent-memory.json
       data/deals/page-meta-cache.json data/deals/itch-pages.json)
@@ -39,5 +43,13 @@ finish)
     ls -1 "$STATE"/state-before-*.tar.gz | sort | head -n -3 | while read -r old; do rm -f "$old"; done
     exit $code
     ;;
-*) echo "usage: $0 prepare|finish DATE STATE_DIR [--go-live]"; exit 2 ;;
+again)
+    cp "${1:?pages.json.gz from the Mac}" "data/deals/mac-pages-$DATE.json.gz" || exit 1
+    shift
+    "$PY" -m scraper.daily --date "$DATE" --publish-only "$@"
+    code=$?
+    tar czf "$STATE/state.tmp" "${KEEP[@]}" && mv "$STATE/state.tmp" "$STATE/state.tar.gz"      # the copy from before the day stays
+    exit $code
+    ;;
+*) echo "usage: $0 prepare|finish|again DATE STATE_DIR [--go-live]"; exit 2 ;;
 esac

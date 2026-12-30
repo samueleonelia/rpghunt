@@ -4,11 +4,14 @@
 # collects the result; no session on the Mac is needed.
 #
 #   round2/in/request.txt    line 1: the date (YYYY-MM-DD); then one shop id per line
+#                            or the single word "check": open the pages of the deals in round2/in/check.json
 #                            or the single word "remove": the job uninstalls itself
+#   round2/in/check.json     written before request.txt: the cloud's data/deals/mac-request-<date>.json (scraper/mac.py)
+#   round2/out/pages.json.gz what the shops answered, for the cloud
 #   round2/out/status.txt    "running ...", "done <date> exit <code>" or "refused: ..."
 #   round2/out/log.txt       the reader's log
 #
-# It only ever runs scraper.run (reads shops, writes data/deals): no Jev, no agent, no commit, no publishing.
+# It only ever runs scraper.run (reads shops, writes data/deals) and scraper.mac (opens single deals): no Jev, no agent, no commit, no publishing.
 # Install:  bash scripts/mac-round2.sh install      Remove:  bash scripts/mac-round2.sh remove
 set -u
 cd "$(dirname "$0")/.." || exit 1
@@ -59,6 +62,14 @@ while read -r line || [ -n "$line" ]; do
 done < "$OUT/request.txt"
 
 if [ "$day" = remove ]; then remove; exit; fi
+if [ "$day" = check ]; then
+    mv round2/in/check.json "$OUT/check.json" || { say "refused: no check.json"; exit 1; }
+    rm -f "$OUT/pages.json.gz"
+    say "running check"
+    caffeinate -i .venv/bin/python -m scraper.mac "$OUT/check.json" "$OUT/pages.json.gz" > "$OUT/check-log.txt" 2>&1
+    say "done check exit $?"
+    exit
+fi
 if ! [[ $day =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]; then say "refused: line 1 is not a date"; exit 1; fi
 if [ ${#shops[@]} -eq 0 ]; then say "refused: no shops named"; exit 1; fi
 
