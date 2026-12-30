@@ -42,7 +42,8 @@ class Mac(unittest.TestCase):
         raw = {u: {"url": u} for u in ("a", "b", "c")}
         rows = mac.request([{"url": "a", "retry": "a.js"}, {"url": "b", "reason": "sold out"}], [{"url": "c", "saved_usd": 30}, {"url": "b", "saved_usd": 5}],
                            {"c": {"error": "blocked"}, "b": {"error": "blocked"}}, raw, floor=20)
-        self.assertEqual(rows, [{"deal": {"url": "a"}, "also": ["a.js"]}, {"deal": {"url": "c"}, "also": ["c"]}])
+        self.assertEqual(rows, [{"deal": {"url": "a"}, "also": ["a.js"], "saved_usd": None},
+                                {"deal": {"url": "c"}, "also": ["c"], "saved_usd": 30}])
 
     def test_the_mac_opens_only_public_pages_and_each_once(self):
         load = mock.Mock(return_value=mock.Mock(body=b"<html></html>", encoding="utf-8"))

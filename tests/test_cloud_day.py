@@ -54,10 +54,19 @@ class CloudDay(unittest.TestCase):
         self.assertEqual(self.saved(), "new")
         self.assertTrue((self.state / f"state-before-{DAY}.tar.gz").exists())
 
-    def test_publishes_only_when_asked_and_passes_a_failure_on(self):
+    def test_a_failure_is_passed_on(self):
         self.run_script("prepare")
-        self.assertEqual(self.run_script("finish", "--go-live", code="1"), 1)
-        self.assertIn("--go-live", (self.repo / "args.txt").read_text())
+        self.assertEqual(self.run_script("finish", code="1"), 1)
+
+    def test_going_live_and_picking_again_are_steps_of_their_own(self):
+        self.run_script("prepare")
+        (self.repo / "args.txt").unlink()
+        self.assertEqual(self.run_script("golive"), 0)
+        self.assertIn("--go-live-only", (self.repo / "args.txt").read_text())
+        (self.repo / "args.txt").unlink()
+        self.assertEqual(self.run_script("again"), 0)                 # without pages from the Mac: only pick again
+        self.assertIn("--publish-only", (self.repo / "args.txt").read_text())
+        self.assertNotIn("go-live", (self.repo / "args.txt").read_text())
 
     def test_no_state_means_no_run(self):
         (self.state / "state.tar.gz").unlink()

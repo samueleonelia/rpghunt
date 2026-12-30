@@ -29,7 +29,7 @@ import sys
 import time
 import urllib.parse
 
-from scraper import best, blocked, mac
+from scraper import best, blocked, mac, review
 from scraper.common import RAW, ROOT, FetchError, fetch, load_shops, norm_url
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -350,21 +350,27 @@ def main(argv=None):
     hidden, why, failed = [], {}, []
     if not args.no_images:
         doc["deals"], hidden = split_by_picture(doc["deals"])
-        known = best.load_delivery()
-        doc["deals"], why = best.pick(doc["deals"], {d["url"]: d for d in deals}, args.date, known=known, failed=failed,
+        known, wide = best.load_delivery(), best.BEST + review.SPARES      # the spares: scraper/review.py
+        kept = [d for d in doc["deals"] if fake or not review.refused(d, args.date, DEALS)]
+        taken_out, doc["deals"] = len(doc["deals"]) - len(kept), kept
+        doc["deals"], why = best.pick(doc["deals"], {d["url"]: d for d in deals}, args.date, known=known, failed=failed, size=wide,
                                       page=page, data=lambda u: page(u).json())
+        if taken_out:
+            why["refused by the reading one by one"] = taken_out
         if not fake:
             (DEALS / f"second-check-{args.date}.json").write_text(json.dumps(failed, ensure_ascii=False, indent=1) + "\n")
             before, rows = _json(LIVE), DEALS / f"blocked-deals-{args.date}.json"
             if before.get("date") == args.date and rows.exists():      # second run of the day: the live list is already today's
                 before = {"deals": [r for r in _json(rows) if r["reason"] == blocked.WHOLE_SHOP]}
             kept_out = blocked.deals(doc["deals"], failed, hidden, metas, checked, _json(DEALS / f"scrape-report-{args.date}.json"),
-                                     before, {s["id"]: s.get("name") for s in load_shops()}, best.BEST)
+                                     before, {s["id"]: s.get("name") for s in load_shops()}, wide)
             (DEALS / f"blocked-deals-{args.date}.json").write_text(json.dumps(kept_out, ensure_ascii=False, indent=1) + "\n")
-            wanted = mac.request(failed, hidden, metas, {d["url"]: d for d in deals}, blocked.floor(doc["deals"], best.BEST))
+            wanted = mac.request(failed, hidden, metas, {d["url"]: d for d in deals}, blocked.floor(doc["deals"], wide))
             (DEALS / f"mac-request-{args.date}.json").write_text(json.dumps(wanted, ensure_ascii=False, indent=1) + "\n")
-            print(f"for the Mac to check: {len(wanted)} deals (data/deals/mac-request-{args.date}.json)")
             best.US_DELIVERY.write_text(json.dumps(known, ensure_ascii=False, indent=1) + "\n")
+            unread = review.prepare(doc, args.date, DEALS)
+            print(f"to read one by one before going online: {unread} deals (data/deals/judge/{args.date}/review.txt)")
+        doc["deals"] = doc["deals"][:best.BEST]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1))
 

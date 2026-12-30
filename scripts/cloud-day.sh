@@ -6,20 +6,25 @@
 #       restores what is not in git, looks for new shops and missed deals, and writes the lists of products
 #       nobody has judged yet: data/deals/judge/DATE/<nn>.txt
 #   (Claude Sonnet agents answer each list, following agents/judge-brief.md)
-#   bash scripts/cloud-day.sh finish DATE STATE_DIR [--go-live]
-#       checks the deals and builds data/deals/site-preview-DATE.json; with --go-live it also publishes
-#       (branch main only; the guards in scraper.daily still apply)
+#   bash scripts/cloud-day.sh finish DATE STATE_DIR
+#       checks the deals, picks the 100 and some spares, and writes data/deals/judge/DATE/review.txt.
+#       Nothing goes online yet
+#   (Claude reads every line of it, following agents/review-brief.md, and writes review.answers next to it)
+#   bash scripts/cloud-day.sh golive DATE STATE_DIR
+#       puts the first 100 deals with a yes online (branch main only). Refused while one was not read
 #
-#   bash scripts/cloud-day.sh again DATE STATE_DIR PAGES [--go-live]
-#       after "finish", when data/deals/mac-request-DATE.json is not empty: the Mac opened those deals' pages
-#       (scraper/mac.py) and PAGES is its pages.json.gz; the 100 are picked again with them
+#   bash scripts/cloud-day.sh again DATE STATE_DIR [PAGES]
+#       after "golive", when data/deals/mac-request-DATE.json is not empty: the Mac opened those deals' pages
+#       (scraper/mac.py) and PAGES is its pages.json.gz; the 100 are picked again with them.
+#       Then the reading (only new deals are listed) and "golive" once more. Without PAGES: only pick again,
+#       for when the reading refused so many that fewer than 100 are left
 #
 # STATE_DIR/state.tar.gz carries what is not in git from one day to the next: earlier verdicts, price
 # history and the picture cache. Without it every deal would count as new, so a missing file stops the run.
 # The browsing agent starts no new jobs here: unclear deals stay off the site and are in the daily report.
 set -u
 cd "$(dirname "$0")/.." || exit 1
-STEP=${1:?prepare, finish or again}; DATE=${2:?date}; STATE=${3:?state folder}; shift 3
+STEP=${1:?prepare, finish, golive or again}; DATE=${2:?date}; STATE=${3:?state folder}; shift 3
 PY=${PYTHON:-.venv/bin/python}
 KEEP=(data/prices data/deals/check-memory.json data/deals/agent-memory.json
       data/deals/page-meta-cache.json data/deals/itch-pages.json)
@@ -44,12 +49,14 @@ finish)
     exit $code
     ;;
 again)
-    cp "${1:?pages.json.gz from the Mac}" "data/deals/mac-pages-$DATE.json.gz" || exit 1
-    shift
-    "$PY" -m scraper.daily --date "$DATE" --publish-only "$@"
+    if [ $# -gt 0 ]; then cp "$1" "data/deals/mac-pages-$DATE.json.gz" || exit 1; fi
+    "$PY" -m scraper.daily --date "$DATE" --max-agent-jobs 0 --publish-only
     code=$?
     tar czf "$STATE/state.tmp" "${KEEP[@]}" && mv "$STATE/state.tmp" "$STATE/state.tar.gz"      # the copy from before the day stays
     exit $code
     ;;
-*) echo "usage: $0 prepare|finish|again DATE STATE_DIR [--go-live]"; exit 2 ;;
+golive)
+    "$PY" -m scraper.daily --date "$DATE" --claude-check --max-agent-jobs 0 --go-live-only
+    ;;
+*) echo "usage: $0 prepare|finish|golive|again DATE STATE_DIR"; exit 2 ;;
 esac

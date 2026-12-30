@@ -71,3 +71,7 @@ data/deals/judge/
 # Deals checked from the Mac: the request and the pages
 data/deals/mac-request-*.json
 data/deals/mac-pages-*.json.gz
+
+# The chosen deals with their spares, before the reading one by one
+data/deals/candidates-*.json
+data/deals/day-*-FAKE.json

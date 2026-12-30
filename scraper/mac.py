@@ -35,9 +35,9 @@ class Page:
 def request(failed, hidden, metas, raw, floor=0):
     """failed: rows of best.pick (those with a "retry" page); hidden: deals without a picture; raw: {url: deal};
     floor: a hidden deal is worth asking about when it saves more than the last of the 100.
-    -> [{"deal", "also"}] for the Mac; "also" is the page that refused the cloud."""
-    out = [{"deal": raw[f["url"]], "also": [f["retry"]]} for f in failed if f.get("retry")]
-    out += [{"deal": raw[d["url"]], "also": [d["url"]]} for d in hidden
+    -> [{"deal", "also", "saved_usd"}] for the Mac; "also" is the page that refused the cloud."""
+    out = [{"deal": raw[f["url"]], "also": [f["retry"]], "saved_usd": f.get("saved_usd")} for f in failed if f.get("retry")]
+    out += [{"deal": raw[d["url"]], "also": [d["url"]], "saved_usd": d.get("saved_usd")} for d in hidden
             if metas.get(d["url"], {}).get("error") in ("blocked", "robot check") and (d.get("saved_usd") or 0) > floor]
     return out
 

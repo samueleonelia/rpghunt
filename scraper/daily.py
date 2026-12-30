@@ -8,6 +8,7 @@ python -m scraper.daily [--date D] [--fake] [--skip-run] [--baseline | --preview
   3. check      Jev check on run deals + candidates              (scraper.check)
   4. escalate   browsing agent for what Jev could not settle     (scraper.escalate, every job)
   5. publish    the site's deals file, as a PREVIEW              (scraper.publish; never docs/data/deals.json)
+                + the list Claude reads before go-live           (scraper.review)
   6. report     data/deals/daily-report-<date>.md, plain English
 
 A stage that fails is written down in the report and the day goes on with the next one.
@@ -19,9 +20,10 @@ A stage that fails is written down in the report and the day goes on with the ne
             no Jev, no agent, nothing published, memory unchanged.
 --claude-check  the day in two halves, for a machine without the Jev key: the shops, discover and misses are
             done, and Claude has answered the lists of scraper.judge. Goes on from the check.
+--go-live-only  the last step, once Claude has read the chosen deals one by one: the first 100 with a yes go live.
 --go-live   after a clean day, copy the site file to docs/data/deals.json, commit the day's files
-            and push (GitHub Pages republishes). Refused when a step failed, when not on `main`, or
-            when the deal count collapses (under half of what is live). The scheduled run uses it.
+            and push (GitHub Pages republishes). Refused when a step failed, when not on `main`, when a deal
+            was not read by Claude yet (scraper.review), or when the deal count collapses (under half of what is live). The scheduled run uses it.
 --notify    a Mac notification at the end: the alerts, or a one-line summary.
 
 Rule: finding deals is never capped on purpose. The agent runs every job; the cost alarm only
@@ -35,7 +37,7 @@ import subprocess
 import time
 import types
 
-from scraper import best, check, discover, escalate, judge, missed, publish
+from scraper import best, check, discover, escalate, judge, missed, publish, review
 from scraper import run as run_mod
 from scraper import common
 from scraper.common import ROOT
@@ -161,12 +163,20 @@ def stage_golive(ctx, results=None, folder=REPORTS, live_path=None):
         return {"status": "skipped", "note": "not asked (--go-live)"}
     live_path = live_path or LIVE
     site_path = folder / f"site-preview-{ctx.date}.json"
+    try:
+        site, out = review.settle(ctx.date, folder)
+    except review.ReviewError as e:
+        return {"status": "refused", "note": str(e)}
     branch = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
-    why = golive_refusal(ctx, results or {}, _read(site_path), _read(live_path), branch)
+    why = golive_refusal(ctx, results or {}, site, _read(live_path), branch)
     if why:
         return {"status": "refused", "note": why}
+    site_path.write_text(json.dumps(site, ensure_ascii=False, indent=1))
     shutil.copyfile(site_path, live_path)
-    return {"status": "ok", "note": f"{len(_read(live_path).get('deals', []))} deals copied to the site file"}
+    for_mac = review.narrow(ctx.date, site["deals"], folder)
+    print(f"for the Mac to check: {for_mac} deals (data/deals/mac-request-{ctx.date}.json)")
+    return {"status": "ok", "read_out": out,
+            "note": f"{len(site['deals'])} deals copied to the site file, each one read first; {len(out)} refused and replaced"}
 
 
 def commit_and_push(date):
@@ -369,6 +379,11 @@ def build_report(ctx, results, folder=REPORTS):
         L.append(f"   Refused when read again at the shop just before publishing ({len(refused)}): "
                  + "; ".join(f"[{d['title']}]({d['url']}) ({d['reason']})" for d in refused) + ".")
 
+    read_out = (results.get("golive") or {}).get("read_out") or []
+    if read_out:
+        L.append(f"   Refused by the reading one by one, before going online ({len(read_out)}): "
+                 + "; ".join(f"[{d['title']}]({d['url']}) ({d['why']})" for d in read_out) + ".")
+
     L += ["", "## Published by type", ""]
     L.append(", ".join(f"{t}: {n}" for t, n in sorted(by_type.items(), key=lambda kv: -kv[1])) or "Nothing published.")
 
@@ -472,34 +487,55 @@ def run_day(ctx, stages=None, folder=REPORTS, clock=time.monotonic):
         res["seconds"] = round(clock() - start, 1)
         results[name] = res
         print(f"-- {name}: {res['status']} in {res['seconds']} s" + (f" ({res['note']})" if res.get("note") else ""))
-    text = build_report(ctx, results, folder)
+    return results, save_day(ctx, results, [], folder)
+
+
+def day_file(ctx, folder):
+    return folder / f"day-{ctx.date}{'-FAKE' if ctx.fake else ''}.json"
+
+
+def save_day(ctx, results, notes, folder):
+    """Write the report, and what a later step of the same day needs to know. -> the report's path."""
     folder.mkdir(parents=True, exist_ok=True)
+    day_file(ctx, folder).write_text(json.dumps({"results": results, "notes": notes}, ensure_ascii=False, indent=1) + "\n")
     path = folder / f"daily-report-{ctx.date}{'-FAKE' if ctx.fake else ''}.md"
-    path.write_text(text)
-    return results, path
+    path.write_text(build_report(ctx, results, folder) + "".join(notes))
+    return path
+
+
+def golive_only(ctx, folder=REPORTS, live_path=None):
+    """The last step, after Claude's reading. Refused when a step of the day failed or never ran. -> (results, report_path)."""
+    ctx.go_live = True
+    day = _read(day_file(ctx, folder))
+    results, notes = day.get("results") or {}, day.get("notes") or []
+    if results.get("publish", {}).get("status") != "ok":
+        res = {"status": "refused", "note": "the list was not built today"}
+    else:
+        try:
+            res = stage_golive(ctx, results, folder, live_path)
+        except Exception as e:
+            res = {"status": "error", "note": f"{type(e).__name__}: {e}"[:300]}
+    results["golive"] = {**res, "seconds": 0}
+    print(f"-- golive: {res['status']} ({res.get('note')})")
+    return results, save_day(ctx, results, notes, folder)
 
 
 def publish_again(ctx, stages=None, folder=REPORTS):
-    """Pick the 100 again and add a line to the day's report. -> (results, report_path)."""
-    stages = {**DEFAULT_STAGES, **(stages or {})}
-    results = {}
-    for name in ("publish", "golive"):
-        try:
-            res = dict((stages[name](ctx, results) if stages[name] is stage_golive else stages[name](ctx)) or {})
-        except (Exception, SystemExit) as e:
-            res = {"status": "error", "note": f"{type(e).__name__}: {e}"[:300]}
-        res.setdefault("status", "ok")
-        res["seconds"] = res.get("seconds", 0)
-        results[name] = res
-        print(f"-- {name}: {res['status']}" + (f" ({res['note']})" if res.get("note") else ""))
-    path = folder / f"daily-report-{ctx.date}.md"
-    left = _read(folder / f"blocked-deals-{ctx.date}.json", [])
-    with path.open("a") as fh:
-        fh.write("\n## Built again after the Mac's check\n\n"
-                 f"- {results['publish'].get('note') or results['publish']['status']}.\n"
-                 f"- Go-live: {results['golive'].get('note') or results['golive']['status']}.\n"
-                 f"- Deals nobody could check because of a block: {len(left)}.\n")
-    return results, path
+    """Pick the deals again, after the day's run. Going live is a step of its own (golive_only). -> (results, report_path)."""
+    day = _read(day_file(ctx, folder))
+    results, notes = day.get("results") or {}, day.get("notes") or []
+    start = time.monotonic()
+    try:
+        res = dict({**DEFAULT_STAGES, **(stages or {})}["publish"](ctx) or {})
+    except (Exception, SystemExit) as e:
+        res = {"status": "error", "note": f"{type(e).__name__}: {e}"[:300]}
+    res.setdefault("status", "ok")
+    res["seconds"] = round(time.monotonic() - start, 1)
+    results["publish"] = res
+    results["golive"] = {"status": "skipped", "note": "the new list waits for the reading one by one", "seconds": 0}
+    print(f"-- publish: {res['status']}" + (f" ({res['note']})" if res.get("note") else ""))
+    notes.append(f"\n## Built again\n\n- {res.get('note') or res['status']}.\n")
+    return results, save_day(ctx, results, notes, folder)
 
 
 def main(argv=None):
@@ -515,6 +551,8 @@ def main(argv=None):
                     help="second half of the day: go on from the check, with Claude's answers instead of Jev")
     ap.add_argument("--publish-only", action="store_true",
                     help="build the site again, after the day's run: used when the Mac has checked deals the cloud could not open")
+    ap.add_argument("--go-live-only", action="store_true",
+                    help="put the day's deals online, once each of them has been read (scraper.review); then commit and push")
     ap.add_argument("--go-live", action="store_true",
                     help="after a clean day: copy the deals to the live site file, commit and push")
     ap.add_argument("--notify", action="store_true", help="Mac notification at the end (alerts or a summary)")
@@ -526,7 +564,9 @@ def main(argv=None):
     ctx = types.SimpleNamespace(date=args.date, fake=args.fake, skip_run=args.skip_run, baseline=args.baseline,
                                 preview=args.preview, go_live=args.go_live, claude_check=args.claude_check,
                                 max_agent_jobs=args.max_agent_jobs, cost_alarm=args.cost_alarm)
-    if args.publish_only:
+    if args.go_live_only:
+        results, path = golive_only(ctx)
+    elif args.publish_only:
         results, path = publish_again(ctx)
     else:
         results, path = run_day(ctx)
