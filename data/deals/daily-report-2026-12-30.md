@@ -7,7 +7,7 @@
 
 ## The short version
 
-- 100 deals would go on the site (48 physical, 39 sale, 13 bundle).
+- 100 deals would go on the site (48 physical, 40 sale, 12 bundle).
 - 669 deals were left for the browsing agent; it handled 109 of them today.
 - 71 item(s) need your check.
 - 71 shops read; 49 sale links in the lead posts were not found by our readers.
@@ -18,7 +18,7 @@
 1. **Shops:** 71 shops, 71 read fine, 0 blocked us, 0 had errors. They gave 15341 possible deals.
 2. **Leads and new sellers:** 421 links from 18 of 18 sources (135 on shops we read, 130 on shops that block robots, 156 on unknown sites). 128 unknown sites, 9 checked today (the rest were checked in the last 30 days), 0 new shops added.
 3. **Misses:** 49 leads were not in today's run; 0 turned into candidate deals.
-4. **Claude check:** 15341 deals in, 15180 unchanged since an earlier run (verdict reused, no cost), 32 dropped by plain rules (not a discount, ended), 34 dropped as not RPG, 6906 passed, 669 sent to the agent, 193 waiting for price history.
+4. **Claude check:** 15341 deals in, 15271 unchanged since an earlier run (verdict reused, no cost), 32 dropped by plain rules (not a discount, ended), 5 dropped as not RPG, 6905 passed, 669 sent to the agent, 193 waiting for price history.
 5. **Browsing agent:** 677 jobs found, 0 run now, 109 answered from memory (same link and price, no cost), 34 deals it published.
 6. **Site file:** 100 deals (1040 more hidden because they have no picture, 171 left out as sold out, 14 as wholesale; 11 linked to the game list).
    Passed over while picking the best: no description: 7; another version of a deal in the list: 22; sold out: 11; no discount any more: 1; not in English: 4; cannot be checked again at its shop: 1; no delivery to the United States: 1; only for other countries: 1.
@@ -26,7 +26,7 @@
 
 ## Published by type
 
-physical: 48, sale: 39, bundle: 13
+physical: 48, sale: 40, bundle: 12
 
 ## Top 10 deals
 
@@ -229,11 +229,11 @@ Why we missed them: 42 x the page shows no discount; 4 x the shop blocks robots 
 - Read the shops: 0.0 s (skipped): done in the first half of the day
 - Find leads and new shops: 0.0 s (skipped): done in the first half of the day
 - Look for misses: 0.0 s (skipped): done in the first half of the day
-- Check the deals: 4.1 s (ok)
+- Check the deals: 4.3 s (ok)
 - Browsing agent: 0.6 s (ok)
-- Build the site file: 380.3 s (ok): 100 deals; 1040 hidden, no picture; pages opened 2493, from cache 31
+- Build the site file: 379.2 s (ok): 100 deals; 1040 hidden, no picture; pages opened 2492, from cache 31
 - Put the deals on the site: 0.0 s (ok): 100 deals copied to the site file
-- **Total: 385.0 s (6.4 min)**
+- **Total: 384.1 s (6.4 min)**
 
 ## Cost
 

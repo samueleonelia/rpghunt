@@ -17,15 +17,15 @@
  "counts": {
   "deals_in": 15341,
   "dropped_by_code": 32,
-  "rpg_dropped_stage_a": 34,
+  "rpg_dropped_stage_a": 5,
   "stage_b_deals": 0,
-  "reused_from_memory": 15180,
-  "published": 6906,
-  "dropped_total": 7485,
+  "reused_from_memory": 15271,
+  "published": 6905,
+  "dropped_total": 7486,
   "needs_agent": 669,
   "wait": 193,
   "not_published_by_reason": {
-   "rpg_no": 7453,
+   "rpg_no": 7454,
    "rpg_unsure": 412,
    "offer_unsure": 242,
    "everyday_no_drop": 193,
@@ -13038,13 +13038,13 @@
    "title": "Legend of the Five Rings Fiction",
    "shop": "Bundle of Holding",
    "source": "bundle-page",
-   "decision": "publish",
-   "stage": "B",
+   "decision": "drop",
+   "stage": "A",
    "reasons": [
-    "ok"
+    "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 1.0,
+    "rpg_p": 0.05,
     "history": {
      "days_seen": 0,
      "lowest_before": null,
@@ -13053,7 +13053,8 @@
      "new_on_sale": true
     },
     "page_fetched": false,
-    "rpg_stage_a": 1.0
+    "rpg_stage_a": 0.05,
+    "rules": 2
    }
   },
   {
@@ -107571,26 +107572,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.16"
    ],
    "check": {
-    "rpg_p": 0.16,
     "history": {
      "days_seen": 31,
-     "lowest_before": 5.2,
-     "usual_price": 7.5,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 5.2,
+     "new_on_sale": false,
+     "usual_price": 7.5
     },
-    "page_fetched": false,
+    "history_drop": true,
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "history_drop": true,
-    "rpg_stage_a": 0.16
+    "page_fetched": false,
+    "rpg_p": 0.16,
+    "rpg_stage_a": 0.16,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -145510,26 +145512,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.16"
    ],
    "check": {
-    "rpg_p": 0.16,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.69,
-     "usual_price": 2.69,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.69,
+     "new_on_sale": true,
+     "usual_price": 2.69
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.16
+    "page_fetched": false,
+    "rpg_p": 0.16,
+    "rpg_stage_a": 0.16,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -145612,26 +145615,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.72,
     "history": {
      "days_seen": 15,
-     "lowest_before": 5.75,
-     "usual_price": 5.75,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 5.75,
+     "new_on_sale": true,
+     "usual_price": 5.75
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.72
+    "page_fetched": false,
+    "rpg_p": 0.72,
+    "rpg_stage_a": 0.72,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146138,26 +146142,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.24"
    ],
    "check": {
-    "rpg_p": 0.24,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.24
+    "page_fetched": false,
+    "rpg_p": 0.24,
+    "rpg_stage_a": 0.24,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146166,26 +146171,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.24"
    ],
    "check": {
-    "rpg_p": 0.24,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.24
+    "page_fetched": false,
+    "rpg_p": 0.24,
+    "rpg_stage_a": 0.24,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146194,26 +146200,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.17"
    ],
    "check": {
-    "rpg_p": 0.17,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.17
+    "page_fetched": false,
+    "rpg_p": 0.17,
+    "rpg_stage_a": 0.17,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146222,26 +146229,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.21"
    ],
    "check": {
-    "rpg_p": 0.21,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.69,
-     "usual_price": 2.69,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.69,
+     "new_on_sale": true,
+     "usual_price": 2.69
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.21
+    "page_fetched": false,
+    "rpg_p": 0.21,
+    "rpg_stage_a": 0.21,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146250,26 +146258,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.20"
    ],
    "check": {
-    "rpg_p": 0.2,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.2
+    "page_fetched": false,
+    "rpg_p": 0.2,
+    "rpg_stage_a": 0.2,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146452,26 +146461,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.19"
    ],
    "check": {
-    "rpg_p": 0.19,
     "history": {
      "days_seen": 15,
-     "lowest_before": 1.79,
-     "usual_price": 1.79,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 1.79,
+     "new_on_sale": true,
+     "usual_price": 1.79
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.19
+    "page_fetched": false,
+    "rpg_p": 0.19,
+    "rpg_stage_a": 0.19,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146480,26 +146490,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.20"
    ],
    "check": {
-    "rpg_p": 0.2,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.2
+    "page_fetched": false,
+    "rpg_p": 0.2,
+    "rpg_stage_a": 0.2,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146508,26 +146519,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.18"
    ],
    "check": {
-    "rpg_p": 0.18,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.18
+    "page_fetched": false,
+    "rpg_p": 0.18,
+    "rpg_stage_a": 0.18,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146536,26 +146548,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.16"
    ],
    "check": {
-    "rpg_p": 0.16,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.16
+    "page_fetched": false,
+    "rpg_p": 0.16,
+    "rpg_stage_a": 0.16,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146564,26 +146577,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.18"
    ],
    "check": {
-    "rpg_p": 0.18,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.18
+    "page_fetched": false,
+    "rpg_p": 0.18,
+    "rpg_stage_a": 0.18,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146592,26 +146606,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.16"
    ],
    "check": {
-    "rpg_p": 0.16,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.16
+    "page_fetched": false,
+    "rpg_p": 0.16,
+    "rpg_stage_a": 0.16,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146620,26 +146635,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.24"
    ],
    "check": {
-    "rpg_p": 0.24,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.24
+    "page_fetched": false,
+    "rpg_p": 0.24,
+    "rpg_stage_a": 0.24,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146940,26 +146956,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.74,
     "history": {
      "days_seen": 15,
-     "lowest_before": 1.79,
-     "usual_price": 1.79,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 1.79,
+     "new_on_sale": true,
+     "usual_price": 1.79
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.74
+    "page_fetched": false,
+    "rpg_p": 0.74,
+    "rpg_stage_a": 0.74,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146968,26 +146985,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.52"
    ],
    "check": {
-    "rpg_p": 0.52,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.09,
-     "usual_price": 2.09,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.09,
+     "new_on_sale": true,
+     "usual_price": 2.09
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.52
+    "page_fetched": false,
+    "rpg_p": 0.52,
+    "rpg_stage_a": 0.52,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -146996,26 +147014,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.54"
    ],
    "check": {
-    "rpg_p": 0.54,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.09,
-     "usual_price": 2.09,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.09,
+     "new_on_sale": true,
+     "usual_price": 2.09
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.54
+    "page_fetched": false,
+    "rpg_p": 0.54,
+    "rpg_stage_a": 0.54,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -147024,26 +147043,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.7,
     "history": {
      "days_seen": 15,
-     "lowest_before": 1.79,
-     "usual_price": 1.79,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 1.79,
+     "new_on_sale": true,
+     "usual_price": 1.79
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.7
+    "page_fetched": false,
+    "rpg_p": 0.7,
+    "rpg_stage_a": 0.7,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -147052,26 +147072,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.72,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.51,
-     "usual_price": 2.51,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.51,
+     "new_on_sale": true,
+     "usual_price": 2.51
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.72
+    "page_fetched": false,
+    "rpg_p": 0.72,
+    "rpg_stage_a": 0.72,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -147080,26 +147101,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.7,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.7
+    "page_fetched": false,
+    "rpg_p": 0.7,
+    "rpg_stage_a": 0.7,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -147108,26 +147130,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.75,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.75
+    "page_fetched": false,
+    "rpg_p": 0.75,
+    "rpg_stage_a": 0.75,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -147136,26 +147159,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.72,
     "history": {
      "days_seen": 15,
-     "lowest_before": 1.79,
-     "usual_price": 1.79,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 1.79,
+     "new_on_sale": true,
+     "usual_price": 1.79
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.72
+    "page_fetched": false,
+    "rpg_p": 0.72,
+    "rpg_stage_a": 0.72,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -147164,26 +147188,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.57"
    ],
    "check": {
-    "rpg_p": 0.57,
     "history": {
      "days_seen": 15,
-     "lowest_before": 1.79,
-     "usual_price": 1.79,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 1.79,
+     "new_on_sale": true,
+     "usual_price": 1.79
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.57
+    "page_fetched": false,
+    "rpg_p": 0.57,
+    "rpg_stage_a": 0.57,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -147192,26 +147217,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.62"
    ],
    "check": {
-    "rpg_p": 0.62,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.09,
-     "usual_price": 2.09,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.09,
+     "new_on_sale": true,
+     "usual_price": 2.09
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.62
+    "page_fetched": false,
+    "rpg_p": 0.62,
+    "rpg_stage_a": 0.62,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -147220,26 +147246,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.62"
    ],
    "check": {
-    "rpg_p": 0.62,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.51,
-     "usual_price": 2.51,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.51,
+     "new_on_sale": true,
+     "usual_price": 2.51
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.62
+    "page_fetched": false,
+    "rpg_p": 0.62,
+    "rpg_stage_a": 0.62,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -147277,26 +147304,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.25"
    ],
    "check": {
-    "rpg_p": 0.25,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.25
+    "page_fetched": false,
+    "rpg_p": 0.25,
+    "rpg_stage_a": 0.25,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -148620,26 +148648,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.36"
    ],
    "check": {
-    "rpg_p": 0.36,
     "history": {
      "days_seen": 15,
-     "lowest_before": 6.71,
-     "usual_price": 6.71,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 6.71,
+     "new_on_sale": true,
+     "usual_price": 6.71
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.36
+    "page_fetched": false,
+    "rpg_p": 0.36,
+    "rpg_stage_a": 0.36,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -149538,26 +149567,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.28"
    ],
    "check": {
-    "rpg_p": 0.28,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.28
+    "page_fetched": false,
+    "rpg_p": 0.28,
+    "rpg_stage_a": 0.28,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -150310,26 +150340,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.27"
    ],
    "check": {
-    "rpg_p": 0.27,
     "history": {
      "days_seen": 16,
-     "lowest_before": 6.71,
-     "usual_price": 6.71,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 6.71,
+     "new_on_sale": true,
+     "usual_price": 6.71
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.27
+    "page_fetched": false,
+    "rpg_p": 0.27,
+    "rpg_stage_a": 0.27,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -151053,26 +151084,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.30"
    ],
    "check": {
-    "rpg_p": 0.3,
     "history": {
      "days_seen": 16,
-     "lowest_before": 6.71,
-     "usual_price": 6.71,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 6.71,
+     "new_on_sale": true,
+     "usual_price": 6.71
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.3
+    "page_fetched": false,
+    "rpg_p": 0.3,
+    "rpg_stage_a": 0.3,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -151971,26 +152003,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.51"
    ],
    "check": {
-    "rpg_p": 0.51,
     "history": {
      "days_seen": 15,
-     "lowest_before": 6.71,
-     "usual_price": 6.71,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 6.71,
+     "new_on_sale": true,
+     "usual_price": 6.71
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.51
+    "page_fetched": false,
+    "rpg_p": 0.51,
+    "rpg_stage_a": 0.51,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153272,26 +153305,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.30"
    ],
    "check": {
-    "rpg_p": 0.3,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.3
+    "page_fetched": false,
+    "rpg_p": 0.3,
+    "rpg_stage_a": 0.3,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153300,26 +153334,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.24"
    ],
    "check": {
-    "rpg_p": 0.24,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.24
+    "page_fetched": false,
+    "rpg_p": 0.24,
+    "rpg_stage_a": 0.24,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153328,26 +153363,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.27"
    ],
    "check": {
-    "rpg_p": 0.27,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.27
+    "page_fetched": false,
+    "rpg_p": 0.27,
+    "rpg_stage_a": 0.27,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153356,26 +153392,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.26"
    ],
    "check": {
-    "rpg_p": 0.26,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.26
+    "page_fetched": false,
+    "rpg_p": 0.26,
+    "rpg_stage_a": 0.26,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153384,26 +153421,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.27"
    ],
    "check": {
-    "rpg_p": 0.27,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.27
+    "page_fetched": false,
+    "rpg_p": 0.27,
+    "rpg_stage_a": 0.27,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153412,26 +153450,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.28"
    ],
    "check": {
-    "rpg_p": 0.28,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.28
+    "page_fetched": false,
+    "rpg_p": 0.28,
+    "rpg_stage_a": 0.28,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153440,26 +153479,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.27"
    ],
    "check": {
-    "rpg_p": 0.27,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.27
+    "page_fetched": false,
+    "rpg_p": 0.27,
+    "rpg_stage_a": 0.27,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153468,26 +153508,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.26"
    ],
    "check": {
-    "rpg_p": 0.26,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.26
+    "page_fetched": false,
+    "rpg_p": 0.26,
+    "rpg_stage_a": 0.26,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153496,26 +153537,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.31"
    ],
    "check": {
-    "rpg_p": 0.31,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.31
+    "page_fetched": false,
+    "rpg_p": 0.31,
+    "rpg_stage_a": 0.31,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153524,26 +153566,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.29"
    ],
    "check": {
-    "rpg_p": 0.29,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.29
+    "page_fetched": false,
+    "rpg_p": 0.29,
+    "rpg_stage_a": 0.29,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153552,26 +153595,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.28"
    ],
    "check": {
-    "rpg_p": 0.28,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.28
+    "page_fetched": false,
+    "rpg_p": 0.28,
+    "rpg_stage_a": 0.28,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153580,26 +153624,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.26"
    ],
    "check": {
-    "rpg_p": 0.26,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.39,
-     "usual_price": 2.39,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.39,
+     "new_on_sale": true,
+     "usual_price": 2.39
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.26
+    "page_fetched": false,
+    "rpg_p": 0.26,
+    "rpg_stage_a": 0.26,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -153608,26 +153653,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.18"
    ],
    "check": {
-    "rpg_p": 0.18,
     "history": {
      "days_seen": 12,
-     "lowest_before": 2.24,
-     "usual_price": 2.24,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.24,
+     "new_on_sale": true,
+     "usual_price": 2.24
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.18
+    "page_fetched": false,
+    "rpg_p": 0.18,
+    "rpg_stage_a": 0.18,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -155642,26 +155688,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.38"
    ],
    "check": {
-    "rpg_p": 0.38,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.93,
-     "usual_price": 2.93,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.93,
+     "new_on_sale": true,
+     "usual_price": 2.93
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.38
+    "page_fetched": false,
+    "rpg_p": 0.38,
+    "rpg_stage_a": 0.38,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -155670,26 +155717,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.32"
    ],
    "check": {
-    "rpg_p": 0.32,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.09,
-     "usual_price": 2.09,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.09,
+     "new_on_sale": true,
+     "usual_price": 2.09
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.32
+    "page_fetched": false,
+    "rpg_p": 0.32,
+    "rpg_stage_a": 0.32,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -155698,26 +155746,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.31"
    ],
    "check": {
-    "rpg_p": 0.31,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.09,
-     "usual_price": 2.09,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.09,
+     "new_on_sale": true,
+     "usual_price": 2.09
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.31
+    "page_fetched": false,
+    "rpg_p": 0.31,
+    "rpg_stage_a": 0.31,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -155726,26 +155775,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.36"
    ],
    "check": {
-    "rpg_p": 0.36,
     "history": {
      "days_seen": 15,
-     "lowest_before": 4.19,
-     "usual_price": 4.19,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 4.19,
+     "new_on_sale": true,
+     "usual_price": 4.19
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.36
+    "page_fetched": false,
+    "rpg_p": 0.36,
+    "rpg_stage_a": 0.36,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -155754,26 +155804,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.26"
    ],
    "check": {
-    "rpg_p": 0.26,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.09,
-     "usual_price": 2.09,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.09,
+     "new_on_sale": true,
+     "usual_price": 2.09
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.26
+    "page_fetched": false,
+    "rpg_p": 0.26,
+    "rpg_stage_a": 0.26,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -155782,26 +155833,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.35"
    ],
    "check": {
-    "rpg_p": 0.35,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.09,
-     "usual_price": 2.09,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.09,
+     "new_on_sale": true,
+     "usual_price": 2.09
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.35
+    "page_fetched": false,
+    "rpg_p": 0.35,
+    "rpg_stage_a": 0.35,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -155810,26 +155862,27 @@
    "shop": "DriveThruRPG",
    "source": "drivethrurpg-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.40"
    ],
    "check": {
-    "rpg_p": 0.4,
     "history": {
      "days_seen": 15,
-     "lowest_before": 2.09,
-     "usual_price": 2.09,
      "last_run": "2026-12-29",
-     "new_on_sale": true
+     "lowest_before": 2.09,
+     "new_on_sale": true,
+     "usual_price": 2.09
     },
-    "page_fetched": false,
+    "new_on_sale": "2026-12-29",
     "offer_kind": {
      "choice": "promotion",
      "confidence": 1.0
     },
-    "new_on_sale": "2026-12-29",
-    "rpg_stage_a": 0.4
+    "page_fetched": false,
+    "rpg_p": 0.4,
+    "rpg_stage_a": 0.4,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -186077,21 +186130,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 31,
-     "lowest_before": 129.0,
-     "usual_price": 129.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 129.0,
+     "new_on_sale": false,
+     "usual_price": 129.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -186494,21 +186548,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 5,
-     "lowest_before": 22.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -186517,21 +186572,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 31,
-     "lowest_before": 86.0,
-     "usual_price": 86.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 86.0,
+     "new_on_sale": false,
+     "usual_price": 86.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -186662,21 +186718,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 31,
-     "lowest_before": 43.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 43.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -186685,21 +186742,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 31,
-     "lowest_before": 43.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 43.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -186733,21 +186791,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 31,
-     "lowest_before": 22.0,
-     "usual_price": 36.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 36.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -186756,21 +186815,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 31,
-     "lowest_before": 22.0,
-     "usual_price": 36.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 36.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -187439,21 +187499,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 5,
-     "lowest_before": 15.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 15.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -187487,21 +187548,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 5,
-     "lowest_before": 15.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 15.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -187510,21 +187572,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 4,
-     "lowest_before": 15.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 15.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -187654,21 +187717,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 4,
-     "lowest_before": 22.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -187725,21 +187789,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.97,
     "history": {
      "days_seen": 4,
-     "lowest_before": 41.0,
-     "usual_price": 41.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 41.0,
+     "new_on_sale": false,
+     "usual_price": 41.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.97
+    "rpg_p": 0.97,
+    "rpg_stage_a": 0.97,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -188039,21 +188104,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.18"
    ],
    "check": {
-    "rpg_p": 0.18,
     "history": {
      "days_seen": 4,
-     "lowest_before": 63.0,
-     "usual_price": 66.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 63.0,
+     "new_on_sale": false,
+     "usual_price": 66.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.18
+    "rpg_p": 0.18,
+    "rpg_stage_a": 0.18,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -188182,21 +188248,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.06"
    ],
    "check": {
-    "rpg_p": 0.06,
     "history": {
      "days_seen": 4,
-     "lowest_before": 22.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.06
+    "rpg_p": 0.06,
+    "rpg_stage_a": 0.06,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -188627,21 +188694,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 3,
-     "lowest_before": 132.0,
-     "usual_price": 132.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 132.0,
+     "new_on_sale": false,
+     "usual_price": 132.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -188698,21 +188766,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.98,
     "history": {
      "days_seen": 30,
-     "lowest_before": 43.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 43.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.98
+    "rpg_p": 0.98,
+    "rpg_stage_a": 0.98,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -188721,21 +188790,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 3,
-     "lowest_before": 132.0,
-     "usual_price": 132.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 132.0,
+     "new_on_sale": false,
+     "usual_price": 132.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -188865,21 +188935,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.97,
     "history": {
      "days_seen": 4,
-     "lowest_before": 22.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.97
+    "rpg_p": 0.97,
+    "rpg_stage_a": 0.97,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -189348,21 +189419,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.12"
    ],
    "check": {
-    "rpg_p": 0.12,
     "history": {
      "days_seen": 4,
-     "lowest_before": 22.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.12
+    "rpg_p": 0.12,
+    "rpg_stage_a": 0.12,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -189539,21 +189611,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.06"
    ],
    "check": {
-    "rpg_p": 0.06,
     "history": {
      "days_seen": 4,
-     "lowest_before": 22.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.06
+    "rpg_p": 0.06,
+    "rpg_stage_a": 0.06,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -190412,21 +190485,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 3,
-     "lowest_before": 44.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 44.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -190435,21 +190509,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 3,
-     "lowest_before": 44.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 44.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -190458,21 +190533,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 3,
-     "lowest_before": 44.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 44.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -190481,21 +190557,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 3,
-     "lowest_before": 44.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 44.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -191325,21 +191402,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.97,
     "history": {
      "days_seen": 4,
-     "lowest_before": 22.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.97
+    "rpg_p": 0.97,
+    "rpg_stage_a": 0.97,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -191348,21 +191426,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 4,
-     "lowest_before": 22.0,
-     "usual_price": 22.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 22.0,
+     "new_on_sale": false,
+     "usual_price": 22.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -191660,21 +191739,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 30,
-     "lowest_before": 257.0,
-     "usual_price": 257.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 257.0,
+     "new_on_sale": false,
+     "usual_price": 257.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -191683,21 +191763,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 30,
-     "lowest_before": 129.0,
-     "usual_price": 129.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 129.0,
+     "new_on_sale": false,
+     "usual_price": 129.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -191922,21 +192003,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.98,
     "history": {
      "days_seen": 4,
-     "lowest_before": 41.0,
-     "usual_price": 41.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 41.0,
+     "new_on_sale": false,
+     "usual_price": 41.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.98
+    "rpg_p": 0.98,
+    "rpg_stage_a": 0.98,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -191995,21 +192077,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "needs_agent",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "rpg_unsure: p=0.50"
    ],
    "check": {
-    "rpg_p": 0.5,
     "history": {
      "days_seen": 4,
-     "lowest_before": 88.0,
-     "usual_price": 88.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 88.0,
+     "new_on_sale": false,
+     "usual_price": 88.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.5
+    "rpg_p": 0.5,
+    "rpg_stage_a": 0.5,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -192406,21 +192489,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 30,
-     "lowest_before": 314.0,
-     "usual_price": 314.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 314.0,
+     "new_on_sale": false,
+     "usual_price": 314.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -192429,21 +192513,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 3,
-     "lowest_before": 44.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 44.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -192452,21 +192537,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 3,
-     "lowest_before": 44.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 44.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -192475,21 +192561,22 @@
    "shop": "Hit Point Press",
    "source": "shopify-api",
    "decision": "drop",
-   "stage": "A",
+   "stage": "memory",
    "reasons": [
     "rpg_no: p=0.05"
    ],
    "check": {
-    "rpg_p": 0.05,
     "history": {
      "days_seen": 3,
-     "lowest_before": 44.0,
-     "usual_price": 44.0,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 44.0,
+     "new_on_sale": false,
+     "usual_price": 44.0
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.05
+    "rpg_p": 0.05,
+    "rpg_stage_a": 0.05,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -326002,21 +326089,22 @@
    "shop": "itch.io",
    "source": "recipe",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 3,
-     "lowest_before": 3.49,
-     "usual_price": 3.49,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 3.49,
+     "new_on_sale": false,
+     "usual_price": 3.49
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -327257,21 +327345,22 @@
    "shop": "itch.io",
    "source": "recipe",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 3,
-     "lowest_before": 1.49,
-     "usual_price": 1.49,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 1.49,
+     "new_on_sale": false,
+     "usual_price": 1.49
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -339547,21 +339636,22 @@
    "shop": "itch.io",
    "source": "recipe",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 3,
-     "lowest_before": 6.74,
-     "usual_price": 6.74,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 6.74,
+     "new_on_sale": false,
+     "usual_price": 6.74
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -348246,21 +348336,22 @@
    "shop": "itch.io",
    "source": "recipe",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 3,
-     "lowest_before": 6.74,
-     "usual_price": 6.74,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 6.74,
+     "new_on_sale": false,
+     "usual_price": 6.74
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
@@ -351062,21 +351153,22 @@
    "shop": "itch.io",
    "source": "recipe",
    "decision": "publish",
-   "stage": "B",
+   "stage": "memory",
    "reasons": [
     "ok"
    ],
    "check": {
-    "rpg_p": 0.95,
     "history": {
      "days_seen": 3,
-     "lowest_before": 6.74,
-     "usual_price": 6.74,
      "last_run": "2026-12-29",
-     "new_on_sale": false
+     "lowest_before": 6.74,
+     "new_on_sale": false,
+     "usual_price": 6.74
     },
     "page_fetched": false,
-    "rpg_stage_a": 0.95
+    "rpg_p": 0.95,
+    "rpg_stage_a": 0.95,
+    "reused_from": "2026-12-30"
    }
   },
   {
