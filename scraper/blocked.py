@@ -8,9 +8,16 @@ publish writes data/deals/blocked-deals-<date>.json every day, [] when there are
 """
 from scraper.best import edition_key
 
+WHOLE_SHOP = "the shop refused the whole reading"
+
 
 def _page(url):
     return url.split("?")[0].rstrip("/")
+
+
+def floor(shown, size=100):
+    """What a deal must save more than to enter the list; 0 while the list is not full."""
+    return min((d["saved_usd"] for d in shown), default=0) if len(shown) >= size else 0
 
 
 def deals(shown, failed=(), hidden=(), metas=None, checked=(), scrape=None, before=None, names=None, size=100):
@@ -21,16 +28,16 @@ def deals(shown, failed=(), hidden=(), metas=None, checked=(), scrape=None, befo
     def row(d, reason):
         return {"title": d["title"], "shop": d.get("shop"), "url": d["url"], "saved_usd": d.get("saved_usd"), "reason": reason}
 
-    floor = min((d["saved_usd"] for d in shown), default=0) if len(shown) >= size else 0
+    least = floor(shown, size)
     out = [row(f, f["reason"]) for f in failed if f.get("blocked")]
     for d in hidden:
-        if (metas or {}).get(d["url"], {}).get("error") in ("blocked", "robots", "robot check") and (d.get("saved_usd") or 0) > floor:
+        if (metas or {}).get(d["url"], {}).get("error") in ("blocked", "robots", "robot check") and (d.get("saved_usd") or 0) > least:
             out.append(row(d, "its page does not open, so there is no picture"))
     refused = {(names or {}).get(s["id"]) for s in (scrape or {}).get("shops", []) if s.get("status") == "blocked"}
     read = {_page(d["url"]) for d in checked}
     for d in (before or {}).get("deals", []):
-        if d["shop"] in refused and _page(d["url"]) not in read and (d.get("saved_usd") or 0) > floor:
-            out.append(row(d, "the shop refused the whole reading"))
+        if d["shop"] in refused and _page(d["url"]) not in read and (d.get("saved_usd") or 0) > least:
+            out.append(row(d, WHOLE_SHOP))
     products = {}                                        # one line per product, as on the site: the version that saves the most
     for r in sorted(out, key=lambda r: -(r["saved_usd"] or 0)):
         products.setdefault(edition_key(r["title"]), r)

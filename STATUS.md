@@ -20,6 +20,7 @@ _Updated: 2026-12-29_
 | Browsing agent | ⏸ no new jobs | unclear deals stay off the site; answers it already gave are reused |
 | The 100 | ✅ working | biggest savings only: no limit per shop or for bundles, each product once in the version that saves the most; accessories made for RPGs count, dice do not |
 | Blocked deals | ✅ working | deals for the 100 that a shop's block kept us from checking: `data/deals/blocked-deals-<date>.json`, told to the owner in the morning check |
+| Check from the Mac | ✅ working | a deal whose page refuses the cloud is opened on the Mac and the 100 are picked again (`scraper/mac.py`, `cloud-day.sh again`) |
 | Second reading | ✅ working | each of the 100 is read again at its shop just before publishing (`scraper/recheck.py`); the next in line replaces what fails |
 | Go-live guard | ✅ working | refuses a failed run or fewer than 50 deals |
 | Daily schedule | ✅ working | nightly at 03:13 Rome from the cloud machine (`scripts/cloud-day.sh`), itch.io from the Mac |

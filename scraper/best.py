@@ -57,7 +57,7 @@ def delivers_to_us(d, known, date, load=fetch_json):
             countries = load(url).get("ships_to_countries") or []
         except (FetchError, ValueError, AttributeError) as e:
             if not row and getattr(e, "kind", None) in BLOCKS:
-                raise Wrong(f"delivery page does not open ({e.kind})", blocked=True)
+                raise Wrong(f"delivery page does not open ({e.kind})", blocked=True, retry=url if e.kind == "blocked" else None)
             return row["ships"] if row else None
         row = known[sid] = {"ships": bool({"US", "*"} & set(countries)), "via": "meta.json", "source": url, "checked": date}
     return row["ships"] if row else None
@@ -89,18 +89,20 @@ SHOP_TEXT = re.compile(r"official store for|publisher of your", re.I)      # the
 EMPTY = re.compile(r"^(?:by [^.]{1,60}\.|pdf bundle\b.*|(?:[\w&' ./-]+, )*[\w&' ./-]+\.)$", re.I)
 
 
-def tidy(text, title=""):
-    """Shop text -> a card description, or None when it says nothing about the product."""
+def tidy(text, title="", whole=False):
+    """Shop text -> a card description, or None when it says nothing about the product. whole: the shop does not cut its text."""
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(text or "")))).strip()
     rest = t[len(title):].lstrip(" :.-–!") if title and t.lower().startswith(title.lower()) else ""
     t = t if rest[:1].islower() else rest or t                # "Gangs of Titan City is a new ..." keeps its subject
     while FILLER.match(t):
         t = FILLER.sub("", t, count=1)
     # a price inside the shop's text is often an old one and would contradict the card
-    t = " ".join(s for s in re.split(r"(?<=[.!?])\s+", t) if not re.search(r"\$\s?\d(?!.{0,12}million)", s)).strip()
+    t = " ".join(s for s in re.split(r"(?<=[.!?])(?<!vs\.)\s+", t) if not re.search(r"\$\s?\d(?!.{0,12}million)", s)).strip()
     if len(t) < 40 or SHOP_TEXT.match(t) or EMPTY.match(t) and len(t) < 80 or words(t) <= words(title):
         return None
     if len(t) <= DESCRIPTION_CHARS:                           # the scraper cuts long texts at 300 characters
+        if whole and t[-1].isalnum():
+            return t + "."
         return t if t[-1] in ".!?…\"”’')" else t.rsplit(" ", 1)[0].rstrip(" ,;:-–") + "…"
     m = re.match(r"(.{80,%d}[.!?])\s" % DESCRIPTION_CHARS, t)
     return m.group(1) if m else t[:DESCRIPTION_CHARS].rsplit(" ", 1)[0].rstrip(" ,;:-–") + "…"
@@ -180,10 +182,10 @@ def describe(d, body):
     ld = [m.encode().decode("unicode_escape", "ignore") if "\\u" in m else m.replace("\\/", "/").replace("\\n", " ").replace('\\"', '"')
           for m in re.findall(r'"description"\s*:\s*"((?:[^"\\]|\\.)+)"', body)]
     blocks = [m.group(1).split("<style")[0] for m in (re.search(p + r'[^>]*>(.{60,4000})', body, re.S) for p in
-              ('id="tab-description"', 'itemprop="description"')) if m]
+              ('id="tab-description"', 'itemprop="description"', 'class="formatted_description')) if m]
     for text in [h.get("description"), h.get("blurb"), h.get("short_blurb"), *_meta(body, "og:description"),
                  *_meta(body, "description"), *blocks, *ld]:
-        t = tidy(text, d["title"])
+        t = tidy(text, d["title"], whole=".itch.io/" in d["url"])
         if t:
             return t
     return None
@@ -238,12 +240,12 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
                 looked[d["url"]] = Wrong(f"check failed ({type(e).__name__})")
         return looked[d["url"]]
 
-    def refuse(e, reason, blocked=False):
+    def refuse(e, reason, blocked=False, retry=None):
         why[reason] += 1
         if failed is not None:
             d = raw[e["url"]]
             failed.append({"title": d["title"], "shop": d.get("shop"), "url": d["url"], "saved_usd": e["saved_usd"],
-                           "reason": reason, "blocked": blocked})
+                           "reason": reason, "blocked": blocked, **({"retry": retry} if retry else {})})
 
     ranked = sorted((e for e in entries if e.get("saved_usd")), key=lambda e: (-e["saved_usd"], e["id"]))
     _look_ahead([raw[e["url"]] for e in ranked], size, check)
@@ -261,7 +263,7 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
         rate = None if isinstance(seen, Wrong) else USD_RATES.get(seen.currency)
         if isinstance(seen, Wrong) or not rate:
             if isinstance(seen, Wrong):
-                refuse(e, str(seen), seen.blocked)
+                refuse(e, str(seen), seen.blocked, seen.retry)
             else:
                 refuse(e, "currency we cannot convert")
             continue
@@ -269,7 +271,7 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
             try:
                 ships = delivers_to_us(d, known, date, data)
             except Wrong as wrong:
-                refuse(e, str(wrong), wrong.blocked)
+                refuse(e, str(wrong), wrong.blocked, wrong.retry)
                 continue
             problem = None if ships else "no delivery to the United States" if ships is False else "delivery to the United States unknown"
         summary = None if problem else contents(d, seen.about, seen.body) or describe(d, seen.body)

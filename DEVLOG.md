@@ -602,3 +602,12 @@
 - `scraper/blocked.py`: each day's list of deals that would have been in the 100 but could not be checked because the shop refused our robot, in `data/deals/blocked-deals-<date>.json` (`[]` = none). It covers the second reading, the delivery page, the picture page, and a shop that refuses the whole night's reading.
 - `scripts/check_site.py` prints a `BLOCKED:` line for each one that was not on the list the day before; a missing list is a `PROBLEM:`.
 - Tried on today's data with Kobold Press and Paizo pretending to refuse us: every deal of theirs from the 100 was reported.
+
+## 2026-12-30: What the cloud cannot check, the Mac checks
+
+**Done** (asked by the user)
+- `scraper/mac.py`: `publish` lists the deals that would be in the 100 but whose page refused the cloud (`data/deals/mac-request-<date>.json`). The Mac's background job opens those pages (request word `check` in `scripts/mac-round2.sh`), and `cloud-day.sh again` picks the 100 once more with them. The site is already updated by then, so a Mac that is off costs nothing. Pages that robots.txt forbids are never passed on.
+- The Mac only fetches; the verdict is the cloud's code on the Mac's pages, which are used for 3 hours at most.
+- `scraper/recheck.py` reads itch.io pages: price, old price, currency, end of the sale, buy button, files to download.
+
+**Result:** last night's blocked deal (DnD 2024 DM Card Bundle, itch.io, saves $28.38) was checked from the Mac and is in the 100. No deal is left unchecked because of a block.

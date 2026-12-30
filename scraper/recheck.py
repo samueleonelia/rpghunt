@@ -14,7 +14,7 @@ Where only one of the two can be read:
   DriveThruRPG        its pages refuse robots: product data only (its public API)
   bundles             the page is the shop's data
   any other web shop  the page only: both prices, "in stock" and the format must be stated on it
-  itch.io             refuses our cloud machine: cannot be checked again, so never in the list
+  itch.io             the page only; it refuses our cloud machine, so the Mac opens it (scraper.mac)
 """
 import dataclasses
 import datetime
@@ -28,7 +28,7 @@ from scraper.trim import _AMOUNT, _SYMBOL, normalize_money, trim
 
 DRIVETHRU_API = "https://api.drivethrurpg.com/api/vBeta/products/"
 BLOCKS = ("blocked", "robots")          # kinds of FetchError that mean: the shop refused our robot
-NO_ROBOTS = ("drivethrurpg.com", "itch.io")
+NO_ROBOTS = ("drivethrurpg.com",)
 
 PRINT = re.compile(r"\b(hardcover|hardback|softcover|paperback|print(?:ed)?|physical|box(?:ed)?|slipcase|dice|cards?|deck|screen|poster|book ?\+|leatherette)\b", re.I)
 DIGITAL = re.compile(r"\b(pdfs?|digital|e-?books?|epub|vtt|roll20|foundry|fantasy grounds|mp3|stl)\b", re.I)
@@ -47,11 +47,12 @@ BUYABLE = {"InStock", "LimitedAvailability", "OnlineOnly", "PreOrder", "BackOrde
 
 class Wrong(Exception):
     """The deal does not hold. str() is the reason, counted in the daily report.
-    blocked: the shop refused our robot, so nobody knows whether the deal holds; the owner is told (scraper.blocked)."""
+    blocked: the shop refused our robot, so nobody knows whether the deal holds; the owner is told (scraper.blocked).
+    retry: the page that refused this connection and may answer the Mac's (scraper.mac); not set when robots.txt says no."""
 
-    def __init__(self, reason, blocked=False):
+    def __init__(self, reason, blocked=False, retry=None):
         super().__init__(reason)
-        self.blocked = blocked
+        self.blocked, self.retry = blocked, retry
 
 
 @dataclasses.dataclass
@@ -95,7 +96,7 @@ def _open(load, url):
     try:
         return load(url)
     except FetchError as e:
-        raise Wrong(f"page does not open ({e.kind})", blocked=e.kind in BLOCKS)
+        raise Wrong(f"page does not open ({e.kind})", blocked=e.kind in BLOCKS, retry=e.url if e.kind == "blocked" else None)
 
 
 def _json(load, url):
@@ -243,6 +244,33 @@ def _web_page(d, load, shop):
     return Seen(now, was, currency, printed, d["url"], version, (info or {}).get("ends"), body), None
 
 
+def _itch(d, load, now_utc):
+    """itch.io: the page's own data has price, currency and end of the sale; the buy box has the button and the old price."""
+    from scraper.readers.generic import Selector, _jsonld_nodes, parse_amount
+    body = _page(load, d["url"])
+    sel = Selector(body)
+    p = next((n for n in _jsonld_nodes(sel) if n.get("@type") == "Product"), {})
+    offer = p.get("offers") if isinstance(p.get("offers"), dict) else {}
+    if not same_product(d["title"], p.get("name")):
+        raise Wrong("page shows something else")
+    if not sel.css(".buy_row a.buy_btn"):
+        raise Wrong("sold out")
+    old = sel.css(".buy_row .original_price")
+    now, was = money(offer.get("price")), parse_amount(str(old[0].get_all_text())) if old else None
+    _discount(now, was)
+    end = offer.get("priceValidUntil")
+    end = datetime.datetime.fromisoformat(end.replace("Z", "+00:00")) if end else None
+    if end and end <= now_utc:
+        raise Wrong("ended")
+    if not offer.get("priceCurrency"):
+        raise Wrong("currency not stated")
+    _on_page(d, body, d["url"], now, was)
+    printed = False if sel.css(".uploads .upload, .upload_list_widget .upload") else None      # files to download
+    about = sel.css(".formatted_description")
+    return Seen(now, was, offer["priceCurrency"], printed, d["url"], ends=end.date().isoformat() if end else None, body=body), \
+        str(about[0].html_content) if about else None
+
+
 def _drivethrurpg(d, load):
     h = d.get("hints") or {}
     a = ((_json(load, f"{DRIVETHRU_API}{h.get('product_id')}").get("data") or {}).get("attributes")) or {}
@@ -296,6 +324,8 @@ def look(d, now=None, load=fetch, shops=None):
         seen, text = _drivethrurpg(d, load)
     elif refuses_robots(d["url"]):
         raise Wrong("cannot be checked again at its shop", blocked=True)
+    elif re.search(r"(^|\.)itch\.io$", urllib.parse.urlsplit(d["url"]).netloc):
+        seen, text = _itch(d, load, now)
     elif source == "shopify-api":
         seen, text = _shopify(d, load)
     elif source == "woocommerce-api":

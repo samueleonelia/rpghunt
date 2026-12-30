@@ -240,3 +240,9 @@ Why we missed them: 42 x the page shows no discount; 4 x the shop blocks robots 
 - Jev: 0 requests, 0 tokens in, 0 tokens out, 0 answers reused from cache, about $0.00.
 - Browsing agent: 0 job(s), $0.00.
 - **Day total: about $0.00** (alarm at $5.00).
+
+## Built again after the Mac's check
+
+- 100 deals; 1040 hidden, no picture; pages opened 2492, from cache 31.
+- Go-live: not asked (--go-live).
+- Deals nobody could check because of a block: 0.

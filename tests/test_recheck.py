@@ -146,9 +146,21 @@ class Others(unittest.TestCase):
         self.assertEqual(reason(d, load(msrp=0)), "no discount any more")
         self.assertEqual(reason(d, load(enabled=False)), "the version on sale is gone")
 
-    def test_itch_cannot_be_read_again(self):
-        self.assertEqual(reason({"title": TITLE, "url": "https://a.itch.io/x", "source": "recipe", "shop_id": "itch"}, None),
-                         "cannot be checked again at its shop")
+    def test_itch(self):
+        d = {"title": TITLE, "url": "https://a.itch.io/x", "source": "recipe", "shop_id": "itch"}
+
+        def load(now="12.00", was="$30.00", until="2099-01-01T00:00:00Z", button='<a class="button buy_btn">Buy Now</a>', files=1):
+            ld = {"@type": "Product", "name": TITLE, "offers": {"@type": "Offer", "price": now, "priceCurrency": "USD", "priceValidUntil": until}}
+            return lambda url: resp(f"""<html><head><title>{TITLE}</title><script type="application/ld+json">{json.dumps(ld)}</script></head><body>
+                <h1>{TITLE}</h1><div class="buy_row">{button}<span class="original_price">{was}</span> <span class="dollars">$12.00</span></div>
+                <div class="uploads">{'<div class="upload">Rules.pdf</div>' * files}</div></body></html>""")
+        seen = recheck.look(d, NOW, load(), SHOPS)
+        self.assertEqual((seen.now, seen.was, seen.currency, seen.printed, seen.ends), (12.0, 30.0, "USD", False, "2099-01-01"))
+        self.assertEqual(reason(d, load(until="2020-01-01T00:00:00Z")), "ended")
+        self.assertEqual(reason(d, load(button="")), "sold out")
+        self.assertEqual(reason(d, load(now="11.00")), "price not on its page")
+        self.assertEqual(reason(d, load(was="$12.00")), "no discount any more")
+        self.assertEqual(reason(d, load(files=0)), "printed or digital not stated")
 
     def test_bundles_end(self):
         d = {"title": TITLE, "url": "https://bundleofholding.com/presents/X", "source": "bundle-page", "shop_id": "bundle-of-holding"}

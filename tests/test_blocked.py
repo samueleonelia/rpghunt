@@ -36,8 +36,9 @@ class Blocked(unittest.TestCase):
                 recheck.look({"title": "A", "url": "https://s.example/p", "source": "recipe"}, load=load, shops=[])
             self.assertEqual(caught.exception.blocked, is_block)
         with self.assertRaises(recheck.Wrong) as caught:
-            recheck.look({"title": "A", "url": "https://x.itch.io/p", "source": "recipe"}, shops=[])
+            recheck.look({"title": "A", "url": "https://www.drivethrurpg.com/product/1", "source": "recipe"}, shops=[])
         self.assertTrue(caught.exception.blocked)
+        self.assertIsNone(caught.exception.retry)                         # robots.txt says no: not passed to the Mac
 
     def test_the_owner_hears_of_a_deal_once(self):
         lines = news([deal(1, reason="r"), deal(2, reason="r")], [deal(1, reason="r")])
