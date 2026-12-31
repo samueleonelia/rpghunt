@@ -1658,5 +1658,500 @@
   },
   "question": "Does this page show Dagger in the Heart - 2nd Print Rulebook at 33.49 GBP on sale today? Open the link and tell me yes or no.",
   "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://capacle.itch.io/tmw",
+  "url": "https://capacle.itch.io/tmw",
+  "title": "Two-Minute Warning",
+  "shop": "itch.io",
+  "price_now": 10.43,
+  "price_was": 14.9,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.21"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.97
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$10.43",
+   "reason": "The sale is real (30% off, $14.90 to $10.43, Creator Day & Black Friday 2026), but the product is a narrative football card game that only carries 'Solo RPG' and 'Tabletop role-playing game' tags, so I can't tell if it counts as an RPG product under the 'no card games' rule.",
+   "failed_checks": [
+    "agent_unsure: The sale is real (30% off, $14.90 to $10.43, Creator Day & Black Friday 2026), but the product is a narrative football card game that only carries 'Solo RPG' and 'Tabletop role-playing game' tags, so I can't tell if it counts as an RPG product under the 'no card games' rule."
+   ]
+  },
+  "question": "Does this page show Two-Minute Warning at 10.43 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://notwriting.itch.io/world-maker",
+  "url": "https://notwriting.itch.io/world-maker",
+  "title": "World Maker",
+  "shop": "itch.io",
+  "price_now": 3.7,
+  "price_was": 5.0,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.35"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.97
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$3.70",
+   "reason": "The page shows a running Black Friday sale ($5.00 to $3.70, 26% off) on a solo world-building card game tagged tabletop RPG, but the price history shows it sold at $3.00 on earlier days, so the discount may not be real, and it is borderline as an RPG product.",
+   "failed_checks": [
+    "agent_unsure: The page shows a running Black Friday sale ($5.00 to $3.70, 26% off) on a solo world-building card game tagged tabletop RPG, but the price history shows it sold at $3.00 on earlier days, so the discount may not be real, and it is borderline as an RPG product."
+   ]
+  },
+  "question": "Does this page show World Maker at 3.7 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://capacle.itch.io/junk",
+  "url": "https://capacle.itch.io/junk",
+  "title": "Hunk o' Junk",
+  "shop": "itch.io",
+  "price_now": 3.43,
+  "price_was": 4.9,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.35"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.98
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$3.43",
+   "reason": "The 30% off sale is running (Creator Day & Black Friday 2026) at $3.43, down from $4.90. But it is a drawing and storytelling game, not clearly a tabletop RPG. It carries the tags 'Tabletop role-playing game' and 'Solo RPG' and came from the One-Page RPG Jam, yet it has no character or rules-driven play. The page shows no end date, so the claimed 2026-12-02 is unconfirmed.",
+   "failed_checks": [
+    "agent_unsure: The 30% off sale is running (Creator Day & Black Friday 2026) at $3.43, down from $4.90. But it is a drawing and storytelling game, not clearly a tabletop RPG. It carries the tags 'Tabletop role-playing game' and 'Solo RPG' and came from the One-Page RPG Jam, yet it has no character or rules-driven play. The page shows no end date, so the claimed 2026-12-02 is unconfirmed."
+   ]
+  },
+  "question": "Does this page show Hunk o' Junk at 3.43 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://capacle.itch.io/murder",
+  "url": "https://capacle.itch.io/murder",
+  "title": "Murder at Morsley Manor",
+  "shop": "itch.io",
+  "price_now": 3.43,
+  "price_was": 4.9,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.41"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.97
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 0.99
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$3.43",
+   "reason": "The sale is real (30% off, $4.90 to $3.43, Creator Day & Black Friday 2026), but the product is a one-page social deduction game played with a standard card deck. It carries the 'Tabletop role-playing game' tag and was entered in the One-Page RPG Jam 2023, so I can't tell whether it counts as an RPG.",
+   "failed_checks": [
+    "agent_unsure: The sale is real (30% off, $4.90 to $3.43, Creator Day & Black Friday 2026), but the product is a one-page social deduction game played with a standard card deck. It carries the 'Tabletop role-playing game' tag and was entered in the One-Page RPG Jam 2023, so I can't tell whether it counts as an RPG."
+   ]
+  },
+  "question": "Does this page show Murder at Morsley Manor at 3.43 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://red-hot-bandits.itch.io/buccaneer-heroes",
+  "url": "https://red-hot-bandits.itch.io/buccaneer-heroes",
+  "title": "Buccaneer Heroes",
+  "shop": "itch.io",
+  "price_now": 3.75,
+  "price_was": 15.0,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.67"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.98
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 0.96
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$3.75",
+   "reason": "The page shows a 75% off sale ($15.00 to $3.75), but the product is a print-and-play roll-and-write game that calls itself part tabletop RPG and part board game, so it may not be a real RPG. The page shows no end date, and the price has been $3.75 for 9 days.",
+   "failed_checks": [
+    "agent_unsure: The page shows a 75% off sale ($15.00 to $3.75), but the product is a print-and-play roll-and-write game that calls itself part tabletop RPG and part board game, so it may not be a real RPG. The page shows no end date, and the price has been $3.75 for 9 days."
+   ]
+  },
+  "question": "Does this page show Buccaneer Heroes at 3.75 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://smartkdy7.itch.io/ttrpg-printable-kit-hex-trackers-sheets-no-ai",
+  "url": "https://smartkdy7.itch.io/ttrpg-printable-kit-hex-trackers-sheets-no-ai",
+  "title": "TTRPG Printable Kit - Hex, Trackers, Sheets — OSR Referee Kit (Part 1)",
+  "shop": "itch.io",
+  "price_now": 2.39,
+  "price_was": 3.99,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.22"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.98
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$2.39",
+   "reason": "The page shows a real 40% off sale ($3.99 to $2.39), but the product is a set of blank printable play sheets (hex maps, trackers, character sheets) with no rules or adventure content, so it is unclear whether it counts as an RPG product or as an accessory.",
+   "failed_checks": [
+    "agent_unsure: The page shows a real 40% off sale ($3.99 to $2.39), but the product is a set of blank printable play sheets (hex maps, trackers, character sheets) with no rules or adventure content, so it is unclear whether it counts as an RPG product or as an accessory."
+   ]
+  },
+  "question": "Does this page show TTRPG Printable Kit - Hex, Trackers, Sheets — OSR Referee Kit (Part 1) at 2.39 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://minva-tabletop-design-co.itch.io/quest-rpg-notion-campaign-template-notion-template-ttrpg",
+  "url": "https://minva-tabletop-design-co.itch.io/quest-rpg-notion-campaign-template-notion-template-ttrpg",
+  "title": "Quest RPG Notion Campaign Template | Notion Template | TTRPG",
+  "shop": "itch.io",
+  "price_now": 3.5,
+  "price_was": 5.0,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.27"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.97
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$3.50",
+   "reason": "The 30% off sale at $3.50 (was $5.00) is on the page, but the product is a Notion campaign-planning template for the Quest RPG, which may count as a GM tool rather than a rulebook, adventure or supplement, and the page shows no end date.",
+   "failed_checks": [
+    "agent_unsure: The 30% off sale at $3.50 (was $5.00) is on the page, but the product is a Notion campaign-planning template for the Quest RPG, which may count as a GM tool rather than a rulebook, adventure or supplement, and the page shows no end date."
+   ]
+  },
+  "question": "Does this page show Quest RPG Notion Campaign Template | Notion Template | TTRPG at 3.5 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://vasistha.itch.io/graffiti-the-art-of-rebellion",
+  "url": "https://vasistha.itch.io/graffiti-the-art-of-rebellion",
+  "title": "Graffiti: The Art of Rebellion",
+  "shop": "itch.io",
+  "price_now": 2.5,
+  "price_was": 5.0,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.38"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.96
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 0.97
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$2.50",
+   "reason": "The page shows a real 50% off sale ($5.00 to $2.50, Creator Day & Black Friday 2026), but the product is a multi-day larp (live-action roleplay) with printable handouts, so it may not count as a tabletop RPG, and the page shows no end date.",
+   "failed_checks": [
+    "agent_unsure: The page shows a real 50% off sale ($5.00 to $2.50, Creator Day & Black Friday 2026), but the product is a multi-day larp (live-action roleplay) with printable handouts, so it may not count as a tabletop RPG, and the page shows no end date."
+   ]
+  },
+  "question": "Does this page show Graffiti: The Art of Rebellion at 2.5 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://minva-tabletop-design-co.itch.io/dnd-session-zero-guide",
+  "url": "https://minva-tabletop-design-co.itch.io/dnd-session-zero-guide",
+  "title": "D&D Session Zero Guide | Dungeons and Dragons | DnD",
+  "shop": "itch.io",
+  "price_now": 3.15,
+  "price_was": 4.5,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.55"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.98
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$3.15 USD",
+   "reason": "The 30% off sale ($4.50 to $3.15) is real and running today, but the product is a printable Session Zero worksheet PDF, which may count as an accessory rather than a rulebook, adventure or supplement, so the owner should decide.",
+   "failed_checks": [
+    "agent_unsure: The 30% off sale ($4.50 to $3.15) is real and running today, but the product is a printable Session Zero worksheet PDF, which may count as an accessory rather than a rulebook, adventure or supplement, so the owner should decide."
+   ]
+  },
+  "question": "Does this page show D&D Session Zero Guide | Dungeons and Dragons | DnD at 3.15 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://rat-in-a-suit.itch.io/case-files-the-complete-noir-collection",
+  "url": "https://rat-in-a-suit.itch.io/case-files-the-complete-noir-collection",
+  "title": "Case Files - The Complete Noir Collection",
+  "shop": "itch.io",
+  "price_now": 3.99,
+  "price_was": 4.99,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "support_unsure: contradicts (0.34)"
+   ],
+   "support": {
+    "choice": "contradicts",
+    "confidence": 0.34
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "£3.99 GBP",
+   "reason": "The page shows a real 20% off sale on a tabletop RPG, but the prices are in pounds (£3.99, was £4.99) and the deal claims dollars (USD 3.99), so I can't confirm the currency, and the page gives no end date to check against 2026-12-02.",
+   "failed_checks": [
+    "agent_unsure: The page shows a real 20% off sale on a tabletop RPG, but the prices are in pounds (£3.99, was £4.99) and the deal claims dollars (USD 3.99), so I can't confirm the currency, and the page gives no end date to check against 2026-12-02."
+   ]
+  },
+  "question": "Does this page show Case Files - The Complete Noir Collection at 3.99 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://playasktheroom.itch.io/plot-seventeen",
+  "url": "https://playasktheroom.itch.io/plot-seventeen",
+  "title": "Plot Seventeen",
+  "shop": "itch.io",
+  "price_now": 2.5,
+  "price_was": 5.0,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.28"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.96
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$2.50",
+   "reason": "The page confirms a 50% off sale ($5.00 to $2.50, Black Friday 2026), but the product is a browser-played solo journaling game with no dice, cards or printing, so it is unclear whether it counts as a tabletop RPG.",
+   "failed_checks": [
+    "agent_unsure: The page confirms a 50% off sale ($5.00 to $2.50, Black Friday 2026), but the product is a browser-played solo journaling game with no dice, cards or printing, so it is unclear whether it counts as a tabletop RPG."
+   ]
+  },
+  "question": "Does this page show Plot Seventeen at 2.5 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://smartkdy7.itch.io/character-sheet-builder-modular-ttrpg-sheet-blocks-printable",
+  "url": "https://smartkdy7.itch.io/character-sheet-builder-modular-ttrpg-sheet-blocks-printable",
+  "title": "Character Sheet Builder - Modular TTRPG Sheet Blocks (Printable) — OSR Referee Kit (Part 9)",
+  "shop": "itch.io",
+  "price_now": 2.39,
+  "price_was": 3.99,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.22"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.98
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$2.39",
+   "reason": "The 40% off sale (Creator Day & Black Friday 2026) is real and the prices match, but the product is a set of printable character-sheet blocks for designing your own game, which may count as an accessory rather than a rulebook, adventure or supplement, so the owner should decide.",
+   "failed_checks": [
+    "agent_unsure: The 40% off sale (Creator Day & Black Friday 2026) is real and the prices match, but the product is a set of printable character-sheet blocks for designing your own game, which may count as an accessory rather than a rulebook, adventure or supplement, so the owner should decide."
+   ]
+  },
+  "question": "Does this page show Character Sheet Builder - Modular TTRPG Sheet Blocks (Printable) — OSR Referee Kit (Part 9) at 2.39 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://playasktheroom.itch.io/the-bookshop-on-candle-street",
+  "url": "https://playasktheroom.itch.io/the-bookshop-on-candle-street",
+  "title": "The Bookshop on Candle Street",
+  "shop": "itch.io",
+  "price_now": 2.5,
+  "price_was": 5.0,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.30"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.98
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$2.50",
+   "reason": "The page shows a real 50% off Black Friday sale ($5.00 to $2.50), but the product is a cozy solo journaling game played in a browser app, tagged Solo RPG and Tabletop role-playing game, so it is unclear whether it counts as a tabletop RPG product.",
+   "failed_checks": [
+    "agent_unsure: The page shows a real 50% off Black Friday sale ($5.00 to $2.50), but the product is a cozy solo journaling game played in a browser app, tagged Solo RPG and Tabletop role-playing game, so it is unclear whether it counts as a tabletop RPG product."
+   ]
+  },
+  "question": "Does this page show The Bookshop on Candle Street at 2.5 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://playasktheroom.itch.io/lantern-deep",
+  "url": "https://playasktheroom.itch.io/lantern-deep",
+  "title": "Lantern Deep",
+  "shop": "itch.io",
+  "price_now": 2.5,
+  "price_was": 5.0,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.27"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.98
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$2.50",
+   "reason": "The 50% off sale ($5.00 to $2.50) is shown, but the product is a browser-based solo journaling game with a START HERE PDF, tagged 'Tabletop role-playing game', so it is unclear whether it counts as a tabletop RPG product.",
+   "failed_checks": [
+    "agent_unsure: The 50% off sale ($5.00 to $2.50) is shown, but the product is a browser-based solo journaling game with a START HERE PDF, tagged 'Tabletop role-playing game', so it is unclear whether it counts as a tabletop RPG product."
+   ]
+  },
+  "question": "Does this page show Lantern Deep at 2.5 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
+ },
+ {
+  "kind": "deal",
+  "key": "https://ttrpgkids.itch.io/ttrpg-holiday-festival-mini-game",
+  "url": "https://ttrpgkids.itch.io/ttrpg-holiday-festival-mini-game",
+  "title": "Tree Topper Race!",
+  "shop": "itch.io",
+  "price_now": 0.85,
+  "price_was": 1.0,
+  "currency": "USD",
+  "jev": {
+   "reasons": [
+    "rpg_unsure: p=0.21"
+   ],
+   "support": {
+    "choice": "supports",
+    "confidence": 0.94
+   },
+   "offer_kind": {
+    "choice": "promotion",
+    "confidence": 1.0
+   }
+  },
+  "agent": {
+   "verdict": "unsure",
+   "price_now_seen": "$0.85",
+   "reason": "The 15% off Winter Sales 2026 price is real ($1.00 struck to $0.85), but the product is a standalone racing mini-game that can also be dropped into TTRPG festivals, so it is unclear whether it counts as a tabletop RPG product.",
+   "failed_checks": [
+    "agent_unsure: The 15% off Winter Sales 2026 price is real ($1.00 struck to $0.85), but the product is a standalone racing mini-game that can also be dropped into TTRPG festivals, so it is unclear whether it counts as a tabletop RPG product."
+   ]
+  },
+  "question": "Does this page show Tree Topper Race! at 0.85 USD on sale today? Open the link and tell me yes or no.",
+  "outcome": "needs_owner"
  }
 ]

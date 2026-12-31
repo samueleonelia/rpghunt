@@ -1534,9 +1534,9 @@
   "first_seen": "2026-11-05",
   "reasons": {
    "rate limit (HTTP 429 after retries)": "2026-11-05",
-   "HTTP 403": "2026-12-30"
+   "HTTP 403": "2026-12-31"
   },
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "example_url": "https://onegoodeveningdnd.itch.io/dnd-card-bundle-2024"
  },
  "ospreypublishing.com": {
@@ -1774,9 +1774,9 @@
  "randomprojects.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-30"
+   "HTTP 403": "2026-12-31"
   },
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "example_url": "https://randomprojects.itch.io/longroadhome"
  },
  "razer.com": {
@@ -2110,9 +2110,9 @@
  "slugpplgames.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-30"
+   "HTTP 403": "2026-12-31"
   },
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "example_url": "https://slugpplgames.itch.io/pinebrook-lake"
  },
  "snowbrightstudio.com": {
@@ -2519,10 +2519,10 @@
  "veilsedgegames.itch.io": {
   "first_seen": "2026-12-29",
   "reasons": {
-   "HTTP 403": "2026-12-29"
+   "HTTP 403": "2026-12-31"
   },
-  "last_seen": "2026-12-29",
-  "example_url": "https://veilsedgegames.itch.io/de-powered-playbook"
+  "last_seen": "2026-12-31",
+  "example_url": "https://veilsedgegames.itch.io/the-dreaded-and-the-deep"
  },
  "vr-rock.com": {
   "first_seen": "2026-11-26",
@@ -2583,9 +2583,9 @@
  "wiredangel.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-30"
+   "HTTP 403": "2026-12-31"
   },
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "example_url": "https://wiredangel.itch.io/levelonerealms"
  },
  "wittyfuneralhome.com": {
@@ -2650,6 +2650,6 @@
    "HTTP 403": "2026-12-31"
   },
   "last_seen": "2026-12-31",
-  "example_url": "https://zonware.itch.io/grumhall"
+  "example_url": "https://zonware.itch.io/gourdfest"
  }
 }

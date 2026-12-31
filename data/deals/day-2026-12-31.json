@@ -17,26 +17,27 @@
   },
   "check": {
    "status": "ok",
-   "seconds": 3.1
+   "seconds": 3.9
   },
   "escalate": {
    "status": "ok",
-   "seconds": 0.4
+   "seconds": 0.5
   },
   "publish": {
    "status": "ok",
-   "no_picture": 17,
+   "no_picture": 1029,
    "sold_out": 171,
    "wholesale": 14,
    "passed_over": {
     "no description": 9,
-    "another version of a deal in the list": 29,
-    "sold out": 19,
+    "another version of a deal in the list": 31,
+    "sold out": 20,
     "no discount any more": 1,
     "not in English": 6,
     "no delivery to the United States": 1,
     "only for other countries": 1,
-    "printed or digital not stated": 3
+    "printed or digital not stated": 3,
+    "refused by the reading one by one": 7
    },
    "refused_again": [
     {
@@ -230,48 +231,27 @@
      "saved_usd": 22.49,
      "reason": "sold out",
      "blocked": false
+    },
+    {
+     "title": "Crystal Heart Roleplaying Game",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/crystal-heart-roleplaying-game",
+     "saved_usd": 20.44,
+     "reason": "sold out",
+     "blocked": false
     }
    ],
-   "note": "100 deals; 17 hidden, no picture; pages opened 55, from cache 29",
-   "seconds": 451.3
+   "note": "100 deals; 1029 hidden, no picture; pages opened 2481, from cache 29",
+   "seconds": 471.5
   },
   "golive": {
    "status": "ok",
-   "read_out": [
-    {
-     "title": "HEOROT – Roleplaying in the World of Beowulf Beastslayer (Core Rulebook)",
-     "shop": "DriveThruRPG",
-     "url": "https://www.drivethrurpg.com/product/436256/heorot-roleplaying-in-the-world-of-beowulf-beastslayer-core-rulebook",
-     "why": "the publisher's prices on DriveThruRPG are broken today (old prices far too high, print at three times its own list price)"
-    },
-    {
-     "title": "The Box of Delights - The Roleplaying Game",
-     "shop": "DriveThruRPG",
-     "url": "https://www.drivethrurpg.com/product/506200/the-box-of-delights-the-roleplaying-game",
-     "why": "the publisher's prices on DriveThruRPG are broken today (old prices far too high, print at three times its own list price)"
-    },
-    {
-     "title": "Christmas in July",
-     "shop": "DriveThruRPG",
-     "url": "https://www.drivethrurpg.com/product/363706/christmas-in-july",
-     "why": "the publisher's prices on DriveThruRPG are broken today (old prices far too high, print at three times its own list price)"
-    },
-    {
-     "title": "Dracula - Curse of the Vampire (ACE Gamebooks #6)",
-     "shop": "DriveThruRPG",
-     "url": "https://www.drivethrurpg.com/product/374085/dracula-curse-of-the-vampire-ace-gamebooks-6",
-     "why": "the publisher's prices on DriveThruRPG are broken today (old prices far too high, print at three times its own list price)"
-    },
-    {
-     "title": "The Nutcracker and the Mouse King",
-     "shop": "DriveThruRPG",
-     "url": "https://www.drivethrurpg.com/product/372940/the-nutcracker-and-the-mouse-king",
-     "why": "the publisher's prices on DriveThruRPG are broken today (old prices far too high, print at three times its own list price)"
-    }
-   ],
-   "note": "100 deals copied to the site file, each one read first; 5 refused and replaced",
+   "read_out": [],
+   "note": "100 deals copied to the site file, each one read first; 0 refused and replaced",
    "seconds": 0
   }
  },
- "notes": []
+ "notes": [
+  "\n## Built again\n\n- 100 deals; 1029 hidden, no picture; pages opened 2481, from cache 29.\n"
+ ]
 }

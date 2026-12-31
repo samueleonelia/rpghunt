@@ -294,18 +294,16 @@
    "id": "itch",
    "platform": "generic",
    "status": "ok",
-   "items_read": 57,
-   "deals": 55,
+   "items_read": 2962,
+   "deals": 2859,
    "errors": [],
-   "seconds": 2208.3,
+   "seconds": 3177.5,
    "sale_pages": 1,
-   "links_found": 108,
-   "failed_pages": 51,
+   "links_found": 2962,
+   "failed_pages": 0,
    "listing_errors": [
-    "blocked: https://itch.io/physical-games/on-sale/tag-ttrpg?page=4 HTTP 429 after retries"
+    "dead: https://itch.io/physical-games/on-sale/tag-ttrpg?page=201 HTTP 404"
    ],
-   "break_alarm": "2026-12-31",
-   "alarm_average": 2770.29,
    "round": 2
   },
   {
@@ -766,8 +764,8 @@
   "ok": 72,
   "blocked": 0,
   "error": 0,
-  "deals_raw": 12733,
-  "deals_unique": 12598,
-  "break_alarms": 4
+  "deals_raw": 15537,
+  "deals_unique": 15402,
+  "break_alarms": 3
  }
 }
