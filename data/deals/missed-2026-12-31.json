@@ -1,0 +1,850 @@
+{
+ "date": "2026-12-31",
+ "counts": {
+  "leads_on_known_shops": 226,
+  "matched_in_run": 1,
+  "misses": 49,
+  "candidates": 0,
+  "by_reason": {
+   "not_on_sale_anymore": 42,
+   "shop_blocked": 4,
+   "not_a_product_page": 3
+  }
+ },
+ "misses": [
+  {
+   "url": "https://www.drivethrurpg.com/product/601379/star-trek-adventures-second-edition-briefs-206-deep-space-9-free-pdf?affiliate_id=36142",
+   "title": "Star Trek Adventures BRIEFS 206 Deep Space 9",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Star Trek Adventures BRIEFS 206 Deep Space 9"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604258/trigun-stampede-roleplay-press-play-quickstart?affiliate_id=36142",
+   "title": "Trigun Stampede Roleplay",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Trigun Stampede Roleplay"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602696/bu-and-embla-save-christmas?affiliate_id=36142",
+   "title": "Bu and Embla Save Christmas",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Bu and Embla Save Christmas"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603134/datapulse-saint-lucia-a-guide-to-the-shadows-of-the-island-of-light?affiliate_id=36142",
+   "title": "Datapulse Saint Lucia: A Guide to the Shadows of the Island of Light",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Datapulse Saint Lucia: A Guide to the Shadows of the Island of Light"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.dmsguild.com/product/602264/the-old-bakka-house-a-special-holiday-ravenloft-sinkhole-of-evil?affiliate_id=36142",
+   "title": "The Old Bakka House: A Sinkhole of Evil",
+   "shop_id": "dungeon-masters-guild",
+   "shop": "Dungeon Masters Guild",
+   "class": "blocked_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "The Old Bakka House: A Sinkhole of Evil"
+   },
+   "reason": "shop_blocked",
+   "detail": "the shop cannot be read automatically",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604009/lights-in-the-forest?affiliate_id=36142",
+   "title": "Lights in the Forest",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Lights in the Forest"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.dmsguild.com/product/602944/reindeer-rescue?affiliate_id=36142",
+   "title": "Reindeer Rescue",
+   "shop_id": "dungeon-masters-guild",
+   "shop": "Dungeon Masters Guild",
+   "class": "blocked_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Reindeer Rescue"
+   },
+   "reason": "shop_blocked",
+   "detail": "the shop cannot be read automatically",
+   "candidate": false
+  },
+  {
+   "url": "https://www.dmsguild.com/product/603089/odyssey-of-the-magi-a-christmassy-one-shot?affiliate_id=36142",
+   "title": "Odyssey of the Magi",
+   "shop_id": "dungeon-masters-guild",
+   "shop": "Dungeon Masters Guild",
+   "class": "blocked_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Odyssey of the Magi"
+   },
+   "reason": "shop_blocked",
+   "detail": "the shop cannot be read automatically",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602300/operation-shadow-leak-contract-brief?affiliate_id=36142",
+   "title": "Operation Shadow Leak",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Operation Shadow Leak"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602700/the-starfinders-who-saved-first-choices-a-starfinder-society-infinite-adventure?affiliate_id=36142",
+   "title": "The Starfinders Who Saved First Choices",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "The Starfinders Who Saved First Choices"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602807/brochure-adventure-34-smirched-in-coal?affiliate_id=36142",
+   "title": "Smirched in Coal",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Smirched in Coal"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602900/snowman-colossus-food-fight?affiliate_id=36142",
+   "title": "Snowman Colossus & Food Fight",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Snowman Colossus & Food Fight"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603046/low-visibility?affiliate_id=36142",
+   "title": "Low Visibility",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Low Visibility"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603086/tower-of-the-red-druid?affiliate_id=36142",
+   "title": "Tower of the Red Druid",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Tower of the Red Druid"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603546/brood-of-the-bitter-bog?affiliate_id=36142",
+   "title": "Brood of the Bitter Bog",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Brood of the Bitter Bog"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603805/house-of-graves?affiliate_id=36142",
+   "title": "House of Graves",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "House of Graves"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602888/season-of-expanding-light-guests-on-the-glorious-payoff?affiliate_id=36142",
+   "title": "Season of Expanding Light: Guests on the Glorious Payoff",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Season of Expanding Light: Guests on the Glorious Payoff"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602237/holiday-adventures-bundle-bundle?affiliate_id=36142",
+   "title": "Holiday Adventures Bundle",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Holiday Adventures Bundle"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604051/the-wicker-raven-inn-battlemap-three-levels?affiliate_id=36142",
+   "title": "Wicker Raven Inn",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Wicker Raven Inn"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603355/the-bramble-crow-inn-battlemap-three-levels?affiliate_id=36142",
+   "title": "Bramble Crow Inn",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Bramble Crow Inn"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603067/the-saffron-marten-inn-battlemap-three-levels?affiliate_id=36142",
+   "title": "Saffron Marten Inn",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Saffron Marten Inn"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602882/the-cobalt-wyvern-inn-battlemap-three-levels?affiliate_id=36142",
+   "title": "Cobalt Wyvern Inn",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Cobalt Wyvern Inn"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602670/the-oak-and-ember-inn-battlemap-three-levels?affiliate_id=36142",
+   "title": "Oak and Ember Inn",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Oak and Ember Inn"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603043/palmcrest-atoll-free-battle-map?affiliate_id=36142",
+   "title": "Palmcrest Atoll",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Palmcrest Atoll"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604107/widow-s-bridge-free-battle-map?affiliate_id=36142",
+   "title": "Widow’s Bridge",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Widow’s Bridge"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602886/the-dungeon-that-never-ends-level-62?affiliate_id=36142",
+   "title": "The Dungeon that Never Ends Level 62",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "The Dungeon that Never Ends Level 62"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602474/rencontres-voyages-n01?affiliate_id=36142",
+   "title": "Rencontres & Voyages No 1",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Rencontres & Voyages No 1"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602640/free-adventure-essential-pack-12-free-animated-fantasy-battlemaps-for-vtt?affiliate_id=36142",
+   "title": "12 Free Animated Fantasy Battlemaps",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "12 Free Animated Fantasy Battlemaps"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602901/the-obsidian-golem-a-monster-for-shadowdark-rpg?affiliate_id=36142",
+   "title": "The Obsidian Golem",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "The Obsidian Golem"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604005/paladin-oath-of-christmas-spirit-5e-and-2024-christmas-subclass?affiliate_id=36142",
+   "title": "Oath of Christmas Spirit",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Oath of Christmas Spirit"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604033/bard-college-of-the-christmas-drum-5e-and-2024-christmas-subclass?affiliate_id=36142",
+   "title": "College of the Christmas Drum",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "College of the Christmas Drum"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603056/cleric-misfit-dentist-domain-5e-and-2024-christmas-subclass?affiliate_id=36142",
+   "title": "Misfit Dentist Domain",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Misfit Dentist Domain"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602792/tech-developer?affiliate_id=36142",
+   "title": "Tech Developer",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Tech Developer"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603085/jester-class?affiliate_id=36142",
+   "title": "Jester",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Jester"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602819/book-of-dead-mages-iii?affiliate_id=36142",
+   "title": "Book of Dead Mages III",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Book of Dead Mages III"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604251/wondrous-presents?affiliate_id=36142",
+   "title": "Wondrous Presents",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Wondrous Presents"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/602927/v5-dark-ages-clans-and-bloodlines?affiliate_id=36142",
+   "title": "V5 Dark Ages Clans and Bloodlines",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "V5 Dark Ages Clans and Bloodlines"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603771/10-things-a-greedy-npc-does-1?affiliate_id=36142",
+   "title": "10 Things a Greedy NPC Does #1",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "10 Things a Greedy NPC Does #1"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604120/instant-innkeeper-names-2?affiliate_id=36142",
+   "title": "Instant Innkeeper Names #2",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Instant Innkeeper Names #2"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604094/instant-dragon-names-3?affiliate_id=36142",
+   "title": "Instant Dragon Names #3",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Instant Dragon Names #3"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/604116/instant-book-store-names-9?affiliate_id=36142",
+   "title": "Instant Book Store Names #9",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Instant Book Store Names #9"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603768/instant-herbalist-store-names-7?affiliate_id=36142",
+   "title": "Instant Herbalist Store Names #7",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Instant Herbalist Store Names #7"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603941/last-chance-dune-adventures-in-the-imperium-bundle?affiliate_id=36142",
+   "title": "the PDF bundle",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "the PDF bundle"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603942/last-chance-dune-roll20-vtt-bundle?affiliate_id=36142",
+   "title": "the Roll20 Collection",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "the Roll20 Collection"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/product/603971/fallout-orange-coloured-sky-cross-platform-bundle?affiliate_id=36142",
+   "title": "Fallout: Orange Coloured Sky",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "Fallout: Orange Coloured Sky"
+   },
+   "reason": "not_on_sale_anymore",
+   "detail": "not on sale in the DriveThruRPG API today (website not fetched)",
+   "candidate": false
+  },
+  {
+   "url": "https://www.dmsguild.com/en/browse?promo=1000800&src=baldursgate26dmg&affiliate_id=36142",
+   "title": "the",
+   "shop_id": "dungeon-masters-guild",
+   "shop": "Dungeon Masters Guild",
+   "class": "blocked_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "the"
+   },
+   "reason": "shop_blocked",
+   "detail": "the shop cannot be read automatically",
+   "candidate": false
+  },
+  {
+   "url": "https://www.drivethrurpg.com/en/browse?promo=1000796&src=dhh202612rpg&affiliate_id=36142",
+   "title": "The Dark Horse Holiday Sale",
+   "shop_id": "drivethrurpg",
+   "shop": "DriveThruRPG",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "The Dark Horse Holiday Sale"
+   },
+   "reason": "not_a_product_page",
+   "detail": "the link goes to a home, blog or collection page",
+   "candidate": false
+  },
+  {
+   "url": "https://itch.io/b/4065/solo-ttrpg-bundle-",
+   "title": "the Solo TTRPG Bundle",
+   "shop_id": "itch",
+   "shop": "itch.io",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "the Solo TTRPG Bundle"
+   },
+   "reason": "not_a_product_page",
+   "detail": "the link goes to a home, blog or collection page",
+   "candidate": false
+  },
+  {
+   "url": "https://itch.io/b/4041/mutual-aid-help-clear-sins-medical-debt",
+   "title": "a charity bundle",
+   "shop_id": "itch",
+   "shop": "itch.io",
+   "class": "known_shop",
+   "lead": {
+    "feed": "enworld",
+    "post_title": "Freebies, Sales, and Charity Bundles for December 21, 2026",
+    "post_url": "https://www.enworld.org/threads/freebies-sales-and-charity-bundles-for-december-21-2026.721816/",
+    "published": "2026-12-21",
+    "link_text": "a charity bundle"
+   },
+   "reason": "not_a_product_page",
+   "detail": "the link goes to a home, blog or collection page",
+   "candidate": false
+  }
+ ],
+ "candidates": []
+}

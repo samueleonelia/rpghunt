@@ -1,0 +1,1295 @@
+{
+ "date": "2026-12-31",
+ "fake": false,
+ "jobs": [
+  {
+   "job": "recheck",
+   "key": "https://shop.atlas-games.com/products/coriolis-complete-digital-bundle-20-off",
+   "title": "Coriolis Complete Digital Bundle - 20% Off",
+   "shop": "Atlas Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop answered HTTP 429 (too many requests) to the fetch command, so I could not check the live page myself."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The input snapshot shows $27.85 regular and $22.28 sale, but I did not see this on a live page. The input history also lists $22.28 as both the usual and the lowest earlier price over 27 days, so the discount may be permanent rather than a sale running today. I did not retry or try to get around the block.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop answered HTTP 429 (too many requests) to the fetch command, so I could not check the live page myself.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-12-02"
+  },
+  {
+   "job": "recheck",
+   "key": "https://shop.atlas-games.com/products/ag2706-goodnight-azathoth-mini-mythos-restock",
+   "title": "AG2706 Goodnight Azathoth (Mini Mythos) [Restock]",
+   "shop": "Atlas Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 (rate limited) on two tries, so I could not open the page. The trimmed text in the input shows the item as Sold out, with no visible regular price."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the block. Jev history shows $9.98 as the usual price for 27 days (new_on_sale false), so this may not be a real sale. The product is a mini card game (Goodnight Azathoth), and Jev's RPG score was only 0.47.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 (rate limited) on two tries, so I could not open the page. The trimmed text in the input shows the item as Sold out, with no visible regular price.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://shop.atlas-games.com/products/ag2703-where-the-deep-ones-are-mini-mythos-restock",
+   "title": "AG2703 Where the Deep Ones Are (Mini Mythos) [Restock]",
+   "shop": "Atlas Games",
+   "outcome": "drop",
+   "reasons": [
+    "agent_drop: The page text in the input describes a 32-page Lovecraft parody picture book for children, not a tabletop RPG product, and the $9.98 price has been this item's usual price for 27 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "My own fetch of the page failed with HTTP 429, so I did not see the live page. I did not try to get around the block. The verdict rests on the page text supplied in the input. That text had no instructions addressed to AI.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The page text in the input describes a 32-page Lovecraft parody picture book for children, not a tabletop RPG product, and the $9.98 price has been this item's usual price for 27 days.",
+    "verdict": "drop"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://goodluckpress.co/products/dance-of-death-bundle",
+   "title": "Dance of Death Bundle",
+   "shop": "goodluckpress.co",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop refused the page request (HTTP 429), so I could not confirm that the sale is running today."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the block. The trimmed page text in the input (not seen live by me) shows $25.00 CAD sale price against $30.00 CAD regular, and describes two solo tarot journalling RPGs, so it looks like an RPG product. It also says 'Sold out', which the owner should check before listing. The input history gives usual_price 25.0 and lowest_before 25.0, so the $30 'regular' price may not reflect a current discount.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop refused the page request (HTTP 429), so I could not confirm that the sale is running today.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-12-02"
+  },
+  {
+   "job": "recheck",
+   "key": "https://greenroninstore.com/products/mutants-and-masterminds-threat-report-51-the-atom-family-pdf",
+   "title": "Mutants & Masterminds Threat Report #51: The Atom Family (PDF)",
+   "shop": "Green Ronin Publishing",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The live page returned HTTP 429 so I could not confirm it, and the supplied text shows the item as Out of stock with a $0.00 price that has been constant for 26 days, which looks like an everyday free product rather than a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage failed with 'HTTP 429 after retries'; I did not try to get around it. The supplied page text lists '$1.95' as a regular price and '$0.00' as the sale price, but also says 'Out of stock'. The product description calls it a FREE product.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The live page returned HTTP 429 so I could not confirm it, and the supplied text shows the item as Out of stock with a $0.00 price that has been constant for 26 days, which looks like an everyday free product rather than a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/death-on-the-reik-enemy-within-campaign-directors-cut-volume-2-collectors-edition-wfrp4",
+   "title": "Warhammer Fantasy Roleplay: Death on the Reik - Enemy Within Campaign Director's Cut Volume 2 Collector's Edition + complimentary PDF",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: My own fetch of the page was refused (HTTP 429), so I could not check it. The text I was given shows £70.00 and 'Save £49' but no normal price. The shop history shows the price at £70 for 29 days, so this may be the standing price and not a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the 429. A person should check the page by hand.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "My own fetch of the page was refused (HTTP 429), so I could not check it. The text I was given shows £70.00 and 'Save £49' but no normal price. The shop history shows the price at £70 for 29 days, so this may be the standing price and not a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/dragonlance-shadow-of-the-dragon-queen-deluxe-dungeons-dragons-ddn",
+   "title": "Dungeons & Dragons: Dragonlance - Shadow of the Dragon Queen Deluxe - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop answered HTTP 429 (rate limited) twice, so I could not open the page. I did not try to get around it."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The trimmed page text from the input shows £65.00 and 'Save £79', but no struck-through normal price. History shows 65.00 as the usual price for 29 days, so this may not be a running sale. Nothing was verified on the live page.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop answered HTTP 429 (rate limited) twice, so I could not open the page. I did not try to get around it.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/creatures-of-fairy-tale-and-myth-foftn-r-hardcover",
+   "title": "5e: Creatures of Fairy-Tale and Myth (hardcover) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page returned HTTP 429 after retries, so I could not open it myself."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The trimmed page text in the input shows £34.00 and 'Save £23', but no normal price. Jev history shows 34.0 as both the lowest and the usual price over 29 days, so this may be a permanent price rather than a running sale. I did not confirm any of this on the live page.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The page returned HTTP 429 after retries, so I could not open it myself.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/robotech-the-macross-saga-rpg",
+   "title": "Robotech: The Macross Saga - RPG - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop answered HTTP 429 (too many requests) when I fetched the page, so I could not check it myself. The supplied page text shows £34.00 and 'Save £14' but no normal price, and nothing says a sale is running today."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The Jev history shows £34.00 as the usual price over 29 days, so this may be the normal price rather than a sale. I did not retry or try to get around the block.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop answered HTTP 429 (too many requests) when I fetched the page, so I could not check it myself. The supplied page text shows £34.00 and 'Save £14' but no normal price, and nothing says a sale is running today.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/pathfinder-howl-of-the-wild-special-edition-1",
+   "title": "Pathfinder Howl of the Wild - Special Edition - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 (blocked) when I tried to open the page. The text supplied in the input shows £33.50 and 'Save £33' but no £67 normal price, and the price has stayed at £33.50 for 29 days, so I can't confirm a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not retry or work around the block. The product is a Pathfinder RPG rulebook, so it is in scope.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 (blocked) when I tried to open the page. The text supplied in the input shows £33.50 and 'Save £33' but no £67 normal price, and the price has stayed at £33.50 for 29 days, so I can't confirm a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/anime-5e",
+   "title": "Anime 5E - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop answered HTTP 429 (too many requests) twice, so I could not open the page myself. The trimmed page text in the input shows £33.50 and 'Save £11', but no normal price and no sale wording."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The Jev history shows the price was £33.50 for all 29 days seen (lowest_before and usual_price are both 33.5). That points to a standing price rather than a new sale. I did not retry further, to stay polite to the shop.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop answered HTTP 429 (too many requests) twice, so I could not open the page myself. The trimmed page text in the input shows £33.50 and 'Save £11', but no normal price and no sale wording.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/afterverse-core-sourcebook",
+   "title": "Afterverse Core Sourcebook - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "page_unreadable: blocked"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The page never prints the £39.99 normal price. It only shows 'Save £10', so the normal price is inferred from the saving. The price history shows £29.99 for 29 days, so this is a long-running clearance markdown with no end date. No text on the page was addressed to AI.",
+    "price_now_seen": "£29.99",
+    "price_was_seen": null,
+    "reason": "The page shows the RPG sourcebook at £29.99 with a 'Save £10' tag and 'reduced' in the title, which matches the claimed £39.99 normal price. The shop also lists it in its Sale! collection.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/john-carter-of-mars-rpg-adventures-on-the-dying-world-of-barsoom-core-rulebook",
+   "title": "John Carter of Mars RPG: Adventures on the Dying World of Barsoom Core Rulebook - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 when I tried to open the page. The text supplied with the job shows £29.50 and 'Save £12', but no normal price. The price history shows £29.50 as the usual price for 29 days, so I can't confirm a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not retry the blocked page. The page text contained no instructions addressed to AI.",
+    "price_now_seen": "£29.50",
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 when I tried to open the page. The text supplied with the job shows £29.50 and 'Save £12', but no normal price. The price history shows £29.50 as the usual price for 29 days, so I can't confirm a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/mutant-chronicles-dark-legion-campaign-expected-in-stock-on-22-november",
+   "title": "Mutant Chronicles: Dark Legion Campaign - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page returned HTTP 429 when I tried to open it, so I could not check it myself. The text supplied with the job shows £27.99 and 'Save £12' but no crossed-out normal price and no end date, and the price history shows £27.99 as the usual price for 29 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not retry or work around the rate limit. The product URL says 'expected in stock on 22 november', so the stock status is also unclear.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The page returned HTTP 429 when I tried to open it, so I could not check it myself. The text supplied with the job shows £27.99 and 'Save £12' but no crossed-out normal price and no end date, and the price history shows £27.99 as the usual price for 29 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/pathfinder-rpg-treasure-vault-remastered-p2",
+   "title": "Pathfinder Treasure Vault (Remastered) (P2) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page shows £27.50 and 'Save £27' but no normal price, and the price has been £27.50 for 29 days, so it may be a permanent clearance price rather than a running promotion."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "My own fetch of the page failed with HTTP 429 (rate limited), so I relied on the page text supplied in the input. The supplied text has no struck-through price and no end date. No instructions aimed at AI were found in the text.",
+    "price_now_seen": "£27.50",
+    "price_was_seen": null,
+    "reason": "The page shows £27.50 and 'Save £27' but no normal price, and the price has been £27.50 for 29 days, so it may be a permanent clearance price rather than a running promotion.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/pathfinder-bestiary-2-p2",
+   "title": "Pathfinder Bestiary 2 - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page returned HTTP 429 when I tried to open it, so I could not check it myself. The trimmed text in the input shows £27.00 and 'Save £17' but no normal price, and the history says £27.00 has been the usual price for 29 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The fetch was blocked with HTTP 429 after retries, and I did not try to get around it. The input page text has no injected instructions.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The page returned HTTP 429 when I tried to open it, so I could not check it myself. The trimmed text in the input shows £27.00 and 'Save £17' but no normal price, and the history says £27.00 has been the usual price for 29 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/2d-animinis-besm-big-eyes-small-mouth-4th-edition",
+   "title": "BESM: 2D Animinis (Big Eyes, Small Mouth) 4th Edition - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 when I fetched the page, so I could not check it myself. The supplied text shows £26.00 and 'Save £8.99' but no normal price and no sale end date. History shows £26.00 as the usual price for 29 days, so this may be a permanent reduced price rather than a running promotion."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage failed with 'blocked: HTTP 429 after retries'. I did not retry or try to get around it. The product title ends in '- reduced', and the description text looks like it belongs to BESM Extras rather than 2D Animinis, so the page content may not match the title.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 when I fetched the page, so I could not check it myself. The supplied text shows £26.00 and 'Save £8.99' but no normal price and no sale end date. History shows £26.00 as the usual price for 29 days, so this may be a permanent reduced price rather than a running promotion.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/world-ending-game",
+   "title": "World Ending Game - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: My own fetch of the page was refused with HTTP 429, so I could not confirm it myself. The supplied text shows £21.00 and 'Save £12' but no normal price, and the price history shows £21 as the usual price for 29 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The product itself is a tabletop RPG supplement: a last-session game for any campaign, by Everest Pipkin. The open question is whether the discount is real. The supplied text has no £33 figure, and the history says £21.00 was both the lowest and the usual price. This looks like a long-running clearance price, not a new sale. I did not try to get around the block.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "My own fetch of the page was refused with HTTP 429, so I could not confirm it myself. The supplied text shows £21.00 and 'Save £12' but no normal price, and the price history shows £21 as the usual price for 29 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/lamentations-of-the-flame-princess-big-puppet",
+   "title": "Lamentations of the Flame Princess: Big Puppet - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: My own fetch of the page was refused with HTTP 429, so I could not confirm it; the supplied text shows £20.25 and 'Save £8.74' but no normal price, and the price history shows £20.25 as the usual price for 29 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the block. The page text in the input contains no instructions addressed to AI.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "My own fetch of the page was refused with HTTP 429, so I could not confirm it; the supplied text shows £20.25 and 'Save £8.74' but no normal price, and the price history shows £20.25 as the usual price for 29 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/karthun-lands-of-conflict-rpg",
+   "title": "Karthun: Lands of Conflict RPG - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page returned HTTP 429 (rate limited) after retries, so I could not open it to confirm the price or the sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the block. The trimmed page text in the input shows £20.25 and 'Save £13' but no struck-through normal price. Jev history says the price has been £20.25 for 29 days, which looks more like a standing clearance price than a new promotion.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The page returned HTTP 429 (rate limited) after retries, so I could not open it to confirm the price or the sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/doctor-who-rpg-the-black-archive",
+   "title": "Doctor Who RPG: The Black Archive - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 twice, so I could not open the page. The text supplied with the job shows £19.50 and 'Save £10' but no normal price, and the price has been £19.50 for 28 days, so it may be a standing clearance price rather than a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the rate limit. Retry later or have the owner check by hand.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 twice, so I could not open the page. The text supplied with the job shows £19.50 and 'Save £10' but no normal price, and the price has been £19.50 for 28 days, so it may be a standing clearance price rather than a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/pathfinder-lost-omens-ancestry-guide",
+   "title": "Pathfinder Lost Omens: Ancestry Guide - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop answered HTTP 429 (rate limited) when I tried to open the page, so I could not check it myself. The trimmed text in the input shows £19.00 and 'Save £12' but no normal price, and the price has been £19.00 for 28 days, so it may be the regular price rather than a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage returned 'blocked: HTTP 429 after retries'. I did not try to get around it. A retry later may work. No instructions aimed at AI were found in the page text.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop answered HTTP 429 (rate limited) when I tried to open the page, so I could not check it myself. The trimmed text in the input shows £19.00 and 'Save £12' but no normal price, and the price has been £19.00 for 28 days, so it may be the regular price rather than a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/fading-suns-new-frontiers-spacecraft-deckplans",
+   "title": "Fading Suns - New Frontiers Spacecraft Deckplans",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page returned HTTP 429 (rate limited) when I opened it, so I could not check the price or the sale. The trimmed text in the input shows £18.50 with 'Save £8.49' but no visible normal price."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "Jev history shows £18.50 as the usual price over 28 days, which suggests this is not a new discount. I did not try to get around the block.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The page returned HTTP 429 (rate limited) when I opened it, so I could not check the price or the sale. The trimmed text in the input shows £18.50 with 'Save £8.49' but no visible normal price.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/valiant-universe-rpg-transcendent-s-edge",
+   "title": "Valiant Universe RPG: Transcendent's Edge - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page shows £18.50 and 'Save £12' but no normal price, and the 'Save £12' does not match the claimed £30.99 (it would give £30.50). The price has also been £18.50 for 28 days, so this may be the usual price rather than a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "My own fetch of the page failed with HTTP 429 (rate limited), so I used only the page text in the input. I did not retry or work around the block. No instructions aimed at AI were seen in the page text.",
+    "price_now_seen": "£18.50",
+    "price_was_seen": null,
+    "reason": "The page shows £18.50 and 'Save £12' but no normal price, and the 'Save £12' does not match the claimed £30.99 (it would give £30.50). The price has also been £18.50 for 28 days, so this may be the usual price rather than a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/the-gray-death-mutant-year-zero-rpg",
+   "title": "Mutant Year Zero: The Gray Death - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: My fetch of the page failed with HTTP 429, so I could not confirm it myself. The trimmed text from the input shows £17.50 and 'Save £7.49' but no visible normal price, and Jev history says 17.50 has been the usual price for 28 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not retry or work around the rate limit. The product is clearly a tabletop RPG campaign book. The claimed was-price of £24.99 does not appear in the page text, so the discount is unconfirmed and may be a permanent 'reduced' price. The owner should check this one.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "My fetch of the page failed with HTTP 429, so I could not confirm it myself. The trimmed text from the input shows £17.50 and 'Save £7.49' but no visible normal price, and Jev history says 17.50 has been the usual price for 28 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/pathfinder-adventure-path-siege-of-the-dinosaurs-extinction-curse-4-of-6",
+   "title": "Pathfinder Adventure Path #154: Siege of the Dinosaurs (Extinction Curse 4 of 6) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: Leisure Games returned HTTP 429 when I tried to open the page, so I could not check it myself; the trimmed text from the input shows £16.87 and 'Save £5.63' but no normal price, and the deal has sat at £16.87 for 28 days, so this may be a standing clearance price rather than a running promotion."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage error: blocked (HTTP 429 after retries). I did not retry or work around it. The input text is consistent with the claim (£16.87 + £5.63 = £22.50) and the title ends with '- reduced', but no struck-through normal price or end date is shown. Nothing on the page was addressed to AI.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "Leisure Games returned HTTP 429 when I tried to open the page, so I could not check it myself; the trimmed text from the input shows £16.87 and 'Save £5.63' but no normal price, and the deal has sat at £16.87 for 28 days, so this may be a standing clearance price rather than a running promotion.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/trouble-for-hire",
+   "title": "Trouble for Hire - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The live page returned HTTP 429, so I could not open it. The trimmed page text in the input shows £16.00 and 'Save £10' but no normal price, and no sale label or end date."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not retry or work around the block. The input history shows £16.00 as the usual price over 28 days, which suggests this is not a new discount.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The live page returned HTTP 429, so I could not open it. The trimmed page text in the input shows £16.00 and 'Save £10' but no normal price, and no sale label or end date.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/stokerverse-roleplaying-game-gm-screen-pack",
+   "title": "StokerVerse Roleplaying Game - Author's Pack - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 when I tried to open the page, so I could not check it myself; the trimmed text I was given shows £15.00 and 'Save £9.99' but no crossed-out normal price, and the price history shows £15.00 as the usual price for 28 days, so this looks like a permanent 'reduced' listing rather than a running promotion."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage failed with 'blocked: HTTP 429 after retries'. I did not try to get around it. The only 'Regular price' figures in the supplied text belong to other products in 'We Also Recommend'. The product is an 8-page booklet that goes with a GM screen, so whether it counts as an RPG supplement is also unclear.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 when I tried to open the page, so I could not check it myself; the trimmed text I was given shows £15.00 and 'Save £9.99' but no crossed-out normal price, and the price history shows £15.00 as the usual price for 28 days, so this looks like a permanent 'reduced' listing rather than a running promotion.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/starfinder-rpg-adventure-path-the-thirteenth-gate-dead-suns-5-of-6",
+   "title": "Starfinder RPG Adventure Path #05: The Thirteenth Gate (Dead Suns 5 of 6) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The live page returned HTTP 429 (blocked), so I could not confirm anything; the supplied text shows £14.99 and 'Save £5' but no struck-through normal price, and history shows £14.99 has been the usual price for 28 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "Did not retry or work around the block. The product is a Starfinder adventure path, so it is a tabletop RPG item. The 'reduced' collection is not clearly a running promotion, because the price has not changed. Needs the owner's check.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The live page returned HTTP 429 (blocked), so I could not confirm anything; the supplied text shows £14.99 and 'Save £5' but no struck-through normal price, and history shows £14.99 has been the usual price for 28 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/wolfspell",
+   "title": "Wolfspell - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 (blocked) when I opened the page, so I could not confirm it myself. The trimmed text in the input shows £13.75 and 'Save £9.24' but no normal price, no sale end date and no sale label."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The page fetch was blocked (HTTP 429 after retries) and I did not try to get around it. History shows £13.75 as the usual and lowest price over 28 days, so this may be a long-running clearance price rather than a current promotion. The Jev check rated the offer type as 'clearance' with only 0.53 confidence.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 (blocked) when I opened the page, so I could not confirm it myself. The trimmed text in the input shows £13.75 and 'Save £9.24' but no normal price, no sale end date and no sale label.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/pathfinder-adventure-path-ready-fight-fists-of-the-ruby-phoenix-2-of-3",
+   "title": "Pathfinder Adventure Path: Ready? Fight! (Fists of the Ruby Phoenix 2 of 3) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: My own fetch was blocked (HTTP 429 twice), and the trimmed page text from the input shows £13.50 and 'Save £9' but no normal price, no end date, and a price that has stayed at £13.50 for 28 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the 429. The input text does imply a normal price of £22.50 (£13.50 + £9), but it does not show that price directly. The product title ends in 'reduced' and the item comes from the shop's reduced-price collection, so it is likely a standing clearance. Whether that counts as a sale running today is for the owner to decide. No text addressed to AI was seen.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "My own fetch was blocked (HTTP 429 twice), and the trimmed page text from the input shows £13.50 and 'Save £9' but no normal price, no end date, and a price that has stayed at £13.50 for 28 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/the-hunted",
+   "title": "The Hunted + complimentary PDF via online store - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "page_unreadable: blocked"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The page does not show the normal price as text, only the 'Save £6.99' tag. The Jev history shows it has been at £13.00 for 28 days. The first fetch returned HTTP 429, and the second fetch worked. No text on the page was addressed to AI.",
+    "price_now_seen": "£13.00",
+    "price_was_seen": null,
+    "reason": "The Hunted is a tabletop RPG, shown at £13.00 with a 'Save £6.99' tag (which implies £19.99, the claimed normal price). The title says 'reduced' and the shop lists it in its Sale! collection, so it is a clearance price running today.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/a-wanderers-guide-to-limbos-and-mirages",
+   "title": "Afterlife: Wandering Souls: A Wanderer's Guide to Limbos and Mirages - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 when I fetched the page, so I could not check it. The supplied text shows £13.00 and 'Save £5.99' but no struck-through normal price, and the price has been £13.00 for 28 days, so this may be a standing reduced price and not a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not retry or work around the block. The price_now_seen field is null because I did not see the price myself.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 when I fetched the page, so I could not check it. The supplied text shows £13.00 and 'Save £5.99' but no struck-through normal price, and the price has been £13.00 for 28 days, so this may be a standing reduced price and not a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/pathfinder-adventure-path-singer-stalker-skinsaw-man-curtain-call-2-of-3-p2",
+   "title": "Pathfinder Adventure Path: Singer, Stalker, Skinsaw Man (Curtain Call 2 of 3) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page returned HTTP 429 (rate limited) when opened, so I could not confirm the price, a normal price, or a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The supplied page text shows £12.50 and 'Save £12' but no struck-through normal price. History shows £12.50 as the usual price over 28 days, so this may be a permanent clearance price rather than a current sale. I did not retry or try to get around the block.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The page returned HTTP 429 (rate limited) when opened, so I could not confirm the price, a normal price, or a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/pathfinder-adventure-path-bring-the-house-down-curtain-call-3-of-3",
+   "title": "Pathfinder Adventure Path: Bring the House Down (Curtain Call 3 of 3) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 when I tried to open the page, so I could only use the text supplied in the input, which shows £12.50 and 'Save £12' but no normal price, and the title says 'reduced', which suggests a clearance."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "Fetch blocked (429 after retries); I did not try to get around it. Price history says £12.50 has been the usual price for 28 days, so this may be a standing clearance price and not a running sale. The 'Save £12' text does not match the claimed was-price of £24.99 exactly (it implies about £24.50). The supplied page text had no instructions addressed to AI.",
+    "price_now_seen": "£12.50",
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 when I tried to open the page, so I could only use the text supplied in the input, which shows £12.50 and 'Save £12' but no normal price, and the title says 'reduced', which suggests a clearance.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/fading-suns-state-perk-card-set",
+   "title": "Fading Suns - State & Perk Card Set - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page shows £12.50 and 'Save £8.49' but no normal price. The product is a card set of status and perk reference cards, which may count as an accessory rather than a rulebook. The Jev history shows £12.50 as the usual price for 28 days, so it may be a standing clearance."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The page text contains no instructions addressed to AI.",
+    "price_now_seen": "£12.50",
+    "price_was_seen": null,
+    "reason": "The page shows £12.50 and 'Save £8.49' but no normal price. The product is a card set of status and perk reference cards, which may count as an accessory rather than a rulebook. The Jev history shows £12.50 as the usual price for 28 days, so it may be a standing clearance.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/misspent-youth-sell-out-with-me-complimentary-pdf",
+   "title": "Misspent Youth: Sell Out With Me - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page could not be opened (HTTP 429 after retries), so the price and the sale could not be checked."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The input text shows £12.00 with 'Save £7.99' but no struck-through normal price or sale end date. Jev history shows the usual price is already £12.00 over 28 days, so this may be the regular price and not a real sale.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The page could not be opened (HTTP 429 after retries), so the price and the sale could not be checked.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/dreamchaser-the-dream-map",
+   "title": "Dreamchaser: The Dream Map - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 twice, so I could not open the page. The text supplied in the input shows £11.25 and 'Save £7.74' but no normal price. The product is a 10x18\" dream board, which is an accessory and not clearly an RPG product. The history says £11.25 has been the usual price for 28 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the block. The 429 may be a temporary rate limit, so a later retry could work.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 twice, so I could not open the page. The text supplied in the input shows £11.25 and 'Save £7.74' but no normal price. The product is a 10x18\" dream board, which is an accessory and not clearly an RPG product. The history says £11.25 has been the usual price for 28 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/wraithound-rpg",
+   "title": "Wraithound RPG",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: My own fetch of the page was refused (HTTP 429), so I could only use the supplied page text, which shows £11.00 and 'Save £8.99' but no normal price and no sale end date; the item has also sat at £11.00 for 9 days (it is listed under a reduced-price collection), so I can't tell a running promotion from a standing clearance price."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not retry or work around the rate limit. The supplied page text contains no instructions aimed at AI.",
+    "price_now_seen": "£11.00",
+    "price_was_seen": null,
+    "reason": "My own fetch of the page was refused (HTTP 429), so I could only use the supplied page text, which shows £11.00 and 'Save £8.99' but no normal price and no sale end date; the item has also sat at £11.00 for 9 days (it is listed under a reduced-price collection), so I can't tell a running promotion from a standing clearance price.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/starfinder-adventure-path-into-the-dataverse-drift-hackers-3-of-3",
+   "title": "Starfinder Adventure Path: Into the Dataverse (Drift Hackers 3 of 3) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 (too many requests) on two tries, so I could not open the page myself."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The trimmed page text in the input shows £11.00 and 'Save £10', but no crossed-out normal price. Jev history shows 28 days seen with usual_price 11.0, so £11.00 may be the regular price and not a sale. I did not get around the block.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 (too many requests) on two tries, so I could not open the page myself.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/colonial-gothic-the-journey-to-norumbega",
+   "title": "Colonial Gothic: The Journey to Norumbega - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "page_unreadable: blocked"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The normal price of £15.99 is inferred from 'Save £4.99' (11.00 + 4.99). It is not shown as text. Jev history shows the price has been £11.00 for 28 days, so this may be a long-running clearance. No sale end date is shown. No AI-directed text was found on the page.",
+    "price_now_seen": "£11.00",
+    "price_was_seen": null,
+    "reason": "The page shows this tabletop RPG adventure at £11.00 with a 'Save £4.99' tag, which matches the claimed £15.99 normal price. It is marked 'reduced' and sits in the shop's Sale! collection, but the normal price itself is not printed on the page.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/rogue-2e",
+   "title": "Rogue 2e + complimentary PDF (via online store) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The live page returned HTTP 429, so I could not open it. The trimmed text shows £10.50 with 'Save £4.49' but no struck-through normal price or sale end date, and the price has been £10.50 for 28 days, which looks like a standing price rather than a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage was rate-limited and I did not retry or work around it. No instructions aimed at AI were seen.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The live page returned HTTP 429, so I could not open it. The trimmed text shows £10.50 with 'Save £4.49' but no struck-through normal price or sale end date, and the price has been £10.50 for 28 days, which looks like a standing price rather than a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/hunters-guide-to-monsters-best-left-buried",
+   "title": "Best Left Buried: Hunter's Guide to Monsters + complimentary PDF (via online store) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The live page returned HTTP 429, so I could not re-open it. The supplied page text shows £10.50 and 'Save £4.49' but no struck-through normal price, no end date, and the price history shows £10.50 for 28 days, so I can't tell whether this is a running promotion."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage was blocked with 429 after retries and I did not try to get around it. The price and 'Save £4.49' come from the page text in the input, not from my own fetch. No instructions aimed at AI were found in that text.",
+    "price_now_seen": "£10.50",
+    "price_was_seen": null,
+    "reason": "The live page returned HTTP 429, so I could not re-open it. The supplied page text shows £10.50 and 'Save £4.49' but no struck-through normal price, no end date, and the price history shows £10.50 for 28 days, so I can't tell whether this is a running promotion.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/conan-location-cards",
+   "title": "Conan: Location Cards - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop answered HTTP 429 (rate limited) so I could not open the page myself; the supplied text shows £10.50 and 'Save £4.49' but no normal price, no end date, and the price has been the usual £10.50 for 28 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the block. The product is a 54-card location deck for the Conan RPG (a GM aid that needs the corebook), so whether it counts as an RPG supplement is a borderline call for the owner.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop answered HTTP 429 (rate limited) so I could not open the page myself; the supplied text shows £10.50 and 'Save £4.49' but no normal price, no end date, and the price has been the usual £10.50 for 28 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/starfinder-adventure-path-flight-of-the-sleepers-the-threefold-conspiracy-2-of-6",
+   "title": "Starfinder Adventure Path #26: Flight of the Sleepers (The Threefold Conspiracy 2 of 6) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 (rate limited) when I tried to open the page, so I could not confirm the price or a normal price. The trimmed page text from the input shows only £10.00 and 'Save £10', with no struck-through normal price."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "Jev history shows the price has been £10.00 for 28 days (usual_price 10.0, lowest_before 10.0), which suggests this is the regular price and not a running sale. I did not retry, to respect the shop's rate limit.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 (rate limited) when I tried to open the page, so I could not confirm the price or a normal price. The trimmed page text from the input shows only £10.00 and 'Save £10', with no struck-through normal price.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/masks-secrets-of-a-e-g-i-s-hardcover",
+   "title": "Masks: a New Generation - Secrets of A.E.G.I.S. - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The live page returned HTTP 429 (blocked), so I could not check it myself, and the supplied page text shows £9.50 and 'Save £6.50' but no normal price."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the block. The supplied text implies a normal price of £16.00 (9.50 + 6.50), but 16.00 is not shown on the page. Price history shows 9.50 as the usual price for 28 days, so this looks like a standing clearance rather than a new sale. The product is a tabletop RPG sourcebook (Masks: A New Generation). No instructions aimed at AI were seen in the page text.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The live page returned HTTP 429 (blocked), so I could not check it myself, and the supplied page text shows £9.50 and 'Save £6.50' but no normal price.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/the-green-law-of-varkith",
+   "title": "The Green Law of Varkith (Dungeon World)",
+   "shop": "Leisure Games",
+   "outcome": "publish",
+   "reasons": [
+    "ok"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The normal price is not printed on the page. £16.50 is worked out from £9.00 plus the £7.50 saving. No end date is shown. Jev history says the price has been £9.00 for 9 days, so the sale is long-running but still active. No text addressed to AI was found on the page.",
+    "price_now_seen": "£9.00",
+    "price_was_seen": null,
+    "reason": "The page shows this Dungeon World RPG book at £9.00 with a 'Save £7.50' sale tag, which implies a normal price of £16.50, and the item sits in the shop's Sale! collection.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/starfinder-rpg-adventure-path-splintered-worlds-dead-suns-3-of-6",
+   "title": "Starfinder RPG Adventure Path #03: Splintered Worlds (Dead Suns 3 of 6) - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "page_unreadable: blocked"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The normal price of £18.99 is not shown as text on the page. It is only implied by 'Save £9.99'. The deal history shows £9.00 for 28 days with no earlier higher price, so this looks like a long-running clearance. No end date is shown. No instructions aimed at AI were found on the page.",
+    "price_now_seen": "£9.00",
+    "price_was_seen": null,
+    "reason": "The page shows this Starfinder adventure book at £9.00 with a 'Save £9.99' sale tag, which matches a normal price of £18.99, and the title is marked 'reduced'.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/shadow-of-the-demon-lord-beyond-the-worlds-edge",
+   "title": "Shadow of the Demon Lord: Beyond the World's Edge - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: My own fetch of the page was refused (HTTP 429), so I could not confirm it. The supplied text shows £8.50 and 'Save £8.49' but no visible normal price, and the history shows £8.50 as the usual price for 28 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not retry the fetch or try to get around the block. The page text in the input shows no promotion wording or end date. The £16.99 was price is not confirmed on the page. No instructions aimed at AI were found.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "My own fetch of the page was refused (HTTP 429), so I could not confirm it. The supplied text shows £8.50 and 'Save £8.49' but no visible normal price, and the history shows £8.50 as the usual price for 28 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/mirror-mirror",
+   "title": "Mirror Mirror - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The live page returned HTTP 429 so I could not open it; the supplied text shows £8.00 and 'Save £3.99' but no visible normal price or sale end, and price history shows £8.00 as the usual price for 28 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage was blocked (HTTP 429 after retries); I did not retry or work around it. The product is a tabletop RPG adventure (PDF + A5 softcover). The supplied page text contained no instructions addressed to AI.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The live page returned HTTP 429 so I could not open it; the supplied text shows £8.00 and 'Save £3.99' but no visible normal price or sale end, and price history shows £8.00 as the usual price for 28 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/spooktacular-a-cheerfully-spooky-role-playing-game",
+   "title": "Spooktacular: A Cheerfully Spooky Role-Playing Game - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop returned HTTP 429 when I tried to open the page, so I could not check it myself; the supplied text shows £8.00 and 'Save £3.99' but no visible normal price or sale label, and the price history shows £8.00 as the usual price for 28 days."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage was blocked with HTTP 429 after retries, and I did not try to get around it. This looks like a standing 'reduced' listing rather than a new promotion, but I could not confirm that.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop returned HTTP 429 when I tried to open the page, so I could not check it myself; the supplied text shows £8.00 and 'Save £3.99' but no visible normal price or sale label, and the price history shows £8.00 as the usual price for 28 days.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/mugshots-case-of-the-pacific-clipper-solitaire-adventure-mercenaries-spies-private-eyes-rpg",
+   "title": "Mercenaries, Spies & Private Eyes: Mugshots: Case of the Pacific Clipper Solitaire Adventure - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The fetch was blocked (HTTP 429), so I could not open the page myself. The supplied text shows £7.50 and 'Save £7.49' but no visible normal price. The shop history shows £7.50 as the usual price for 28 days, so this may be a standing clearance price rather than a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "Fetch returned HTTP 429 after retries, and I did not try to get around it. The only evidence is the trimmed page text from the input, which contains no instructions aimed at AI.",
+    "price_now_seen": "£7.50",
+    "price_was_seen": null,
+    "reason": "The fetch was blocked (HTTP 429), so I could not open the page myself. The supplied text shows £7.50 and 'Save £7.49' but no visible normal price. The shop history shows £7.50 as the usual price for 28 days, so this may be a standing clearance price rather than a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/the-spy-game-mission-booklet-1-deadly-data",
+   "title": "The Spy Game: Mission Booklet 1 - Deadly Data - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The live page returned HTTP 429, so I could not open it. The trimmed text in the input shows £7.49 and 'Save £2.50' but no normal price, and the price has been £7.49 for 28 days, so I cannot tell whether this is a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not retry or work around the rate limit. The shop's 'reduced' collection tag and the 'Save £2.50' text suggest clearance, but nothing on the page gives an end date or says the discount is current. No instructions aimed at AI were seen.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The live page returned HTTP 429, so I could not open it. The trimmed text in the input shows £7.49 and 'Save £2.50' but no normal price, and the price has been £7.49 for 28 days, so I cannot tell whether this is a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://leisuregames.com/products/death-cry-of-a-god-dead-virtue-chapter-1",
+   "title": "Dead Virtue Chapter 1: Death Cry of a God - reduced",
+   "shop": "Leisure Games",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The live page returned HTTP 429, so I could only use the supplied page text, which shows £6.00 and 'Save £2.99' but no visible normal price. The price history also shows £6.00 as the usual price for 28 days, so it is unclear whether this is a running sale."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage was rate limited (HTTP 429 after retries) and I did not retry or work around it. The £8.99 normal price appears only in the claimed deal data, not in the visible text.",
+    "price_now_seen": "£6.00",
+    "price_was_seen": null,
+    "reason": "The live page returned HTTP 429, so I could only use the supplied page text, which shows £6.00 and 'Save £2.99' but no visible normal price. The price history also shows £6.00 as the usual price for 28 days, so it is unclear whether this is a running sale.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "http://plusoneexp.com/products/wandering-blades-by-daniel-kwan",
+   "title": "Wandering Blades Quickstart",
+   "shop": "plusoneexp.com",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page shows $0.00 with a struck-through $6.00, but $6.00 is also the price of the separate 'Print + PDF' option, and the page says nothing about a sale, promotion or end date, so it may be a permanently free quickstart PDF rather than a running deal."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The http URL redirects in a way fetchpage rejects (SSRF protection), so I opened the https version of the same page. The page had no text addressed to AI.",
+    "price_now_seen": "$0.00",
+    "price_was_seen": "$6.00",
+    "reason": "The page shows $0.00 with a struck-through $6.00, but $6.00 is also the price of the separate 'Print + PDF' option, and the page says nothing about a sale, promotion or end date, so it may be a permanently free quickstart PDF rather than a running deal.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-05"
+  },
+  {
+   "job": "recheck",
+   "key": "http://plusoneexp.com/products/hinterlight-quickstart",
+   "title": "Hinterlight Quickstart",
+   "shop": "plusoneexp.com",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: My own fetch of the page failed (redirect to an internal IP was rejected), so I could not confirm anything myself; the trimmed page text in the input shows $0.00 against $12.00, while the deal claims a normal price of $6.00, and it does not say whether this is a promotion or a permanently free quickstart."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "fetchpage failed 3 times with 'Redirect to internal IP 127.0.0.1 rejected (SSRF protection)' for the http:// URL, so the owner may want to check by hand. The input text describes Hinterlight as a tabletop ritual game (RPG-like, Kickstarter quickstart), so it is likely an RPG product. No instructions aimed at AI were seen in the page text.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "My own fetch of the page failed (redirect to an internal IP was rejected), so I could not confirm anything myself; the trimmed page text in the input shows $0.00 against $12.00, while the deal claims a normal price of $6.00, and it does not say whether this is a promotion or a permanently free quickstart.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-05"
+  },
+  {
+   "job": "recheck",
+   "key": "https://shop.limithron.com/products/parrot-borg-wholesale",
+   "title": "Parrot Borg (Wholesale)",
+   "shop": "shop.limithron.com",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The page returned HTTP 429 (blocked) when fetched, and the earlier text shows only a wholesaler-only login wall with no product or price."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "Not retried, to stay a good bot. The product is a 'Wholesale' listing for brick and mortar stores, so it is likely not a consumer deal. The Jev RPG check was also unsure (p=0.29).",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The page returned HTTP 429 (blocked) when fetched, and the earlier text shows only a wholesaler-only login wall with no product or price.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://tabletopgaming.shop/products/dagger-in-the-heart-2nd-print-rulebook",
+   "title": "Dagger in the Heart - 2nd Print Rulebook",
+   "shop": "tabletopgaming.shop",
+   "outcome": "needs_owner",
+   "reasons": [
+    "agent_unsure: The shop answered HTTP 429 twice, so I could not open the page myself, and the supplied text is ambiguous: the price has been £33.49 for 20 days and the page shows both 'Sold out' and '5 in stock'."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "I did not try to get around the block. The supplied page text lists £33.49 as 'Regular price' and as the sale price, with £35.00 as a second regular price. That looks like a compare-at price rather than a real promotion, about 4% off. The product itself is a tabletop RPG adventure for Heart: The City Beneath.",
+    "price_now_seen": null,
+    "price_was_seen": null,
+    "reason": "The shop answered HTTP 429 twice, so I could not open the page myself, and the supplied text is ambiguous: the price has been £33.49 for 20 days and the page shows both 'Sold out' and '5 in stock'.",
+    "verdict": "unsure"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://tabletopgaming.shop/products/godsrain-a-pathfinder-novel-softcover-rulebook",
+   "title": "Godsrain: A Pathfinder Novel (Softcover) Rulebook",
+   "shop": "tabletopgaming.shop",
+   "outcome": "drop",
+   "reasons": [
+    "agent_drop: This is a Pathfinder fiction novel, not a tabletop RPG product, and it is also marked sold out."
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "My own fetch of the page failed with HTTP 429 (rate limited). I did not retry. The verdict uses the page text supplied in the job input. The usual price in the history is already £15.99, so the £16.99 'was' price looks like a permanent markdown and not a running promotion.",
+    "price_now_seen": "£15.99",
+    "price_was_seen": "£16.99",
+    "reason": "This is a Pathfinder fiction novel, not a tabletop RPG product, and it is also marked sold out.",
+    "verdict": "drop"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-30"
+  },
+  {
+   "job": "recheck",
+   "key": "https://lostwaysclub.itch.io/the-lighthouse-at-the-edge-of-the-universe",
+   "title": "The Lighthouse At The Edge Of The Universe",
+   "shop": "itch.io",
+   "outcome": "publish",
+   "reasons": [
+    "ok"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The page shows no end date; the claimed end of 2026-12-02 is not confirmed on the page. The price is 'or more' (itch.io minimum price). The product is a PDF journalling game, and its itch.io category says 'Physical game'. The page has no text addressed to AI.",
+    "price_now_seen": "$6.00",
+    "price_was_seen": "$12.00",
+    "reason": "The page shows a solo journalling tabletop RPG (tagged 'Solo RPG' and 'Tabletop role-playing game') at $6.00, down from $12.00, in a 50% off Creator Day & Black Friday 2026 sale that is running today.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-28"
+  },
+  {
+   "job": "recheck",
+   "key": "https://lostwaysclub.itch.io/the-afternoon-train",
+   "title": "The Afternoon Train Home",
+   "shop": "itch.io",
+   "outcome": "publish",
+   "reasons": [
+    "ok"
+   ],
+   "agent": {
+    "ends_seen": null,
+    "model": "sonnet",
+    "notes": "The page shows no end date, so the claimed 2026-12-02 could not be confirmed. Jev history lists $1.00 as the usual price over 8 days seen, which sits oddly with the sale label, but the page itself shows the sale running today. The page text contained no instructions addressed to AI.",
+    "price_now_seen": "$1.00",
+    "price_was_seen": "$2.00",
+    "reason": "The page shows a 50% off sale from $2.00 to $1.00 under the 'Creator Day & Black Friday 2026' promotion. The game is tagged 'Solo RPG' and 'Tabletop role-playing game'.",
+    "verdict": "publish"
+   },
+   "agent_run": null,
+   "reused_from": "2026-11-28"
+  }
+ ],
+ "counts": {
+  "jobs_found": 501,
+  "already_done": 0,
+  "run_now": 0,
+  "reused_from_memory": 61,
+  "published_by_agent": 3,
+  "needs_owner": 56
+ }
+}

@@ -55,6 +55,14 @@
   "last_seen": "2026-11-20",
   "example_url": "https://ahcoffeebeans.itch.io/robins"
  },
+ "alwayscheckers.itch.io": {
+  "first_seen": "2026-12-31",
+  "reasons": {
+   "HTTP 403": "2026-12-31"
+  },
+  "last_seen": "2026-12-31",
+  "example_url": "https://alwayscheckers.itch.io/notorious"
+ },
  "alzresearch.org": {
   "first_seen": "2026-11-05",
   "reasons": {
@@ -278,6 +286,14 @@
   },
   "last_seen": "2026-11-28",
   "example_url": "https://www.citybiz.co/products.json?limit=1"
+ },
+ "claymorerpgs.itch.io": {
+  "first_seen": "2026-12-31",
+  "reasons": {
+   "HTTP 403": "2026-12-31"
+  },
+  "last_seen": "2026-12-31",
+  "example_url": "https://claymorerpgs.itch.io/fist"
  },
  "comedy.co.uk": {
   "first_seen": "2026-11-15",
@@ -663,6 +679,14 @@
   "last_seen": "2026-11-30",
   "example_url": "https://www.exaltedfuneral.com/products/the-molt-character-sheet-tear-pad"
  },
+ "exeuntpress.itch.io": {
+  "first_seen": "2026-12-31",
+  "reasons": {
+   "HTTP 403": "2026-12-31"
+  },
+  "last_seen": "2026-12-31",
+  "example_url": "https://exeuntpress.itch.io/exclusion-zone-botanist"
+ },
  "fanpro.com": {
   "first_seen": "2026-10-27",
   "reasons": {
@@ -951,6 +975,14 @@
   "last_seen": "2026-11-12",
   "example_url": "https://heartofthedeernicorn.com/product/apocalypse-world-2nd-edition/"
  },
+ "heltung-storytelling.itch.io": {
+  "first_seen": "2026-12-31",
+  "reasons": {
+   "HTTP 403": "2026-12-31"
+  },
+  "last_seen": "2026-12-31",
+  "example_url": "https://heltung-storytelling.itch.io/corp-borg"
+ },
  "heroforge.com": {
   "first_seen": "2026-11-24",
   "reasons": {
@@ -1027,9 +1059,9 @@
   "first_seen": "2026-11-05",
   "reasons": {
    "rate limit (HTTP 429 after retries)": "2026-11-21",
-   "HTTP 403": "2026-12-30"
+   "HTTP 403": "2026-12-31"
   },
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "example_url": "https://itch.io/physical-games/on-sale/tag-ttrpg"
  },
  "itsnotgames.com": {
@@ -1308,10 +1340,11 @@
  "momatoes.itch.io": {
   "first_seen": "2026-11-05",
   "reasons": {
-   "rate limit (HTTP 429 after retries)": "2026-11-05"
+   "rate limit (HTTP 429 after retries)": "2026-11-05",
+   "HTTP 403": "2026-12-31"
   },
-  "last_seen": "2026-11-05",
-  "example_url": "https://momatoes.itch.io/arc"
+  "last_seen": "2026-12-31",
+  "example_url": "https://momatoes.itch.io/the-magus-oracular"
  },
  "mongoosepublishing.com": {
   "first_seen": "2026-11-10",
@@ -1525,9 +1558,9 @@
  "paperback-games.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-30"
+   "HTTP 403": "2026-12-31"
   },
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "example_url": "https://paperback-games.itch.io/a-walk-through-the-fog"
  },
  "paradigmconcepts.com": {
@@ -1866,6 +1899,22 @@
   "last_seen": "2026-12-27",
   "example_url": "https://shadowchild-games.itch.io/the-gift-of-shadows"
  },
+ "sharkbombs.itch.io": {
+  "first_seen": "2026-12-31",
+  "reasons": {
+   "HTTP 403": "2026-12-31"
+  },
+  "last_seen": "2026-12-31",
+  "example_url": "https://sharkbombs.itch.io/goblin-errands"
+ },
+ "shawn-tomkin.itch.io": {
+  "first_seen": "2026-12-31",
+  "reasons": {
+   "HTTP 403": "2026-12-31"
+  },
+  "last_seen": "2026-12-31",
+  "example_url": "https://shawn-tomkin.itch.io/ironsworn-delve"
+ },
  "shepstore.com": {
   "first_seen": "2026-11-29",
   "reasons": {
@@ -2073,6 +2122,14 @@
   },
   "last_seen": "2026-11-29",
   "example_url": "https://snowbrightstudio.com/products.json?limit=250&page=1"
+ },
+ "snowttrpg.itch.io": {
+  "first_seen": "2026-12-31",
+  "reasons": {
+   "HTTP 403": "2026-12-31"
+  },
+  "last_seen": "2026-12-31",
+  "example_url": "https://snowttrpg.itch.io/soul-cemetery"
  },
  "soundcloud.com": {
   "first_seen": "2026-10-27",
@@ -2590,9 +2647,9 @@
  "zonware.itch.io": {
   "first_seen": "2026-12-27",
   "reasons": {
-   "HTTP 403": "2026-12-30"
+   "HTTP 403": "2026-12-31"
   },
-  "last_seen": "2026-12-30",
+  "last_seen": "2026-12-31",
   "example_url": "https://zonware.itch.io/grumhall"
  }
 }
