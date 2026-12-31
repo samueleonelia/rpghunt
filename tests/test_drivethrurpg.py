@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from scraper import check, missed, score
+from scraper import check, missed, recheck, score
 from scraper.common import FetchError, drivethru_product_id, fetch
 from scraper.history import History
 from scraper.readers import drivethrurpg as dt
@@ -54,6 +54,31 @@ class OptionPick(unittest.TestCase):
         opts = [{"price": 10, "msrp": "20", "type": "book", "optionValueName": "Print"},
                 {"price": 5, "msrp": "10", "type": "digital", "optionValueName": "PDF"}]
         self.assertEqual(dt.pick_option(opts)[0]["optionValueName"], "PDF")
+
+
+class BrokenPrices(unittest.TestCase):
+    def read(self, broken):
+        """The sale list with `broken` products of one publisher selling a book at three times its list price."""
+        page = copy.deepcopy(PAGE)
+        page["links"] = {}
+        for x in page["data"][:3]:
+            x["attributes"]["publisherId"] = 14800
+        for x in page["data"][:broken]:
+            x["attributes"]["options"].append({"price": 120.99, "msrp": "38.1947", "type": "book", "optionValueName": "Softcover"})
+        with mock.patch.object(dt, "fetch_json", return_value=page):
+            return dt.read(SHOP)
+
+    def test_a_publisher_with_nonsense_list_prices_is_not_believed(self):
+        deals = self.read(2)
+        doubtful = [d for d in deals if d["hints"].get("prices_doubtful")]
+        self.assertTrue(doubtful)
+        self.assertEqual({d["hints"]["publisher_id"] for d in doubtful}, {14800})
+        self.assertLess(len(doubtful), len(deals))
+        with self.assertRaisesRegex(recheck.Wrong, "list prices are broken"):
+            recheck._drivethrurpg(doubtful[0], None)
+
+    def test_one_odd_product_is_not_enough(self):
+        self.assertFalse([d for d in self.read(1) if d["hints"].get("prices_doubtful")])
 
 
 class Deals(unittest.TestCase):

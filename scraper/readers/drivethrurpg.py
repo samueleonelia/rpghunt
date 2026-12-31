@@ -8,6 +8,7 @@ from the options; the product-level `price` / `specialPrice` fields are not used
 No sale end date exists in the API, and some products have been "on sale" for years, so this shop
 is flagged `everyday_discounts` in shops.json (see scraper/check.py).
 """
+import collections
 import html
 import re
 import urllib.parse
@@ -39,6 +40,11 @@ def option_discount(option):
     if not msrp or not is_discount(price, msrp):
         return None
     return price, msrp, (msrp - price) / msrp
+
+
+def broken_price(options):
+    """An option that costs twice its own list price or more: the publisher's prices went wrong, not up."""
+    return any((money(o.get("msrp")) or 0) > 0 and (money(o.get("price")) or 0) >= 2 * money(o["msrp"]) for o in options or [])
 
 
 def pick_option(options):
@@ -114,6 +120,7 @@ def parse_product(shop, item, publishers=None):
 def read_with_stats(shop):
     """-> (deals, stats). stats: items_read, pages, community, ai. Raises FetchError if page 1 fails."""
     deals, seen, items, pages = [], set(), 0, 0
+    broken = collections.Counter()       # publisher id -> products with a broken price
     incomplete = None
     url = f"{API}?onSale=1&pageSize={PAGE_SIZE}&page=1"
     while url and pages < MAX_PAGES:
@@ -135,6 +142,8 @@ def read_with_stats(shop):
             if pid in seen:
                 continue
             seen.add(pid)
+            if broken_price(item["attributes"].get("options")):
+                broken[item["attributes"].get("publisherId")] += 1
             deal = parse_product(shop, item, publishers)
             if deal:
                 deals.append(deal)
@@ -142,6 +151,11 @@ def read_with_stats(shop):
         url = urllib.parse.urljoin(API, nxt) if nxt else None
         if url and urllib.parse.urlsplit(url).netloc != urllib.parse.urlsplit(API).netloc:
             break             # never follow a link off the API host
+    # 2026-12-31: one publisher's list prices were nonsense (a poster at $45.94, a softcover sold at three times its
+    # list price). Two such products and none of that publisher's old prices is believed (recheck.py refuses them).
+    for d in deals:
+        if broken[d["hints"]["publisher_id"]] >= 2:
+            d["hints"]["prices_doubtful"] = True
     stats = {"items_read": items, "pages": pages,
              "community_content": sum(d["hints"]["is_community_content"] for d in deals),
              "ai_flagged": sum(d["hints"]["is_ai"] for d in deals)}

@@ -273,6 +273,8 @@ def _itch(d, load, now_utc):
 
 def _drivethrurpg(d, load):
     h = d.get("hints") or {}
+    if h.get("prices_doubtful"):
+        raise Wrong("the publisher's list prices are broken")
     a = ((_json(load, f"{DRIVETHRU_API}{h.get('product_id')}").get("data") or {}).get("attributes")) or {}
     if a.get("productId") not in (None, h.get("product_id")) or not same_product(d["title"], (a.get("description") or {}).get("name")):
         raise Wrong("page shows something else")
