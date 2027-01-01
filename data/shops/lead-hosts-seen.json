@@ -107,6 +107,10 @@
   "date": "2026-11-30",
   "result": "not a seller"
  },
+ "artifex-replicas.com": {
+  "date": "2027-01-01",
+  "result": "not a seller"
+ },
  "asmodee.co.uk": {
   "date": "2026-11-18",
   "result": "added"
@@ -237,6 +241,10 @@
  },
  "blainepardoe.com": {
   "date": "2026-12-28",
+  "result": "not a seller"
+ },
+ "blasters4masters.com": {
+  "date": "2027-01-01",
   "result": "not a seller"
  },
  "bleedingcool.com": {
@@ -884,7 +892,7 @@
   "result": "not a seller"
  },
  "etsy.com": {
-  "date": "2026-11-27",
+  "date": "2027-01-01",
   "result": "not a seller"
  },
  "euronews.com": {
@@ -1152,7 +1160,7 @@
   "result": "not a seller"
  },
  "go.skimresources.com": {
-  "date": "2026-10-27",
+  "date": "2027-01-01",
   "result": "not a seller"
  },
  "goblinhobbies.com": {
@@ -1667,6 +1675,10 @@
   "date": "2026-11-24",
   "result": "not a seller"
  },
+ "mediakey.it": {
+  "date": "2027-01-01",
+  "result": "not a seller"
+ },
  "medill.northwestern.edu": {
   "date": "2026-12-30",
   "result": "not a seller"
@@ -1896,7 +1908,7 @@
   "result": "not a seller"
  },
  "nytimes.com": {
-  "date": "2026-12-02",
+  "date": "2027-01-01",
   "result": "not a seller"
  },
  "oax.art": {
@@ -1933,6 +1945,18 @@
  },
  "owlchemylabs.com": {
   "date": "2026-10-27",
+  "result": "not a seller"
+ },
+ "panini.fr": {
+  "date": "2027-01-01",
+  "result": "not a seller"
+ },
+ "panini.it": {
+  "date": "2027-01-01",
+  "result": "not a seller"
+ },
+ "paninistore.com": {
+  "date": "2027-01-01",
   "result": "not a seller"
  },
  "pantslesstables.tv": {
@@ -2227,6 +2251,10 @@
   "date": "2026-12-28",
   "result": "not a seller"
  },
+ "ripraptor.com": {
+  "date": "2027-01-01",
+  "result": "not a seller"
+ },
  "roadslesstaken.studio": {
   "date": "2026-12-02",
   "result": "not a seller"
@@ -2268,7 +2296,7 @@
   "result": "not a seller"
  },
  "rpgtrader.com": {
-  "date": "2026-11-03",
+  "date": "2027-01-01",
   "result": "not a seller"
  },
  "rss.com": {
@@ -2513,6 +2541,10 @@
  },
  "social.mottokrosh.com": {
   "date": "2026-11-14",
+  "result": "not a seller"
+ },
+ "somercon.com": {
+  "date": "2027-01-01",
   "result": "not a seller"
  },
  "sortiraparis.com": {

@@ -118,5 +118,11 @@
   "via": "meta.json",
   "source": "http://plusoneexp.com/meta.json",
   "checked": "2026-12-29"
+ },
+ "nimblerpg": {
+  "ships": true,
+  "via": "meta.json",
+  "source": "https://nimblerpg.com/meta.json",
+  "checked": "2027-01-01"
  }
 }

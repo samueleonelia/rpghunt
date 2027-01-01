@@ -1,0 +1,332 @@
+{
+ "results": {
+  "run": {
+   "status": "skipped",
+   "note": "done in the first half of the day",
+   "seconds": 0.0
+  },
+  "discover": {
+   "status": "skipped",
+   "note": "done in the first half of the day",
+   "seconds": 0.0
+  },
+  "missed": {
+   "status": "skipped",
+   "note": "done in the first half of the day",
+   "seconds": 0.0
+  },
+  "check": {
+   "status": "ok",
+   "seconds": 4.3
+  },
+  "escalate": {
+   "status": "ok",
+   "seconds": 0.5
+  },
+  "publish": {
+   "status": "ok",
+   "no_picture": 1021,
+   "sold_out": 171,
+   "wholesale": 14,
+   "passed_over": {
+    "no description": 9,
+    "sold out": 20,
+    "another version of a deal in the list": 27,
+    "no discount any more": 1,
+    "not in English": 1,
+    "the publisher's list prices are broken": 6,
+    "page does not open (blocked)": 1,
+    "no delivery to the United States": 1,
+    "only for other countries": 1,
+    "printed or digital not stated": 3
+   },
+   "refused_again": [
+    {
+     "title": "John Carter of Mars: Core Rulebook",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/john-carter-of-mars-core-rulebook",
+     "saved_usd": 51.1,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Star Trek Adventures The Federation-Klingon War Tactical Campaign",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/star-trek-adventures-the-federation-klingon-war-tactical-campaign",
+     "saved_usd": 43.12,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Starfinder Mechageddon! Adventure Path PDF",
+     "shop": "Paizo",
+     "url": "https://store.paizo.com/starfinder-mechageddon-adventure-path-pdf/",
+     "saved_usd": 40.0,
+     "reason": "no discount any more",
+     "blocked": false
+    },
+    {
+     "title": "HEOROT – Roleplaying in the World of Beowulf Beastslayer (Core Rulebook)",
+     "shop": "DriveThruRPG",
+     "url": "https://www.drivethrurpg.com/product/436256/heorot-roleplaying-in-the-world-of-beowulf-beastslayer-core-rulebook",
+     "saved_usd": 34.83,
+     "reason": "the publisher's list prices are broken",
+     "blocked": false
+    },
+    {
+     "title": "Marvel Multiverse Role-Playing Game",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/marvel-multiverse-role-playing-game",
+     "saved_usd": 34.49,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "The Box of Delights - The Roleplaying Game",
+     "shop": "DriveThruRPG",
+     "url": "https://www.drivethrurpg.com/product/506200/the-box-of-delights-the-roleplaying-game",
+     "saved_usd": 32.65,
+     "reason": "the publisher's list prices are broken",
+     "blocked": false
+    },
+    {
+     "title": "Homeworld: Revelations - Gamemaster Screen & Toolkit",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/homeworld-gamemaster-toolkit",
+     "saved_usd": 31.94,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Christmas in July",
+     "shop": "DriveThruRPG",
+     "url": "https://www.drivethrurpg.com/product/363706/christmas-in-july",
+     "saved_usd": 31.04,
+     "reason": "the publisher's list prices are broken",
+     "blocked": false
+    },
+    {
+     "title": "Dishonored Gamemaster Toolkit",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/dishonored-gamemaster-toolkit",
+     "saved_usd": 28.74,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Odyssey of the Dragonlords: Hardcover Adventure Book",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/odyssey-of-the-dragonlords-hardcover-adventure-book",
+     "saved_usd": 28.74,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Star Trek Adventures Shackleton Expanse Campaign Guide",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/star-trek-adventures-shackleton-expanse-campaign-guide",
+     "saved_usd": 28.74,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "DnD 2024 DM Card Bundle, 4,158 Printable Cards: Monsters, Spells, Magic Items, NPCs, Quests, Traps, Events",
+     "shop": "itch.io",
+     "url": "https://onegoodeveningdnd.itch.io/dnd-card-bundle-2024",
+     "saved_usd": 28.38,
+     "reason": "page does not open (blocked)",
+     "blocked": true,
+     "retry": "https://onegoodeveningdnd.itch.io/dnd-card-bundle-2024"
+    },
+    {
+     "title": "Tome of Beasts 2 Pocket Edition for 5E (Softcover + PDF Bundle)",
+     "shop": "Kobold Press",
+     "url": "https://koboldpress.com/kpstore/product/tome-of-beasts-2-pocket-edition-for-5e-softcover-pdf-bundle/",
+     "saved_usd": 27.49,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Dracula - Curse of the Vampire (ACE Gamebooks #6)",
+     "shop": "DriveThruRPG",
+     "url": "https://www.drivethrurpg.com/product/374085/dracula-curse-of-the-vampire-ace-gamebooks-6",
+     "saved_usd": 27.39,
+     "reason": "the publisher's list prices are broken",
+     "blocked": false
+    },
+    {
+     "title": "Mythological Figures & Maleficent Monsters",
+     "shop": "enpublishingrpg.com",
+     "url": "https://enpublishingrpg.com/products/mythological-figures-maleficent-monsters",
+     "saved_usd": 25.55,
+     "reason": "only for other countries",
+     "blocked": false
+    },
+    {
+     "title": "Devils Run the Roleplaying Game Core Book",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/devil-s-run-the-roleplaying-game-core-book",
+     "saved_usd": 25.55,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Infinity: Shadow Affairs Campaign",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/infinity-shadow-affairs-campaign-print",
+     "saved_usd": 25.55,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "John Carter of Mars: Landscape and Location Card Deck",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/john-carter-of-mars-landscape-art-location-deck",
+     "saved_usd": 25.55,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "The Nutcracker and the Mouse King",
+     "shop": "DriveThruRPG",
+     "url": "https://www.drivethrurpg.com/product/372940/the-nutcracker-and-the-mouse-king",
+     "saved_usd": 25.51,
+     "reason": "the publisher's list prices are broken",
+     "blocked": false
+    },
+    {
+     "title": "Pathfinder Campaign Setting: The Inner Sea World Guide (PFRPG) Hardcover",
+     "shop": "Paizo",
+     "url": "https://store.paizo.com/pathfinder-chronicles-campaign-setting-world-guide-the-inner-sea/",
+     "saved_usd": 24.99,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "The Lion, the Snitch, and the Wardrobe",
+     "shop": "DriveThruRPG",
+     "url": "https://www.drivethrurpg.com/product/337524/the-lion-the-snitch-and-the-wardrobe",
+     "saved_usd": 24.8,
+     "reason": "the publisher's list prices are broken",
+     "blocked": false
+    },
+    {
+     "title": "Fallout: Wasteland Warfare - RPG - GM Screen and Booklet",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/fallout-wasteland-warfare-rpg-gm-screen-and-booklet",
+     "saved_usd": 23.95,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Star Trek Adventures Discovery (2256-2258) Campaign Guide",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/star-trek-adventures-star-trek-discovery-2256-2258-campaign-guide",
+     "saved_usd": 23.95,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Star Trek Adventures: The Klingon Empire Gamemaster Toolkit",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/star-trek-adventures-the-klingon-empire-gamemaster-toolkit",
+     "saved_usd": 23.95,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Castles & Crowns Complete Bundle",
+     "shop": "Kobold Press",
+     "url": "https://koboldpress.com/kpstore/product/castles-crowns-complete-bundle/",
+     "saved_usd": 23.9,
+     "reason": "printed or digital not stated",
+     "blocked": false
+    },
+    {
+     "title": "Cities & Towns Complete Bundle",
+     "shop": "Kobold Press",
+     "url": "https://koboldpress.com/kpstore/product/cities-towns-complete-bundle/",
+     "saved_usd": 23.9,
+     "reason": "printed or digital not stated",
+     "blocked": false
+    },
+    {
+     "title": "Dungeons & Ruins Complete Bundle",
+     "shop": "Kobold Press",
+     "url": "https://koboldpress.com/kpstore/product/dungeons-ruins-complete-bundle/",
+     "saved_usd": 23.9,
+     "reason": "printed or digital not stated",
+     "blocked": false
+    },
+    {
+     "title": "Pathfinder Campaign Setting: Inner Sea Races Hardcover",
+     "shop": "Paizo",
+     "url": "https://store.paizo.com/pathfinder-campaign-setting-inner-sea-races-hardcover/",
+     "saved_usd": 22.49,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Pathfinder Roleplaying Game: Advanced Player's Guide (OGL) Hardcover",
+     "shop": "Paizo",
+     "url": "https://store.paizo.com/pathfinder-roleplaying-game-advanced-player-s-guide/",
+     "saved_usd": 22.49,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Pathfinder Roleplaying Game: Horror Adventures (PFRPG) Hardcover",
+     "shop": "Paizo",
+     "url": "https://store.paizo.com/pathfinder-roleplaying-game-horror-adventures-pfrpg-hardcover/",
+     "saved_usd": 22.49,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Starfinder Pact Worlds",
+     "shop": "Paizo",
+     "url": "https://store.paizo.com/starfinder-pact-worlds/",
+     "saved_usd": 22.49,
+     "reason": "sold out",
+     "blocked": false
+    },
+    {
+     "title": "Crystal Heart Roleplaying Game",
+     "shop": "Modiphius Entertainment",
+     "url": "https://modiphius.net/products/crystal-heart-roleplaying-game",
+     "saved_usd": 20.44,
+     "reason": "sold out",
+     "blocked": false
+    }
+   ],
+   "note": "100 deals; 1021 hidden, no picture; pages opened 2457, from cache 29",
+   "seconds": 513.7
+  },
+  "golive": {
+   "status": "ok",
+   "read_out": [
+    {
+     "title": "Nimble All-In Deluxe",
+     "shop": "nimblerpg.com",
+     "url": "https://nimblerpg.com/products/nimble-all-in-deluxe",
+     "why": "the text is only about preorder shipping and says nothing about the product"
+    },
+    {
+     "title": "Nimble Special Edition Slipcase Set",
+     "shop": "nimblerpg.com",
+     "url": "https://nimblerpg.com/products/nimble-special-edition-slipcase-set",
+     "why": "the text is only about preorder shipping and says nothing about the product"
+    },
+    {
+     "title": "Nimble Complete Set",
+     "shop": "nimblerpg.com",
+     "url": "https://nimblerpg.com/products/nimble-complete-set?variant=52275931316393",
+     "why": "the text is only about preorder shipping and says nothing about the product"
+    }
+   ],
+   "note": "100 deals copied to the site file, each one read first; 3 refused and replaced",
+   "seconds": 0
+  }
+ },
+ "notes": []
+}
