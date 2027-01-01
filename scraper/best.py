@@ -83,6 +83,8 @@ def _meta(body, name):
 FILLER = re.compile(
     r"^(?:(?:please\s+)?note:?\s[^.!?]*[.!?]+\s*|your browser does not support[^.]*\.\s*|description\s*:?\s+|"
     r"(?:please note|if you have a code|you can also purchase)[^.!?]*[.!?]+\s*|you can also purchase.*? at a discount\s+|"
+    r"pre-?orders?\b[^.!?]*[.!?]+\s*|"                                          # 2027-01-01, Nimble: when it ships, not what it is
+    r"[^.!?]{0,120}\b(?:download immediately|still in production|estimated shipping)\b[^.!?]*[.!?]+\s*|"
     r"authors?:.{0,250}?isbn:\s*[\d-]+\s+|"
     r"[^.!?]{0,60}\$\d+(?:\.\d\d)?[^.!?]*[.!?]+\s*)", re.I)
 SHOP_TEXT = re.compile(r"official store for|publisher of your", re.I)      # the shop's text on every page
@@ -185,7 +187,7 @@ def describe(d, body, about=""):
           for m in re.findall(r'"description"\s*:\s*"((?:[^"\\]|\\.)+)"', body)]
     blocks = [m.group(1).split("<style")[0] for m in (re.search(p + r'[^>]*>(.{60,4000})', body, re.S) for p in
               ('id="tab-description"', 'itemprop="description"', 'class="formatted_description')) if m]
-    for text in [about if d.get("source") == "drivethrurpg-api" else None, h.get("description"), h.get("blurb"), h.get("short_blurb"), *_meta(body, "og:description"),
+    for text in [about if d.get("source") == "drivethrurpg-api" else None, h.get("description"), h.get("blurb"), h.get("short_blurb"), about, *_meta(body, "og:description"),
                  *_meta(body, "description"), *blocks, *ld]:
         t = tidy(text, d["title"], whole=".itch.io/" in d["url"])
         if t:

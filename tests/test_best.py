@@ -151,6 +151,15 @@ class Description(unittest.TestCase):
         for text in ("By Atlas Games Shop.", "PDF bundle of RPG books.", "", None, "Maps, Hardcover, Player Options."):
             self.assertIsNone(best.tidy(text))
 
+    def test_preorder_notes_are_skipped_and_the_whole_text_is_read_after_them(self):
+        notes = ("Preorder: estimated shipping for the physical copy is Q2 2027. The current draft PDFs download immediately, and the final files "
+                 "will be sent when they're ready. Digital extras (printable cards, VTT tokens) are still in production and will be sent when they're ready. ")
+        real = "Includes everything in Nimble: the core rules, the heroes, the monsters and the adventures."
+        self.assertIsNone(best.tidy(notes + "Includes ev"))                # what the reader keeps: 300 characters
+        d = {"title": "Nimble All-In Deluxe", "url": "https://nimblerpg.com/products/x", "source": "shopify-json", "hints": {"description": notes + "Includes ev"}}
+        self.assertEqual(best.describe(d, "", f"<p>{notes}</p><p>{real}</p>"), real)
+        self.assertIsNone(best.describe(d, "", ""))
+
     def test_a_deal_without_one_is_left_out(self):
         self.assertEqual(pick([raw(1, hints={})])[0], [])
 
