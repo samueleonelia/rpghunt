@@ -183,6 +183,14 @@
   "last_seen": "2026-12-28",
   "example_url": "http://bill-bridges.com/products.json?limit=1"
  },
+ "blackfeatherforge.itch.io": {
+  "first_seen": "2027-01-01",
+  "reasons": {
+   "HTTP 403": "2027-01-01"
+  },
+  "last_seen": "2027-01-01",
+  "example_url": "https://blackfeatherforge.itch.io/west-coast-wars-a-golden-state-gang-rpg"
+ },
  "blackmilkclothing.com": {
   "first_seen": "2026-11-20",
   "reasons": {

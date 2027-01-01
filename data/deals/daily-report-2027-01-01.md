@@ -3,12 +3,11 @@
 ## Alerts
 
 - **Shops that look broken (deals collapsed): creaturecuration, kenzerco, necrotic-gnome.**
-- **Deals we could not check because the shop refused our robot: DnD 2024 DM Card Bundle, 4,158 Printable Cards: Monsters, Spells, Magic Items, NPCs, Quests, Traps, Events (itch.io).**
-- **New sites blocking us: kobanya.itch.io.**
+- **New sites blocking us: blackfeatherforge.itch.io, kobanya.itch.io.**
 
 ## The short version
 
-- 100 deals would go on the site (53 physical, 36 sale, 11 bundle).
+- 100 deals would go on the site (54 physical, 35 sale, 11 bundle).
 - 659 deals were left for the browsing agent; it handled 106 of them today.
 - 68 item(s) need your check.
 - 72 shops read; 49 sale links in the lead posts were not found by our readers.
@@ -21,14 +20,13 @@
 3. **Misses:** 49 leads were not in today's run; 0 turned into candidate deals.
 4. **Claude check:** 12297 deals in, 12080 unchanged since an earlier run (verdict reused, no cost), 28 dropped by plain rules (not a discount, ended), 21 dropped as not RPG, 6334 passed, 659 sent to the agent, 145 waiting for price history.
 5. **Browsing agent:** 667 jobs found, 0 run now, 106 answered from memory (same link and price, no cost), 34 deals it published.
-6. **Site file:** 100 deals (1021 more hidden because they have no picture, 171 left out as sold out, 14 as wholesale; 12 linked to the game list).
-   Passed over while picking the best: no description: 9; sold out: 20; another version of a deal in the list: 27; no discount any more: 1; not in English: 1; the publisher's list prices are broken: 6; page does not open (blocked): 1; no delivery to the United States: 1; only for other countries: 1; printed or digital not stated: 3.
-   Refused when read again at the shop just before publishing (32): [John Carter of Mars: Core Rulebook](https://modiphius.net/products/john-carter-of-mars-core-rulebook) (sold out); [Star Trek Adventures The Federation-Klingon War Tactical Campaign](https://modiphius.net/products/star-trek-adventures-the-federation-klingon-war-tactical-campaign) (sold out); [Starfinder Mechageddon! Adventure Path PDF](https://store.paizo.com/starfinder-mechageddon-adventure-path-pdf/) (no discount any more); [HEOROT – Roleplaying in the World of Beowulf Beastslayer (Core Rulebook)](https://www.drivethrurpg.com/product/436256/heorot-roleplaying-in-the-world-of-beowulf-beastslayer-core-rulebook) (the publisher's list prices are broken); [Marvel Multiverse Role-Playing Game](https://modiphius.net/products/marvel-multiverse-role-playing-game) (sold out); [The Box of Delights - The Roleplaying Game](https://www.drivethrurpg.com/product/506200/the-box-of-delights-the-roleplaying-game) (the publisher's list prices are broken); [Homeworld: Revelations - Gamemaster Screen & Toolkit](https://modiphius.net/products/homeworld-gamemaster-toolkit) (sold out); [Christmas in July](https://www.drivethrurpg.com/product/363706/christmas-in-july) (the publisher's list prices are broken); [Dishonored Gamemaster Toolkit](https://modiphius.net/products/dishonored-gamemaster-toolkit) (sold out); [Odyssey of the Dragonlords: Hardcover Adventure Book](https://modiphius.net/products/odyssey-of-the-dragonlords-hardcover-adventure-book) (sold out); [Star Trek Adventures Shackleton Expanse Campaign Guide](https://modiphius.net/products/star-trek-adventures-shackleton-expanse-campaign-guide) (sold out); [DnD 2024 DM Card Bundle, 4,158 Printable Cards: Monsters, Spells, Magic Items, NPCs, Quests, Traps, Events](https://onegoodeveningdnd.itch.io/dnd-card-bundle-2024) (page does not open (blocked)); [Tome of Beasts 2 Pocket Edition for 5E (Softcover + PDF Bundle)](https://koboldpress.com/kpstore/product/tome-of-beasts-2-pocket-edition-for-5e-softcover-pdf-bundle/) (sold out); [Dracula - Curse of the Vampire (ACE Gamebooks #6)](https://www.drivethrurpg.com/product/374085/dracula-curse-of-the-vampire-ace-gamebooks-6) (the publisher's list prices are broken); [Mythological Figures & Maleficent Monsters](https://enpublishingrpg.com/products/mythological-figures-maleficent-monsters) (only for other countries); [Devils Run the Roleplaying Game Core Book](https://modiphius.net/products/devil-s-run-the-roleplaying-game-core-book) (sold out); [Infinity: Shadow Affairs Campaign](https://modiphius.net/products/infinity-shadow-affairs-campaign-print) (sold out); [John Carter of Mars: Landscape and Location Card Deck](https://modiphius.net/products/john-carter-of-mars-landscape-art-location-deck) (sold out); [The Nutcracker and the Mouse King](https://www.drivethrurpg.com/product/372940/the-nutcracker-and-the-mouse-king) (the publisher's list prices are broken); [Pathfinder Campaign Setting: The Inner Sea World Guide (PFRPG) Hardcover](https://store.paizo.com/pathfinder-chronicles-campaign-setting-world-guide-the-inner-sea/) (sold out); [The Lion, the Snitch, and the Wardrobe](https://www.drivethrurpg.com/product/337524/the-lion-the-snitch-and-the-wardrobe) (the publisher's list prices are broken); [Fallout: Wasteland Warfare - RPG - GM Screen and Booklet](https://modiphius.net/products/fallout-wasteland-warfare-rpg-gm-screen-and-booklet) (sold out); [Star Trek Adventures Discovery (2256-2258) Campaign Guide](https://modiphius.net/products/star-trek-adventures-star-trek-discovery-2256-2258-campaign-guide) (sold out); [Star Trek Adventures: The Klingon Empire Gamemaster Toolkit](https://modiphius.net/products/star-trek-adventures-the-klingon-empire-gamemaster-toolkit) (sold out); [Castles & Crowns Complete Bundle](https://koboldpress.com/kpstore/product/castles-crowns-complete-bundle/) (printed or digital not stated); [Cities & Towns Complete Bundle](https://koboldpress.com/kpstore/product/cities-towns-complete-bundle/) (printed or digital not stated); [Dungeons & Ruins Complete Bundle](https://koboldpress.com/kpstore/product/dungeons-ruins-complete-bundle/) (printed or digital not stated); [Pathfinder Campaign Setting: Inner Sea Races Hardcover](https://store.paizo.com/pathfinder-campaign-setting-inner-sea-races-hardcover/) (sold out); [Pathfinder Roleplaying Game: Advanced Player's Guide (OGL) Hardcover](https://store.paizo.com/pathfinder-roleplaying-game-advanced-player-s-guide/) (sold out); [Pathfinder Roleplaying Game: Horror Adventures (PFRPG) Hardcover](https://store.paizo.com/pathfinder-roleplaying-game-horror-adventures-pfrpg-hardcover/) (sold out); [Starfinder Pact Worlds](https://store.paizo.com/starfinder-pact-worlds/) (sold out); [Crystal Heart Roleplaying Game](https://modiphius.net/products/crystal-heart-roleplaying-game) (sold out).
-   Refused by the reading one by one, before going online (3): [Nimble All-In Deluxe](https://nimblerpg.com/products/nimble-all-in-deluxe) (the text is only about preorder shipping and says nothing about the product); [Nimble Special Edition Slipcase Set](https://nimblerpg.com/products/nimble-special-edition-slipcase-set) (the text is only about preorder shipping and says nothing about the product); [Nimble Complete Set](https://nimblerpg.com/products/nimble-complete-set?variant=52275931316393) (the text is only about preorder shipping and says nothing about the product).
+6. **Site file:** 100 deals (1021 more hidden because they have no picture, 171 left out as sold out, 14 as wholesale; 11 linked to the game list).
+   Passed over while picking the best: no description: 9; sold out: 20; another version of a deal in the list: 27; no discount any more: 1; not in English: 1; the publisher's list prices are broken: 6; no delivery to the United States: 1; only for other countries: 1; printed or digital not stated: 3; refused by the reading one by one: 1.
+   Refused when read again at the shop just before publishing (31): [John Carter of Mars: Core Rulebook](https://modiphius.net/products/john-carter-of-mars-core-rulebook) (sold out); [Star Trek Adventures The Federation-Klingon War Tactical Campaign](https://modiphius.net/products/star-trek-adventures-the-federation-klingon-war-tactical-campaign) (sold out); [Starfinder Mechageddon! Adventure Path PDF](https://store.paizo.com/starfinder-mechageddon-adventure-path-pdf/) (no discount any more); [HEOROT – Roleplaying in the World of Beowulf Beastslayer (Core Rulebook)](https://www.drivethrurpg.com/product/436256/heorot-roleplaying-in-the-world-of-beowulf-beastslayer-core-rulebook) (the publisher's list prices are broken); [Marvel Multiverse Role-Playing Game](https://modiphius.net/products/marvel-multiverse-role-playing-game) (sold out); [The Box of Delights - The Roleplaying Game](https://www.drivethrurpg.com/product/506200/the-box-of-delights-the-roleplaying-game) (the publisher's list prices are broken); [Homeworld: Revelations - Gamemaster Screen & Toolkit](https://modiphius.net/products/homeworld-gamemaster-toolkit) (sold out); [Christmas in July](https://www.drivethrurpg.com/product/363706/christmas-in-july) (the publisher's list prices are broken); [Dishonored Gamemaster Toolkit](https://modiphius.net/products/dishonored-gamemaster-toolkit) (sold out); [Odyssey of the Dragonlords: Hardcover Adventure Book](https://modiphius.net/products/odyssey-of-the-dragonlords-hardcover-adventure-book) (sold out); [Star Trek Adventures Shackleton Expanse Campaign Guide](https://modiphius.net/products/star-trek-adventures-shackleton-expanse-campaign-guide) (sold out); [Tome of Beasts 2 Pocket Edition for 5E (Softcover + PDF Bundle)](https://koboldpress.com/kpstore/product/tome-of-beasts-2-pocket-edition-for-5e-softcover-pdf-bundle/) (sold out); [Dracula - Curse of the Vampire (ACE Gamebooks #6)](https://www.drivethrurpg.com/product/374085/dracula-curse-of-the-vampire-ace-gamebooks-6) (the publisher's list prices are broken); [Mythological Figures & Maleficent Monsters](https://enpublishingrpg.com/products/mythological-figures-maleficent-monsters) (only for other countries); [Devils Run the Roleplaying Game Core Book](https://modiphius.net/products/devil-s-run-the-roleplaying-game-core-book) (sold out); [Infinity: Shadow Affairs Campaign](https://modiphius.net/products/infinity-shadow-affairs-campaign-print) (sold out); [John Carter of Mars: Landscape and Location Card Deck](https://modiphius.net/products/john-carter-of-mars-landscape-art-location-deck) (sold out); [The Nutcracker and the Mouse King](https://www.drivethrurpg.com/product/372940/the-nutcracker-and-the-mouse-king) (the publisher's list prices are broken); [Pathfinder Campaign Setting: The Inner Sea World Guide (PFRPG) Hardcover](https://store.paizo.com/pathfinder-chronicles-campaign-setting-world-guide-the-inner-sea/) (sold out); [The Lion, the Snitch, and the Wardrobe](https://www.drivethrurpg.com/product/337524/the-lion-the-snitch-and-the-wardrobe) (the publisher's list prices are broken); [Fallout: Wasteland Warfare - RPG - GM Screen and Booklet](https://modiphius.net/products/fallout-wasteland-warfare-rpg-gm-screen-and-booklet) (sold out); [Star Trek Adventures Discovery (2256-2258) Campaign Guide](https://modiphius.net/products/star-trek-adventures-star-trek-discovery-2256-2258-campaign-guide) (sold out); [Star Trek Adventures: The Klingon Empire Gamemaster Toolkit](https://modiphius.net/products/star-trek-adventures-the-klingon-empire-gamemaster-toolkit) (sold out); [Castles & Crowns Complete Bundle](https://koboldpress.com/kpstore/product/castles-crowns-complete-bundle/) (printed or digital not stated); [Cities & Towns Complete Bundle](https://koboldpress.com/kpstore/product/cities-towns-complete-bundle/) (printed or digital not stated); [Dungeons & Ruins Complete Bundle](https://koboldpress.com/kpstore/product/dungeons-ruins-complete-bundle/) (printed or digital not stated); [Pathfinder Campaign Setting: Inner Sea Races Hardcover](https://store.paizo.com/pathfinder-campaign-setting-inner-sea-races-hardcover/) (sold out); [Pathfinder Roleplaying Game: Advanced Player's Guide (OGL) Hardcover](https://store.paizo.com/pathfinder-roleplaying-game-advanced-player-s-guide/) (sold out); [Pathfinder Roleplaying Game: Horror Adventures (PFRPG) Hardcover](https://store.paizo.com/pathfinder-roleplaying-game-horror-adventures-pfrpg-hardcover/) (sold out); [Starfinder Pact Worlds](https://store.paizo.com/starfinder-pact-worlds/) (sold out); [Crystal Heart Roleplaying Game](https://modiphius.net/products/crystal-heart-roleplaying-game) (sold out).
 
 ## Published by type
 
-physical: 53, sale: 36, bundle: 11
+physical: 54, sale: 35, bundle: 11
 
 ## Top 10 deals
 
@@ -55,6 +53,7 @@ None today.
 
 ## Sites that block us
 
+- **NEW** **blackfeatherforge.itch.io**: HTTP 403. Example: https://blackfeatherforge.itch.io/west-coast-wars-a-golden-state-gang-rpg
 - **NEW** **kobanya.itch.io**: HTTP 403. Example: https://kobanya.itch.io/uncle-monday-the-hurricane-cake
 - **itch.io**: HTTP 403. Example: https://itch.io/physical-games/on-sale/tag-ttrpg
 - **onegoodeveningdnd.itch.io**: HTTP 403. Example: https://onegoodeveningdnd.itch.io/dnd-card-bundle-2024
@@ -64,7 +63,7 @@ None today.
 - **wiredangel.itch.io**: HTTP 403. Example: https://wiredangel.itch.io/levelonerealms
 - **zonware.itch.io**: HTTP 403. Example: https://zonware.itch.io/gourdfest
 
-All sites that ever blocked us: 332 (`data/shops/blocked-sites.json`). We never get around a block (good-bot rule).
+All sites that ever blocked us: 333 (`data/shops/blocked-sites.json`). We never get around a block (good-bot rule).
 
 ## Safety limits hit
 
@@ -228,12 +227,24 @@ Why we missed them: 42 x the page shows no discount; 4 x the shop blocks robots 
 - Look for misses: 0.0 s (skipped): done in the first half of the day
 - Check the deals: 4.3 s (ok)
 - Browsing agent: 0.5 s (ok)
-- Build the site file: 513.7 s (ok): 100 deals; 1021 hidden, no picture; pages opened 2457, from cache 29
-- Put the deals on the site: 0 s (ok): 100 deals copied to the site file, each one read first; 3 refused and replaced
-- **Total: 518.5 s (8.6 min)**
+- Build the site file: 499.1 s (ok): 100 deals; 1021 hidden, no picture; pages opened 2457, from cache 29
+- Put the deals on the site: 0 s (ok): 100 deals copied to the site file, each one read first; 0 refused and replaced
+- **Total: 503.9 s (8.4 min)**
 
 ## Cost
 
 - Jev: 0 requests, 0 tokens in, 0 tokens out, 0 answers reused from cache, about $0.00.
 - Browsing agent: 0 job(s), $0.00.
 - **Day total: about $0.00** (alarm at $5.00).
+
+## Built again
+
+- 100 deals; 1021 hidden, no picture; pages opened 2457, from cache 29.
+
+## Built again
+
+- 100 deals; 1021 hidden, no picture; pages opened 2457, from cache 29.
+
+## Built again
+
+- 100 deals; 1021 hidden, no picture; pages opened 2457, from cache 29.

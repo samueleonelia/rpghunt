@@ -1379,18 +1379,6 @@
    "Includes Heckna and \"Maphew McNally\" Fabric Revelia World Map."
   ]
  },
- "nimblerpg.com | nimble all-in deluxe": {
-  "answer": "x",
-  "why": "the text is only about preorder shipping and says nothing about the product",
-  "date": "2027-01-01",
-  "title": "Nimble All-In Deluxe",
-  "url": "https://nimblerpg.com/products/nimble-all-in-deluxe",
-  "card": [
-   "https://nimblerpg.com/products/nimble-all-in-deluxe",
-   "physical",
-   "Preorder: estimated shipping Q2 2027. The current draft PDFs download immediately, and the final files will be sent when they're ready."
-  ]
- },
  "modiphius us | dune - adventures in the imperium – core rulebook standard edition": {
   "answer": "y",
   "why": "",
@@ -1403,30 +1391,6 @@
    "Winner of the Gold 2022 ENNIE Award for Best Writing ARRAKIS. DUNE. DESERT PLANET. The Dune: Adventures in the Imperium roleplaying game takes you into a far future beyond…"
   ]
  },
- "nimblerpg.com | nimble special edition slipcase set": {
-  "answer": "x",
-  "why": "the text is only about preorder shipping and says nothing about the product",
-  "date": "2027-01-01",
-  "title": "Nimble Special Edition Slipcase Set",
-  "url": "https://nimblerpg.com/products/nimble-special-edition-slipcase-set",
-  "card": [
-   "https://nimblerpg.com/products/nimble-special-edition-slipcase-set",
-   "physical",
-   "Preorder: estimated shipping Q2 2027. The current draft PDFs download immediately, and the final files will be sent when they're ready."
-  ]
- },
- "nimblerpg.com | nimble complete set": {
-  "answer": "x",
-  "why": "the text is only about preorder shipping and says nothing about the product",
-  "date": "2027-01-01",
-  "title": "Nimble Complete Set",
-  "url": "https://nimblerpg.com/products/nimble-complete-set?variant=52275931316393",
-  "card": [
-   "https://nimblerpg.com/products/nimble-complete-set?variant=52275931316393",
-   "sale",
-   "Preorder: estimated shipping for the physical copy is Q2 2027. The current draft PDFs download immediately, and the final files will be sent when they're ready."
-  ]
- },
  "drivethrurpg | complete town 8, beyond the gates": {
   "answer": "y",
   "why": "",
@@ -1437,18 +1401,6 @@
    "https://www.drivethrurpg.com/product/572671/complete-town-8-beyond-the-gates",
    "sale",
    "Between great cities and legendary capitals lies the space where most stories truly begin—the quiet roads, forgotten crossroads, and distant places that few maps bother to name."
-  ]
- },
- "nimblerpg.com | nimble core set": {
-  "answer": "x",
-  "why": "the text is only about preorder shipping and says nothing about the product",
-  "date": "2027-01-01",
-  "title": "Nimble Core Set",
-  "url": "https://nimblerpg.com/products/nimble-core-set?variant=52275931381929",
-  "card": [
-   "https://nimblerpg.com/products/nimble-core-set?variant=52275931381929",
-   "sale",
-   "Preorder: estimated shipping for the physical copy is Q2 2027. The current draft PDFs download immediately, and the final files will be sent when they're ready."
   ]
  },
  "hit point press | fool's gold: into the bellowing wilds campaign setting - 5e d&d (box set)": {
@@ -1497,6 +1449,66 @@
    "https://www.exaltedfuneral.com/products/gangs-of-titan-city",
    "physical",
    "Gangs of Titan City is a new grimdark future roleplaying game that thrusts its characters into a nightmare supercity that wants them dead."
+  ]
+ },
+ "nimblerpg.com | nimble all-in deluxe": {
+  "answer": "y",
+  "why": "",
+  "date": "2027-01-01",
+  "title": "Nimble All-In Deluxe",
+  "url": "https://nimblerpg.com/products/nimble-all-in-deluxe",
+  "card": [
+   "https://nimblerpg.com/products/nimble-all-in-deluxe",
+   "physical",
+   "Includes EVERYTHING in Nimble 2nd Edition. The 6 book set in a beautiful deluxe slipcase. The main books each also include handy extras to make play at your table even faster and more fun."
+  ]
+ },
+ "nimblerpg.com | nimble special edition slipcase set": {
+  "answer": "y",
+  "why": "",
+  "date": "2027-01-01",
+  "title": "Nimble Special Edition Slipcase Set",
+  "url": "https://nimblerpg.com/products/nimble-special-edition-slipcase-set",
+  "card": [
+   "https://nimblerpg.com/products/nimble-special-edition-slipcase-set",
+   "physical",
+   "The Nimble 2nd Edition 6 book set in a beautiful deluxe slipcase. The main books each also include handy extras to make play at your table even faster and more fun. Includes the digital files for all 6 books."
+  ]
+ },
+ "nimblerpg.com | nimble complete set": {
+  "answer": "y",
+  "why": "",
+  "date": "2027-01-01",
+  "title": "Nimble Complete Set",
+  "url": "https://nimblerpg.com/products/nimble-complete-set?variant=52275931316393",
+  "card": [
+   "https://nimblerpg.com/products/nimble-complete-set?variant=52275931316393",
+   "sale",
+   "Includes all of the Nimble 2nd Edition Core AND Expansion content, as well as a free printed version of the Creator's Kit with the Physical & Digital option."
+  ]
+ },
+ "itch.io | dnd 2024 dm card bundle, 4,158 printable cards: monsters, spells, magic items, npcs, quests, traps, events": {
+  "answer": "y",
+  "why": "",
+  "date": "2027-01-01",
+  "title": "DnD 2024 DM Card Bundle, 4,158 Printable Cards: Monsters, Spells, Magic Items, NPCs, Quests, Traps, Events",
+  "url": "https://onegoodeveningdnd.itch.io/dnd-card-bundle-2024",
+  "card": [
+   "https://onegoodeveningdnd.itch.io/dnd-card-bundle-2024",
+   "sale",
+   "4,158 printable cards in 14 decks, 2024 rules: our own illustrated monsters, NPCs and quests, plus the whole SRD."
+  ]
+ },
+ "nimblerpg.com | nimble core set": {
+  "answer": "y",
+  "why": "",
+  "date": "2027-01-01",
+  "title": "Nimble Core Set",
+  "url": "https://nimblerpg.com/products/nimble-core-set?variant=52275931381929",
+  "card": [
+   "https://nimblerpg.com/products/nimble-core-set?variant=52275931381929",
+   "sale",
+   "If you're new to Nimble (welcome! 👋), this Nimble 2nd Edition set includes everything you need to play in a handsome storage box: the Core Rules Book, all 11 Core Heroes zines (with the new subclasses), and the Game…"
   ]
  }
 }
