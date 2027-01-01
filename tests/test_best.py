@@ -160,6 +160,17 @@ class Description(unittest.TestCase):
         self.assertEqual(best.describe(d, "", f"<p>{notes}</p><p>{real}</p>"), real)
         self.assertIsNone(best.describe(d, "", ""))
 
+    def test_a_text_cut_to_a_stub_gives_way_to_a_longer_one(self):
+        cut = "The Nimble 2nd Edition 6 book set in a beau"
+        real = "The Nimble 2nd Edition 6 book set in a beautiful slipcase, with foil covers and ribbons for every book."
+        d = {"title": "Nimble Slipcase Set", "url": "https://nimblerpg.com/products/x", "source": "shopify-json", "hints": {"description": cut}}
+        self.assertEqual(best.describe(d, "", real), real)
+        self.assertEqual(best.describe(d, "", real + "Includes the files."), real + " Includes the files.")
+        self.assertEqual(best.describe(d, "", ""), "The Nimble 2nd Edition 6 book set in a…")
+        body = '{"description":"Welcome \U0001f389 to a set with\\u0020everything \\"you\\" need to play this game at your own table tonight, with friends."}'
+        self.assertEqual(best.describe(dict(d, hints={}), body),
+                         'Welcome \U0001f389 to a set with everything "you" need to play this game at your own table tonight, with friends.')
+
     def test_a_deal_without_one_is_left_out(self):
         self.assertEqual(pick([raw(1, hints={})])[0], [])
 

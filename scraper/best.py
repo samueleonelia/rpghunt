@@ -95,6 +95,7 @@ def tidy(text, title="", whole=False):
     """Shop text -> a card description, or None when it says nothing about the product. whole: the shop does not cut its text."""
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(text or "")))).strip()
     t = re.sub(r"(?<=\w) ([,.;:!?])(?=\s|$)(?!\s*\.)", r"\1", t)            # "<em>Necropolis</em>, but" without a gap
+    t = re.sub(r"(?<=[a-z][.!?])(?=[A-Z][a-z]+ )", " ", t)      # "more fun.Includes the digital files"
     rest = t[len(title):].lstrip(" :.-–!") if title and t.lower().startswith(title.lower()) else ""
     t = t if rest[:1].islower() else rest or t                # "Gangs of Titan City is a new ..." keeps its subject
     while FILLER.match(t):
@@ -180,19 +181,29 @@ def contents(d, about, body):
     return re.sub(r"\W*[:;]\W*$", ".", says[0]) if says else None
 
 
+def _unescape(text):
+    """The text of a JSON string found in a page."""
+    try:
+        return json.loads(f'"{text}"', strict=False)
+    except ValueError:
+        return text.replace("\\/", "/").replace("\\n", " ").replace('\\"', '"')
+
+
 def describe(d, body, about=""):
     """about: the shop's whole text. DriveThruRPG's short one, which the reader has, joins the last word of a line to the next."""
     h = d.get("hints") or {}
-    ld = [m.encode().decode("unicode_escape", "ignore") if "\\u" in m else m.replace("\\/", "/").replace("\\n", " ").replace('\\"', '"')
+    ld = [_unescape(m)
           for m in re.findall(r'"description"\s*:\s*"((?:[^"\\]|\\.)+)"', body)]
     blocks = [m.group(1).split("<style")[0] for m in (re.search(p + r'[^>]*>(.{60,4000})', body, re.S) for p in
               ('id="tab-description"', 'itemprop="description"', 'class="formatted_description')) if m]
+    stub = None
     for text in [about if d.get("source") == "drivethrurpg-api" else None, h.get("description"), h.get("blurb"), h.get("short_blurb"), *_meta(body, "og:description"),
                  *_meta(body, "description"), *blocks, *ld, about]:
         t = tidy(text, d["title"], whole=".itch.io/" in d["url"])
-        if t:
+        if t and not (t.endswith("…") and len(t) < 80):
             return t
-    return None
+        stub = stub or t                                      # "The Nimble 2nd Edition 6 book set in a…": only if nothing says more
+    return stub
 
 
 # ---------------------------------------------------------------- the list
