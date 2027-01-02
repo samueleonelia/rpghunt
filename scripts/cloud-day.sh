@@ -19,30 +19,32 @@
 #       Then the reading (only new deals are listed) and "golive" once more. Without PAGES: only pick again,
 #       for when the reading refused so many that fewer than 100 are left
 #
-# STATE_DIR/state.tar.gz carries what is not in git from one day to the next: earlier verdicts, price
-# history, the picture cache and our database (scraper/db.py). Without it every deal would count as new, so a missing file stops the run.
+# STATE_DIR/state.tar.gz carries what is not in git from one day to the next: our database
+# (scraper/db.py: prices, earlier verdicts) and the picture cache. Without it every deal would count as new, so a missing file stops the run.
 # The browsing agent starts no new jobs here: unclear deals stay off the site and are in the daily report.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 STEP=${1:?prepare, finish, golive or again}; DATE=${2:?date}; STATE=${3:?state folder}; shift 3
 PY=${PYTHON:-.venv/bin/python}
-KEEP=(data/prices data/deals/check-memory.json data/deals/agent-memory.json
-      data/deals/page-meta-cache.json data/deals/itch-pages.json)
+DB=data/ttrpg-hunt.sqlite
+KEEP=($DB data/deals/agent-memory.json data/deals/page-meta-cache.json data/deals/itch-pages.json)
 
 # Keep what is not in git for the next day, and a copy of the database that can be opened on its own.
 keep() {
-    local db=data/ttrpg-hunt.sqlite; [ -f "$db" ] || { echo "NO DATABASE in this clone: $db"; db=; }
-    tar czf "$STATE/state.tmp" "${KEEP[@]}" $db && mv "$STATE/state.tmp" "$STATE/state.tar.gz"
-    if [ -n "$db" ]; then cp "$db" "$STATE/db.tmp" && mv "$STATE/db.tmp" "$STATE/ttrpg-hunt.sqlite"; fi
+    tar czf "$STATE/state.tmp" "${KEEP[@]}" && mv "$STATE/state.tmp" "$STATE/state.tar.gz"
+    cp "$DB" "$STATE/db.tmp" && mv "$STATE/db.tmp" "$STATE/ttrpg-hunt.sqlite"
 }
 
 for f in "data/deals/raw/$DATE-scraper.json" "data/deals/scrape-report-$DATE.json" "$STATE/state.tar.gz"; do
     [ -f "$f" ] || { echo "missing $f"; exit 1; }
 done
 
+if [ "$STEP" = prepare ]; then tar xzf "$STATE/state.tar.gz" || exit 1; fi
+# Without it a new, empty one would be made and every product would be judged again.
+[ -s "$DB" ] || { echo "no database in this clone: $DB"; exit 1; }
+
 case "$STEP" in
 prepare)
-    tar xzf "$STATE/state.tar.gz" || exit 1
     "$PY" -m scraper.discover --date "$DATE" || echo "finding new shops failed: going on without it"
     "$PY" -m scraper.missed --date "$DATE" || echo "looking for missed deals failed: going on without it"
     "$PY" -m scraper.judge list --date "$DATE"
@@ -50,7 +52,7 @@ prepare)
 finish)
     "$PY" -m scraper.daily --date "$DATE" --claude-check --max-agent-jobs 0 "$@"
     code=$?
-    "$PY" -m scraper.db day --date "$DATE" || echo "the database was NOT updated with the day's deals"
+    "$PY" -m scraper.db day --date "$DATE" || echo "the database was NOT updated with the day's decisions, and old data was not deleted"
     cp "$STATE/state.tar.gz" "$STATE/state-before-$DATE.tar.gz"
     keep
     ls -1 "$STATE"/state-before-*.tar.gz | sort | head -n -3 | while read -r old; do rm -f "$old"; done

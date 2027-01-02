@@ -7,7 +7,7 @@ claim, which amount on the page is the current price). Code keeps every number, 
 final decision.
 
 Input   data/deals/raw/<date>-scraper.json
-Memory  data/deals/check-memory.json             verdicts by link and selling price (local, gitignored). A deal
+Memory  our database (scraper.db, table memory)  verdicts by link and selling price. A deal
                                                  seen before at the same link and price keeps its verdict with no
                                                  Jev call; only new or changed deals are checked.
 --baseline: the first day. Every deal on sale today is saved as "already seen" (decision `baseline`) with no
@@ -28,6 +28,7 @@ import re
 import threading
 import urllib.parse
 
+from scraper import db
 from scraper.common import RAW, ROOT, TESTSET, FetchError, drivethru_product_id, fetch, load_shops, norm_url, plain
 from scraper.history import History
 from scraper.jev import MODEL, FakeJev, Jev, JevError, load_env_key, request_chars
@@ -709,8 +710,7 @@ def main(argv=None):
         return 1
     raw = json.loads(raw_path.read_text())
     if args.list_new:
-        memory_path = REPORTS / "check-memory.json"
-        memory = json.loads(memory_path.read_text()) if memory_path.exists() else {}
+        memory = prune(db.load_memory(db.connect()), args.date)
         rows = list_new(memory, raw, load_trusted_leads(args.date))
         out = REPORTS / f"new-deals-{args.date}.json"
         out.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
@@ -730,10 +730,10 @@ def main(argv=None):
     print(f"{len(raw)} raw deals, {len(deals)} to check")
 
     if args.baseline:
-        memory_path = REPORTS / "check-memory.json"
-        memory = json.loads(memory_path.read_text()) if memory_path.exists() else {}
+        memory = prune(db.load_memory(db.connect()), args.date)
         added = baseline(memory, raw, args.date)
-        memory_path.write_text(json.dumps(memory, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+        with db.connect() as con:
+            db.save_memory(con, memory)
         rep = REPORTS / f"check-report-{args.date}.json"
         rep.write_text(json.dumps({"date": args.date, "mode": "baseline",
                                    "counts": {"deals_in": len(raw), "baseline": added, "published": 0, "needs_agent": 0},
@@ -755,15 +755,14 @@ def main(argv=None):
             return 2
         jev, label, suffix = Jev(), "real", ""
 
-    memory_path = REPORTS / f"check-memory{suffix}.json"
-    memory = json.loads(memory_path.read_text()) if memory_path.exists() else {}
+    memory = {} if suffix else prune(db.load_memory(db.connect()), args.date)        # a fake run remembers nothing
     results, stats = check_deals(deals, args.date, jev, history, leads=load_trusted_leads(args.date), memory=memory)
     if jev.usage["errors"] and not jev.usage["requests"]:     # wrong key or service down: not a real check
         print(f"Jev answered none of {jev.usage['errors']} questions (key or service problem); nothing saved")
         return 3
-    if not args.limit:                      # a partial check must not make the full run forget deals
-        memory = prune(memory, args.date)
-    memory_path.write_text(json.dumps(memory, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    if not suffix:
+        with db.connect() as con:
+            db.save_memory(con, memory)
     report = build_report(args.date, label, deals, results, stats, jev, THRESHOLDS)
     published = [dict(d, check={**results[i]["check"], "decision": "publish", "checked_on": args.date,
                                 "model": MODEL, "fake_jev": label == "fake"})

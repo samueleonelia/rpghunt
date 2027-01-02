@@ -25,7 +25,7 @@ import json
 import pathlib
 import re
 
-from scraper import check
+from scraper import check, db
 from scraper.common import RAW, ROOT, load_shops, norm_url
 from scraper.history import History
 
@@ -44,29 +44,14 @@ class JudgeError(Exception):
     pass
 
 
-def known_answers(memory, folder=REPORTS):
-    """{norm_url: p} from every earlier check; the newest wins."""
-    known = {}
-    for path in sorted(folder.glob("check-report-2*.json")):
-        try:
-            rows = json.loads(path.read_text()).get("deals", [])
-        except ValueError:
-            continue
-        known.update({norm_url(d["url"]): d["check"]["rpg_p"] for d in rows if "rpg_p" in (d.get("check") or {})})
-    known.update({k: m["check"]["rpg_p"] for k, m in memory.items() if "rpg_p" in (m.get("check") or {})})
-    return known
+def known_answers(memory):
+    """{norm_url: p} from every earlier check we still remember (scraper.db keeps them 90 days)."""
+    return {k: m["check"]["rpg_p"] for k, m in memory.items() if "rpg_p" in (m.get("check") or {})}
 
 
-def answered_by_these_rules(memory, folder=REPORTS):
+def answered_by_these_rules(memory):
     """The links whose answer was given under RULES or later."""
-    out = {k for k, m in memory.items() if (m.get("check") or {}).get("rules", 1) >= RULES}
-    for path in folder.glob("check-report-2*.json"):
-        try:
-            rows = json.loads(path.read_text()).get("deals", [])
-        except ValueError:
-            continue
-        out |= {norm_url(d["url"]) for d in rows if (d.get("check") or {}).get("rules", 1) >= RULES}
-    return out
+    return {k for k, m in memory.items() if (m.get("check") or {}).get("rules", 1) >= RULES}
 
 
 def ask_again(deal, p, current=False):
@@ -107,7 +92,7 @@ def line(n, deal):
 
 def write_lists(deals, folder):
     folder.mkdir(parents=True, exist_ok=True)
-    for old in list(folder.glob("*.txt")) + list(folder.glob("*.answers")):
+    for old in list(folder.glob("[0-9]*.txt")) + list(folder.glob("[0-9]*.answers")):
         old.unlink()
     for k in range(0, len(deals), PER_FILE):
         rows = [line(k + i + 1, d) for i, d in enumerate(deals[k:k + PER_FILE])]
@@ -118,7 +103,7 @@ def write_lists(deals, folder):
 def read_answers(folder):
     """-> {norm_url: p}. Raises JudgeError when an answer is missing, doubled or not y, n or u."""
     keys, out = json.loads((folder / "keys.json").read_text()), {}
-    for lst in sorted(folder.glob("*.txt")):
+    for lst in sorted(folder.glob("[0-9]*.txt")):
         want = {int(l.split(" | ", 1)[0]) for l in lst.read_text().splitlines() if l.strip()}
         path = lst.with_suffix(".answers")
         got = {}
@@ -137,9 +122,10 @@ def read_answers(folder):
     return out
 
 
-def judge_deals(deals, date, answers, history, memory, leads=None, rpg_only=(), fresh=()):
+def judge_deals(deals, date, answers, history, memory, leads=None, rpg_only=(), fresh=(), current=()):
     """-> (results, stats), same shape as scraper.check.check_deals. `memory` is updated in place.
-    `fresh`: links answered today; their older verdict is not reused."""
+    `fresh`: links answered today; their older verdict is not reused.
+    `current`: links whose answer, whenever given, was given under RULES."""
     leads, results, stats = leads or {}, [], collections.Counter()
     for d in deals:
         why = check.code_check(d, date)
@@ -167,7 +153,7 @@ def judge_deals(deals, date, answers, history, memory, leads=None, rpg_only=(), 
             seen = dict(d, source="shopify-api") if check.is_page_sourced(d) else d     # price read tonight
             decision, reasons, chk = check.decide(seen, p, offer, None, history.facts(d, date), lead=lead)
             res = {"decision": decision, "stage": "A" if p < check.THRESHOLDS["rpg_no"] else "B", "reasons": reasons, "check": {**chk, "rpg_stage_a": round(p, 3)}}
-            if norm_url(d["url"]) in fresh:
+            if norm_url(d["url"]) in fresh or norm_url(d["url"]) in current:
                 res["check"]["rules"] = RULES
         results.append(res)
         check.remember(memory, d, date, res)
@@ -186,16 +172,17 @@ def main(argv=None):
     ap.add_argument("--dir", default=None, help="folder of the lists and answers (default data/deals/judge/<date>)")
     args = ap.parse_args(argv)
     folder = pathlib.Path(args.dir) if args.dir else REPORTS / "judge" / args.date
-    memory_path = REPORTS / "check-memory.json"
     raw = json.loads((RAW / f"{args.date}-scraper.json").read_text())
-    memory = json.loads(memory_path.read_text()) if memory_path.exists() else {}
-    known = known_answers(memory)
+    con = db.connect()
+    everything = db.load_memory(con)                         # an answer lasts 90 days...
+    memory = check.prune(everything, args.date)              # ...a whole verdict only while the deal stays on sale
+    known, current = known_answers(everything), answered_by_these_rules(everything)
     rpg_only = {s["id"] for s in load_shops() if s.get("rpg_only")}
 
     if args.what == "list":
-        deals = to_judge(raw, args.date, memory, known, rpg_only, answered_by_these_rules(memory))
+        deals = to_judge(raw, args.date, memory, known, rpg_only, current)
         write_lists(deals, folder)
-        print(f"{len(raw)} deals, {len(deals)} to judge, in {len(list(folder.glob('*.txt')))} list(s): {folder}")
+        print(f"{len(raw)} deals, {len(deals)} to judge, in {len(list(folder.glob('[0-9]*.txt')))} list(s): {folder}")
         return 0
     try:
         fresh = read_answers(folder)
@@ -205,8 +192,9 @@ def main(argv=None):
     history = History()
     history.record(raw, args.date)
     results, stats = judge_deals(raw, args.date, {**known, **fresh}, history, memory,
-                                 check.load_trusted_leads(args.date), rpg_only, fresh)
-    memory_path.write_text(json.dumps(check.prune(memory, args.date), ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+                                 check.load_trusted_leads(args.date), rpg_only, fresh, current)
+    with con:
+        db.save_memory(con, memory)
     report = check.build_report(args.date, "claude", raw, results, stats, _NoJev(), check.THRESHOLDS)
     report["model"] = MODEL
     published = [dict(d, check={**r["check"], "decision": "publish", "checked_on": args.date, "model": MODEL,

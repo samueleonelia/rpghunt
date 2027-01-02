@@ -611,3 +611,12 @@
 - `scraper/recheck.py` reads itch.io pages: price, old price, currency, end of the sale, buy button, files to download.
 
 **Result:** last night's blocked deal (DnD 2024 DM Card Bundle, itch.io, saves $28.38) was checked from the Mac and is in the 100. No deal is left unchecked because of a block.
+
+## 2027-01-02: The database keeps 90 days, and the checks read it
+
+**Done** (90 days decided by the user)
+- `db.clean` runs after each check and deletes what is older than 90 days. A product still on sale keeps its row, running price, last decision and RPG answer. The reading's "never again" refusals live in `data/deals/review-memory.json` and are not touched.
+- Price history and earlier answers moved from `data/prices/` and `check-memory.json` into the database. `cloud-day.sh` stops when the database is missing, instead of judging every product again.
+- Readers take the version of a product that saves the most (Shopify took the cheapest, DriveThruRPG the biggest percentage).
+
+**Checked** on the read of 2 January: 14,285 deals, the same decisions as before and the same 62 products to judge. On a copy moved to 20 February: 74,125 old rows deleted, and no product asked again after its answer.

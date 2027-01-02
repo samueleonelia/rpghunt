@@ -59,7 +59,7 @@ class Lists(unittest.TestCase):
 
 class Decisions(unittest.TestCase):
     def setUp(self):
-        self.hist = History(tempfile.mkdtemp())
+        self.hist = History(":memory:")
         check._everyday_shops = {"retailer"}
         self.addCleanup(setattr, check, "_everyday_shops", None)
 
@@ -92,6 +92,9 @@ class Decisions(unittest.TestCase):
         again, _ = judge.judge_deals([feed_deal()], DATE, {norm_url(feed_deal()["url"]): 0.05}, self.hist, memory,
                                      fresh={norm_url(feed_deal()["url"])})
         self.assertEqual(again[0]["decision"], "drop")                  # asked again today: the new answer counts
+        key = norm_url(feed_deal()["url"])
+        judge.judge_deals([feed_deal()], DATE, {key: 0.05}, self.hist, memory := {}, current={key})
+        self.assertEqual(judge.answered_by_these_rules(memory), {key})      # decided anew, but nobody has to answer again
         self.decide(feed_deal(), 0.95, memory := {})
         self.assertEqual(self.decide(feed_deal(price_now=9.0), 0.05, memory), "drop")
 

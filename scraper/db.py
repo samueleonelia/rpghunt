@@ -9,8 +9,13 @@ data/ttrpg-hunt.sqlite, not in git; it travels in the state archive (scripts/clo
   shown     the deals on the site, per day and place in the list; card is the whole card as JSON
             (none before 28 Dec 2026, when the site listed thousands; those lists are in git)
   refused   what was kept out of the 100 at the last moment, and why
+  memory    the last answer for each product link (is it an RPG, does it go on the site): a product is not judged twice
 
-python -m scraper.db day --date D     after the check: the day's deals, prices and decisions
+KEEP_DAYS (user, 31 Dec 2026): what is older than 90 days is deleted after each check, except what belongs to a product
+still on sale. The "never again" refusals of the reading are not here: data/deals/review-memory.json.
+
+The check itself saves the day's deals and prices (scraper.history) and its answers.
+python -m scraper.db day --date D     after the check: the day's decisions, then the clean-up
 go-live writes `shown` and `refused` (scraper.daily) and takes the site's file from there.
 Running a step twice for the same day replaces that day.
 """
@@ -20,10 +25,11 @@ import json
 import re
 import sqlite3
 
-from scraper.common import RAW, ROOT, norm_url
+from scraper.common import ROOT, norm_url
 
 PATH = ROOT / "data" / "ttrpg-hunt.sqlite"
 REPORTS = ROOT / "data" / "deals"
+KEEP_DAYS = 90
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS days (day TEXT PRIMARY KEY, deals INTEGER);
 CREATE TABLE IF NOT EXISTS deals (key TEXT PRIMARY KEY, url TEXT NOT NULL, title TEXT, shop TEXT, shop_id TEXT, type TEXT,
@@ -36,6 +42,7 @@ CREATE TABLE IF NOT EXISTS shown (day TEXT NOT NULL, place INTEGER NOT NULL, key
     price_now REAL, price_was REAL, currency TEXT, saved_usd REAL, card TEXT, PRIMARY KEY (day, place)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS refused (day TEXT NOT NULL, step TEXT NOT NULL, key TEXT NOT NULL, title TEXT, shop TEXT, reason TEXT,
     PRIMARY KEY (day, step, key)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS memory (key TEXT PRIMARY KEY, last_seen TEXT NOT NULL, answer TEXT NOT NULL) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS deals_shop ON deals (shop_id, last_seen);
 CREATE INDEX IF NOT EXISTS shown_key ON shown (key);
 """
@@ -48,7 +55,7 @@ def key_of(url):
 
 
 def connect(path=None):
-    con = sqlite3.connect(path or PATH)
+    con = sqlite3.connect(path or PATH, check_same_thread=False)        # the check reads the history from its workers
     con.executescript(SCHEMA)
     return con
 
@@ -113,6 +120,36 @@ def save_refused(con, date, step, rows):
                     [(date, step, key_of(r["url"]), r["title"], r.get("shop"), r.get("reason") or r.get("why")) for r in rows])
 
 
+def load_memory(con):
+    """-> {norm_url: remembered result}, see scraper.check.remember."""
+    return {k: json.loads(a) for k, a in con.execute("SELECT key, answer FROM memory")}
+
+
+def save_memory(con, memory):
+    """Adds and replaces; what is not in `memory` stays until the clean-up."""
+    con.executemany("INSERT OR REPLACE INTO memory VALUES (?,?,?)",
+                    [(k, m["last_seen"], json.dumps(m, ensure_ascii=False, sort_keys=True)) for k, m in memory.items()])
+
+
+def clean(con, date):
+    """Delete what is older than KEEP_DAYS. A product seen since then keeps its row, its running price and its last
+    decision, however old. Counted from the last day read, so a wrong date cannot empty the database. -> rows deleted."""
+    last = con.execute("SELECT max(day) FROM days").fetchone()[0]
+    if not last:
+        return 0
+    oldest = (datetime.date.fromisoformat(min(date, last)) - datetime.timedelta(days=KEEP_DAYS)).isoformat()
+    before = con.total_changes
+    for table, column in (("days", "day"), ("prices", "to_day"), ("deals", "last_seen"), ("shown", "day"), ("refused", "day")):
+        con.execute(f"DELETE FROM {table} WHERE {column} < ?", (oldest,))
+    # A check that could not decide is not remembered again, so the date of an answer can be older than its product's.
+    live = {norm_url(u) for u, in con.execute("SELECT url FROM deals")}
+    con.executemany("DELETE FROM memory WHERE key = ?",
+                    [(k,) for k, in con.execute("SELECT key FROM memory WHERE last_seen < ?", (oldest,)).fetchall() if k not in live])
+    con.execute("""DELETE FROM verdicts WHERE day < ? AND (key NOT IN (SELECT key FROM deals) OR EXISTS
+                   (SELECT 1 FROM verdicts v WHERE v.key = verdicts.key AND v.day > verdicts.day AND v.day <= ?))""", (oldest, oldest))
+    return con.total_changes - before
+
+
 def site(con, date):
     """-> the site's file for a day, from the database."""
     return {"date": date, "deals": [json.loads(c) for c, in con.execute("SELECT card FROM shown WHERE day = ? ORDER BY place", (date,))]}
@@ -136,16 +173,17 @@ def main(argv=None):
     ap.add_argument("step", choices=["day"])
     ap.add_argument("--date", default=datetime.date.today().isoformat())
     args = ap.parse_args(argv)
-    deals = json.loads((RAW / f"{args.date}-scraper.json").read_text())
     report = json.loads((REPORTS / f"check-report-{args.date}.json").read_text())
     con = connect()
     with con:
-        n = save_deals(con, args.date, deals)
         save_verdicts(con, args.date, [(key_of(d["url"]), d["decision"], d.get("reasons"), (d.get("check") or {}).get("rpg_p"))
                                        for d in report["deals"]])
+        gone = clean(con, args.date)
+    con.execute("VACUUM")
+    n = (con.execute("SELECT deals FROM days WHERE day = ?", (args.date,)).fetchone() or [0])[0]
     total = con.execute("SELECT count(*) FROM deals").fetchone()[0]
     con.close()
-    print(f"database: {n} deals of {args.date} saved, {total} in all ({PATH.stat().st_size / 1e6:.1f} MB)")
+    print(f"database: {n} deals of {args.date} saved, {total} in all, {gone} old rows deleted ({PATH.stat().st_size / 1e6:.1f} MB)")
     return 0
 
 

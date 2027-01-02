@@ -15,18 +15,18 @@ class CloudDay(unittest.TestCase):
         self.dir = pathlib.Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.dir)
         self.repo, self.state = self.dir / "repo", self.dir / "state"
-        for d in ("repo/scripts", "repo/data/deals/raw", "state", "old/data/deals", "old/data/prices"):
+        for d in ("repo/scripts", "repo/data/deals/raw", "state", "old/data/deals"):
             (self.dir / d).mkdir(parents=True)
         shutil.copy(SCRIPT, self.repo / "scripts")
-        for name in ("check-memory", "agent-memory", "page-meta-cache", "itch-pages"):
+        for name in ("agent-memory", "page-meta-cache", "itch-pages"):
             (self.dir / f"old/data/deals/{name}.json").write_text("old")
-        (self.dir / "old/data/prices/itch.json").write_text("old")
+        (self.dir / "old/data/ttrpg-hunt.sqlite").write_text("old")
         subprocess.run(["tar", "czf", str(self.state / "state.tar.gz"), "-C", str(self.dir / "old"), "data"], check=True)
         (self.repo / f"data/deals/raw/{DAY}-scraper.json").write_text("[]")
         (self.repo / f"data/deals/scrape-report-{DAY}.json").write_text("{}")
         self.python = self.dir / "python"
-        self.python.write_text('#!/bin/bash\necho "$@" >> args.txt\ncp data/deals/check-memory.json seen.txt\n'
-                               'echo new > data/deals/check-memory.json\nexit ${CODE:-0}\n')
+        self.python.write_text('#!/bin/bash\necho "$@" >> args.txt\ncp data/deals/agent-memory.json seen.txt\n'
+                               'echo new > data/deals/agent-memory.json\nexit ${CODE:-0}\n')
         self.python.chmod(0o755)
 
     def run_script(self, step, *args, code="0"):
@@ -35,7 +35,7 @@ class CloudDay(unittest.TestCase):
                               env=env, capture_output=True, text=True).returncode
 
     def saved(self):
-        return subprocess.run(["tar", "xzOf", str(self.state / "state.tar.gz"), "data/deals/check-memory.json"],
+        return subprocess.run(["tar", "xzOf", str(self.state / "state.tar.gz"), "data/deals/agent-memory.json"],
                               capture_output=True, text=True).stdout.strip()
 
     def test_prepare_restores_the_state_and_writes_the_lists(self):
@@ -53,7 +53,6 @@ class CloudDay(unittest.TestCase):
                          ["-m", "scraper.daily", "--date", DAY, "--claude-check", "--max-agent-jobs", "0",
                           "-m", "scraper.db", "day", "--date", DAY])
         self.assertEqual(self.saved(), "new")
-        self.assertFalse((self.state / "ttrpg-hunt.sqlite").exists())          # no database yet: the rest is kept all the same
         (self.repo / "data/ttrpg-hunt.sqlite").write_text("db")
         self.assertEqual(self.run_script("golive"), 0)
         self.assertEqual((self.state / "ttrpg-hunt.sqlite").read_text(), "db")
@@ -72,6 +71,14 @@ class CloudDay(unittest.TestCase):
         self.assertEqual(self.run_script("again"), 0)                 # without pages from the Mac: only pick again
         self.assertIn("--publish-only", (self.repo / "args.txt").read_text())
         self.assertNotIn("go-live", (self.repo / "args.txt").read_text())
+
+    def test_no_database_means_no_run(self):
+        self.run_script("prepare")
+        (self.repo / "args.txt").unlink()
+        (self.repo / "data/ttrpg-hunt.sqlite").unlink()
+        self.assertEqual(self.run_script("finish"), 1)
+        self.assertFalse((self.repo / "args.txt").exists())
+        self.assertEqual(self.saved(), "old")
 
     def test_no_state_means_no_run(self):
         (self.state / "state.tar.gz").unlink()

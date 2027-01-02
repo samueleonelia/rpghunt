@@ -227,10 +227,12 @@ def plain(text):
 
 
 def norm_url(url):
-    """Comparable form of a URL: no scheme, no www, no query, no trailing slash."""
+    """Comparable form of a URL: no scheme, no www, no query, no trailing slash.
+    Game Nerdz writes some products as products.php?productId=N: there the number is the product, so it stays."""
     p = urllib.parse.urlsplit(url or "")
     host = p.netloc.lower().removeprefix("www.")
-    return host + p.path.rstrip("/")
+    product = re.search(r"(?:^|&)(productId=\d+)", p.query)
+    return host + p.path.rstrip("/") + (f"?{product[1]}" if product else "")
 
 
 _DTRPG_PRODUCT = re.compile(r"^/(?:[a-z]{2}/)?product/(\d+)(?:/|$)")

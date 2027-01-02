@@ -37,8 +37,8 @@ State: `{"claimed_deal": {title, shop, price_now, price_was, currency, ends, typ
    - `everyday`: "The shop's normal everyday price shown below a list price, RRP or MSRP, with no sale wording."
    - `unclear`: "Can't tell."
 
-## Price history (code, `data/prices/<shop_id>.json`, committed)
-Every run records `{url: [[date, price_now, price_was], ...]}` for every deal seen (last 120 days). `usual_price` = most common price over the window; `lowest_before` = lowest before today. Code rule: a deal whose `offer_kind` is `everyday` is published only if `price_now` is below `usual_price` (a real drop we saw ourselves). Day 1 has no history, so everyday deals wait.
+## Price history (code, our database: `scraper/db.py`)
+Every run records the prices of every deal seen (last 90 days). `usual_price` = most common price over the window; `lowest_before` = lowest before today. Code rule: a deal whose `offer_kind` is `everyday` is published only if `price_now` is below `usual_price` (a real drop we saw ourselves). Day 1 has no history, so everyday deals wait.
 
 ## Decision (code, thresholds tuned in step 2.3; start values)
 Publish when all hold:

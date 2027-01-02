@@ -54,7 +54,7 @@ def script(**answers):
 
 class Base(unittest.TestCase):
     def setUp(self):
-        self.hist = History(tempfile.mkdtemp())
+        self.hist = History(":memory:")
         self.page_html = (FIX / "page_ok.html").read_text()
         # Test deals come from shop "shop", treated as a retailer with everyday below-list
         # prices, so the offer_kind and history rules are exercised. Publisher shops: see below.

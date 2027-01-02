@@ -46,6 +46,10 @@ class Database(unittest.TestCase):
         db.save_deals(self.con, D1, [deal(1, url="https://s.example/p?variant=1"), deal(1, now=5.0, url="https://s.example/p?variant=2")])
         self.assertEqual(self.con.execute("SELECT count(*) FROM prices").fetchone()[0], 2)
 
+    def test_products_told_apart_only_by_a_number_in_the_link_stay_apart(self):
+        db.save_deals(self.con, D1, [deal(n, url=f"https://s.example/products.php?productId={n}") for n in (1, 2)])
+        self.assertEqual(self.con.execute("SELECT count(*) FROM deals").fetchone()[0], 2)
+
     def test_a_decision_is_saved_when_it_changes(self):
         for day, dec in ((D1, "publish"), (D2, "publish"), (D3, "drop"), (D4, "publish")):
             db.save_verdicts(self.con, day, [("k", dec, ["ok"], 0.9)])
@@ -59,6 +63,30 @@ class Database(unittest.TestCase):
                          [("second reading", "Game 3", "sold out"), ("one by one", "Game 4", "novels")])
         shorter = {"date": D1, "deals": doc["deals"][:1]}
         self.assertEqual(db.go_live(D1, shorter, path=self.path), shorter)          # published again the same day
+
+    def test_what_is_older_than_90_days_goes_except_for_products_still_on_sale(self):
+        memory = {f"s.example/p/{n}": {"last_seen": day, "check": {"rpg_p": 0.95}} for n, day in ((1, "2026-08-31"), (2, "2026-09-01"))}
+        for day, deals in (("2026-08-31", [deal(1)]), ("2026-09-01", [deal(1), deal(2)]), (D4, [deal(1)])):
+            db.save_deals(self.con, day, deals)
+        db.save_memory(self.con, memory)
+        for day, dec in (("2026-08-31", "needs_agent"), ("2026-09-01", "publish")):
+            db.save_verdicts(self.con, day, [(f"s.example/p/{n}", dec, ["ok"], 0.95) for n in (1, 2)])
+        for day in ("2026-09-01", D4):
+            db.save_shown(self.con, day, [deal(1)])
+            db.save_refused(self.con, day, "one by one", [dict(deal(3), why="novels")])
+        db.clean(self.con, D4)
+        rows = lambda q: self.con.execute(q).fetchall()
+        self.assertEqual(rows("SELECT day FROM days"), [(D4,)])
+        self.assertEqual(rows("SELECT key, first_seen FROM deals"), [("s.example/p/1", "2026-08-31")])
+        self.assertEqual(rows("SELECT key, day, decision FROM verdicts"), [("s.example/p/1", "2026-09-01", "publish")])
+        self.assertEqual(db.load_memory(self.con), {"s.example/p/1": memory["s.example/p/1"]})
+        self.assertEqual(rows("SELECT day FROM shown") + rows("SELECT day FROM refused"), [(D4,), (D4,)])
+        self.assertEqual(self.prices(1) + self.prices(2), [("2026-08-31", D4, 10.0)])
+
+    def test_a_wrong_date_does_not_empty_the_database(self):
+        db.save_deals(self.con, D4, [deal(1)])
+        self.assertEqual(db.clean(self.con, "2036-12-31"), 0)
+        self.assertEqual(self.con.execute("SELECT count(*) FROM deals").fetchone()[0], 1)
 
 
 if __name__ == "__main__":

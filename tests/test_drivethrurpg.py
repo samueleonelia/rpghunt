@@ -254,7 +254,7 @@ class NeverFetchWww(unittest.TestCase):
 
 class LeadCountsAsFirstDayDrop(unittest.TestCase):
     def setUp(self):
-        self.hist = History(tempfile.mkdtemp())
+        self.hist = History(":memory:")
         check._everyday_shops = {"drivethrurpg"}
         self.deal = dict(deals_by_id()[2013])
         self.deal["shop_id"] = "drivethrurpg"
