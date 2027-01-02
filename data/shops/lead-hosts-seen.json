@@ -23,6 +23,10 @@
   "date": "2026-10-30",
   "result": "not a seller"
  },
+ "abebooks.co.uk": {
+  "date": "2027-01-02",
+  "result": "not a seller"
+ },
  "abramsbooks.com": {
   "date": "2026-10-30",
   "result": "not a seller"
@@ -452,7 +456,7 @@
   "result": "not a seller"
  },
  "comics.ha.com": {
-  "date": "2026-11-14",
+  "date": "2027-01-02",
   "result": "not a seller"
  },
  "comicsbeat.com": {
@@ -509,6 +513,10 @@
  },
  "creations.bethesda.net": {
   "date": "2026-11-13",
+  "result": "not a seller"
+ },
+ "creations.mattel.com": {
+  "date": "2027-01-02",
   "result": "not a seller"
  },
  "creativebloq.com": {
@@ -1172,7 +1180,7 @@
   "result": "not a seller"
  },
  "gog.com": {
-  "date": "2026-11-28",
+  "date": "2027-01-02",
   "result": "not a seller"
  },
  "goldandcrystal.com": {
@@ -1180,7 +1188,7 @@
   "result": "not a seller"
  },
  "goldin.co": {
-  "date": "2026-11-14",
+  "date": "2027-01-02",
   "result": "not a seller"
  },
  "goldinauctions.com": {
@@ -1999,6 +2007,10 @@
   "date": "2026-11-14",
   "result": "not a seller"
  },
+ "penguinrandomhouseretail.com": {
+  "date": "2027-01-02",
+  "result": "not a seller"
+ },
  "penny-arcade.com": {
   "date": "2026-11-15",
   "result": "not a seller"
@@ -2727,6 +2739,10 @@
   "date": "2026-10-30",
   "result": "not a seller"
  },
+ "taschen.com": {
+  "date": "2027-01-02",
+  "result": "not a seller"
+ },
  "tbr.bearblog.dev": {
   "date": "2026-10-30",
   "result": "known store"
@@ -3004,7 +3020,7 @@
   "result": "not a seller"
  },
  "unsplash.com": {
-  "date": "2026-12-02",
+  "date": "2027-01-02",
   "result": "not a seller"
  },
  "upperdeck.com": {
@@ -3129,6 +3145,10 @@
  },
  "weirdco.net": {
   "date": "2026-11-11",
+  "result": "not a seller"
+ },
+ "whattheslab.com": {
+  "date": "2027-01-02",
   "result": "not a seller"
  },
  "white-wolf.com": {
