@@ -32,7 +32,7 @@ def deals_by_id():
 
 
 class OptionPick(unittest.TestCase):
-    def test_biggest_percent_discount_wins(self):
+    def test_biggest_saving_wins(self):
         # 81232: PDF 1.20 vs 9.95 (88% off) and softcover 16 vs 22 (27% off)
         opt, now, was = dt.pick_option(item(81232)["attributes"]["options"])
         self.assertEqual((opt["optionValueName"], now, was), ("PDF", 1.2, 9.95))
@@ -50,9 +50,9 @@ class OptionPick(unittest.TestCase):
         self.assertIsNone(dt.option_discount({"price": 3.96, "msrp": "abc"}))
         self.assertIsNone(dt.option_discount({"price": 5, "msrp": "4.0000"}))        # price went up
 
-    def test_same_percent_goes_to_the_lower_price(self):
+    def test_same_saving_goes_to_the_lower_price(self):
         opts = [{"price": 10, "msrp": "20", "type": "book", "optionValueName": "Print"},
-                {"price": 5, "msrp": "10", "type": "digital", "optionValueName": "PDF"}]
+                {"price": 5, "msrp": "15", "type": "digital", "optionValueName": "PDF"}]
         self.assertEqual(dt.pick_option(opts)[0]["optionValueName"], "PDF")
 
 

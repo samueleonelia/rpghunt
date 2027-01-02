@@ -63,13 +63,13 @@ class ShopifyParsing(unittest.TestCase):
         self.assertIn("Fallout: Miniatures", d["hints"]["tags"])
         self.assertIsNone(d["hints"]["variant"])       # "Default Title" is not a variant name
 
-    def test_variant_pick_lowest_price_among_discounted(self):
+    def test_variant_pick_biggest_saving(self):
         p = product(variant("60.00", "75.00", "Hardcover"), variant("48.00", "60.00", "PDF", ships=False),
                     variant("30.00", None, "Cheap but no was-price"))
         d = shopify.parse_product(SHOP_S, p)
-        self.assertEqual((d["price_now"], d["price_was"]), (48.0, 60.0))
-        self.assertEqual(d["hints"]["variant"], "PDF")
-        self.assertEqual(d["type"], "sale")            # digital variant: does not ship
+        self.assertEqual((d["price_now"], d["price_was"]), (60.0, 75.0))
+        self.assertEqual(d["hints"]["variant"], "Hardcover")
+        self.assertEqual(d["type"], "physical")
 
     def test_free(self):
         d = shopify.parse_product(SHOP_S, product(variant("0.00", "5.00", ships=False)))

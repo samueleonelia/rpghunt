@@ -48,16 +48,17 @@ def broken_price(options):
 
 
 def pick_option(options):
-    """The option with the biggest real discount (percent; ties go to the lower price).
+    """The option that saves the most money (ties go to the lower price): a product is shown in the version with the biggest saving.
     -> (option, price, msrp) or None."""
     best = None
     for o in options or []:
         d = option_discount(o)
         if d is None:
             continue
-        price, msrp, pct = d
-        if best is None or (pct, -price) > (best[3], -best[1]):
-            best = (o, price, msrp, pct)
+        price, msrp, _ = d
+        saved = round(msrp - price, 2)
+        if best is None or (saved, -price) > (best[3], -best[1]):
+            best = (o, price, msrp, saved)
     return None if best is None else best[:3]
 
 

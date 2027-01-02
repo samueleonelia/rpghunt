@@ -171,6 +171,13 @@ class Description(unittest.TestCase):
         self.assertEqual(best.describe(dict(d, hints={}), body),
                          'Welcome \U0001f389 to a set with everything "you" need to play this game at your own table tonight, with friends.')
 
+    def test_the_digital_version_does_not_promise_what_only_the_printed_one_has(self):
+        box = "For groups who want all of Nimble 2nd Edition, core and expansion, in one storage box."
+        real = "It has the core rules, eleven heroes, the monsters and everything the expansion adds to them."
+        d = {"title": "Nimble Complete Set", "url": "https://nimblerpg.com/products/x", "source": "shopify-json", "hints": {"description": box}}
+        self.assertEqual(best.describe(d, "", real), box)
+        self.assertEqual(best.describe(d, "", real, digital=True), real)
+
     def test_a_deal_without_one_is_left_out(self):
         self.assertEqual(pick([raw(1, hints={})])[0], [])
 

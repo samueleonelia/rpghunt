@@ -91,7 +91,12 @@ SHOP_TEXT = re.compile(r"official store for|publisher of your", re.I)      # the
 EMPTY = re.compile(r"^(?:by [^.]{1,60}\.|pdf bundle\b.*|(?:[\w&' ./-]+, )*[\w&' ./-]+\.)$", re.I)
 
 
-def tidy(text, title="", whole=False):
+# What only the printed version has: a card that sells the digital one must not promise it (2027-01-02, Nimble Complete Set).
+PRINT_ONLY = re.compile(r"\b(?:storage box|slipcase|printed (?:version|copy)|physical (?:version|copy))\b", re.I)
+DIGITAL = re.compile(r"\b(?:digital|pdf)\b", re.I)
+
+
+def tidy(text, title="", whole=False, digital=False):
     """Shop text -> a card description, or None when it says nothing about the product. whole: the shop does not cut its text."""
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(text or "")))).strip()
     t = re.sub(r"(?<=\w) ([,.;:!?])(?=\s|$)(?!\s*\.)", r"\1", t)            # "<em>Necropolis</em>, but" without a gap
@@ -101,7 +106,8 @@ def tidy(text, title="", whole=False):
     while FILLER.match(t):
         t = FILLER.sub("", t, count=1)
     # a price inside the shop's text is often an old one and would contradict the card
-    t = " ".join(s for s in re.split(r"(?<=[.!?])(?<!vs\.)\s+", t) if not re.search(r"\$\s?\d(?!.{0,12}million)", s)).strip()
+    t = " ".join(s for s in re.split(r"(?<=[.!?])(?<!vs\.)\s+", t)
+                 if not re.search(r"\$\s?\d(?!.{0,12}million)", s) and not (digital and PRINT_ONLY.search(s))).strip()
     if len(t) < 40 or SHOP_TEXT.match(t) or EMPTY.match(t) and len(t) < 80 or words(t) <= words(title):
         return None
     if len(t) <= DESCRIPTION_CHARS:                           # the scraper cuts long texts at 300 characters
@@ -189,7 +195,7 @@ def _unescape(text):
         return text.replace("\\/", "/").replace("\\n", " ").replace('\\"', '"')
 
 
-def describe(d, body, about=""):
+def describe(d, body, about="", digital=False):
     """about: the shop's whole text. DriveThruRPG's short one, which the reader has, joins the last word of a line to the next."""
     h = d.get("hints") or {}
     ld = [_unescape(m)
@@ -199,7 +205,7 @@ def describe(d, body, about=""):
     stub = None
     for text in [about if d.get("source") == "drivethrurpg-api" else None, h.get("description"), h.get("blurb"), h.get("short_blurb"), *_meta(body, "og:description"),
                  *_meta(body, "description"), *blocks, *ld, about]:
-        t = tidy(text, d["title"], whole=".itch.io/" in d["url"])
+        t = tidy(text, d["title"], whole=".itch.io/" in d["url"], digital=digital)
         if t and not (t.endswith("…") and len(t) < 80):
             return t
         stub = stub or t                                      # "The Nimble 2nd Edition 6 book set in a…": only if nothing says more
@@ -289,7 +295,8 @@ def pick(entries, raw, date, now=None, size=BEST, known=None, page=fetch, data=f
                 refuse(e, str(wrong), wrong.blocked, wrong.retry)
                 continue
             problem = None if ships else "no delivery to the United States" if ships is False else "delivery to the United States unknown"
-        summary = None if problem else contents(d, seen.about, seen.body) or describe(d, seen.body, seen.about)
+        summary = None if problem else contents(d, seen.about, seen.body) or describe(
+            d, seen.body, seen.about, digital=not seen.printed and bool(DIGITAL.search(seen.version or "")))
         if problem or not summary:
             why[problem or "no description"] += 1
             continue
